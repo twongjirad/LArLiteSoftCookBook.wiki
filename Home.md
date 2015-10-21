@@ -6,4 +6,4 @@ I hope you've been good about writing down the incantations needed to make thing
 
 ## Crap, how do I..?
 
-* setup a LArSoft Environment
+* [setup a Uboonecode environement](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment)
