@@ -1,0 +1,11 @@
+### the answer
+
+an example is found in examples/project.py
+
+### annotated
+
+This needs work
+
+### references
+
+http://microboone-docdb.fnal.gov:8080/cgi-bin/RetrieveFile?docid=4020&filename=IIT_20150106.pdf&version=2
