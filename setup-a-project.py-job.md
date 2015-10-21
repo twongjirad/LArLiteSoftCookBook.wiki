@@ -2,6 +2,8 @@
 
 an example is found in examples/project.py
 
+https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/project.py/paddle.xml
+
 ### annotated
 
 This needs work
