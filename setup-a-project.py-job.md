@@ -9,19 +9,19 @@ https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/project.p
 * first make sure you start up a [proxy](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment)
 * to submit
 
-   project.py --xml [myproject].xml --stage stage1 --submit
+   project.py --xml [myproject].xml --stage [stage1] --submit
 
 * check jobs
 
-   project.py --xml [myproject].xml --stage stage1 --check
+   project.py --xml [myproject].xml --stage [stage1] --check
 
 * resubmit failed jobs
 
-   project.py --xml [myproject].xml --stage stage1 --remake
+   project.py --xml [myproject].xml --stage [stage1] --remake
 
 * nuke the stage's folders
 
-   project.py --xml [myproject].xml --stage stage1 --clean
+   project.py --xml [myproject].xml --stage [stage1] --clean
 
 
 ### annotated
