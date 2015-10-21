@@ -13,22 +13,28 @@
 ### annotated
 
 setup the UPS system
+
     source /grid/fermiapp/products/uboone/setup_uboone.sh
 
 print out a list of uboonecode versions
+
     ups list -aK+ uboonecode
 
 setup the version you desire.  for this example using "v04_27_00" with qualifier "e9:prof"
+
     setup uboonecode v04_27_00 -q e9:prof
 
 make a new directory for your copy of uboonecode
+
     mkdir myubcode
     cd myubcode
 
 make a new mrb environment
+
     mrb newDev
 
 setup the environment for the code. note that the * is not part of the command.
+
     source localProducts[...]/setup
     mrbsetenv
 
