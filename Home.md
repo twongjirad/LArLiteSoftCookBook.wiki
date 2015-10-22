@@ -12,3 +12,7 @@ I hope you've been good about writing down the incantations needed to make thing
 * [write a project.py xml file](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job)
 * [get the swizzler and rawdigitswriter to build](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/get-the-swizzler-and-rawdigitswriter-to-build)
 * [make single particle MC with the PMT beam readout window](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/make-single-particle-MC-with-the-PMT-beam-readout-window)
+
+## wow, I wish I could search this wiki
+
+You can! Granted you are willing to install a browser [app] (https://github.com/linyows/github-wiki-search)
