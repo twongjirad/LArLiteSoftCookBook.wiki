@@ -10,3 +10,4 @@ I hope you've been good about writing down the incantations needed to make thing
 * [setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment)
 * [find the data ](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-the-data-lives)
 * [write a project.py xml file](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job)
+* [get the swizzler and rawdigitswriter to build](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/get-the-swizzler-and-rawdigitswriter-to-build)
