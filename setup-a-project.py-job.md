@@ -1,8 +1,8 @@
 ### the answer
 
-an example is found in examples/project.py
+an example is found in [examples/project.py](https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/project.py/paddle.xml)
 
-https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/project.py/paddle.xml
+same idea, but a MC example is [here](https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/gensingleparticle_wbeamwin/chargepimc.xml)
 
 ### Running It
 
@@ -28,7 +28,7 @@ https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/project.p
 
 some things to note
 
-* datadir should go into dcache (/pnfs/uboone/users/[me])
+* datadir should go into dcache (/pnfs/uboone/scratch/users/[me])
 * workdir goes into bluearc (/uboone/data/users/tmw)
 * you need to make a tarball for your copy of the code and specify it's location.  after setting up a larsoft/uboonecode environment, go into the base directory of the code and run
 
