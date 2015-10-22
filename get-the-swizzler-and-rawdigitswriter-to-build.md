@@ -1,9 +1,11 @@
 ### the answer
 
 1. uncomment addsubdirectory(RawData) command in uboonecode/uboone/CMakeList.txt
-2. setup uboonedaq_datatypes
+
+2. setup uboonedaq_datatypes:
 
     setup uboonedaq_datatypes [version] -q [qualifier] 
+    
 
 3. mrb i
 
