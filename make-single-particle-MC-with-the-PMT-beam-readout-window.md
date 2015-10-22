@@ -19,3 +19,4 @@ by default, the PMT readout will only produce cosmic discriminator windows. This
 ### references
 
 that sounded like a lot of PMT readout gobbledegook? then, go [here](http://microboone-docdb.fnal.gov:8080/cgi-bin/ShowDocument?docid=2470) for some background info.
+
