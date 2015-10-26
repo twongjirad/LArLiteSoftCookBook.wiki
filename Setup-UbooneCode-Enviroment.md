@@ -54,4 +54,5 @@ Next time to reload this environment
 * I enabled LiteMaker in uboonecode/uboone/CMakeLists.txt
 * I enabled larlite so LiteMaker can link to it
 * enabled fakebnb by merging in branch: git merge origin/feature/tmw_fakebnb
+* had to comment out tpc header variable (unused) in the swizzler
     
