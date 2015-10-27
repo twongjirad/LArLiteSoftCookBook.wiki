@@ -1,4 +1,4 @@
-### the answer
+### The answer
 
 An example is found in [examples/project.py](https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/project.py/paddle.xml)
 
