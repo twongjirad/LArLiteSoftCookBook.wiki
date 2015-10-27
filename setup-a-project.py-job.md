@@ -35,7 +35,7 @@ some things to note
     make_tar_uboone.sh  [name of tarball file]
 
     e.g. if you are running uboonecode v04_27_01 then you might type
-    make_tar_uboone.sh localProducts_v04_27_01_e9_prof TAR_FILENAME
+    make_tar_uboone.sh  localProducts_v04_27_01_e9_prof  TAR_FILENAME
 
 * monitor jobs and batch server [here](https://fifemon.fnal.gov/monitor/dashboard/db/user-batch-details)
 * to check jobs in queue:
