@@ -6,7 +6,7 @@ Same idea, but a MC example is [here](https://github.com/twongjirad/LArLiteSoftC
 
 ### Running It
 
-* First make sure you start up a [proxy](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment)
+* First make sure you start up a [proxy](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
 * to submit
 
 `
