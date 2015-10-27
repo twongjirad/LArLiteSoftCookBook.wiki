@@ -8,9 +8,11 @@ same idea, but a MC example is [here](https://github.com/twongjirad/LArLiteSoftC
 
 * first make sure you start up a [proxy](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment)
 * to submit
+
 `
    project.py --xml [myproject].xml --stage [stage1] --submit
 `
+
 * check jobs
 `
    project.py --xml [myproject].xml --stage [stage1] --check
