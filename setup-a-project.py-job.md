@@ -35,7 +35,15 @@ some things to note
     make_tar_uboone.sh  [name of tarball file]
 
     e.g. if you are running uboonecode v04_27_01 then you might type
-    make_tar_uboone.sh  localProducts_v04_27_01_e9_prof  TAR_FILENAME
+    make_tar_uboone.sh    localProducts_larsoft_v04_27_01_e9_prof    TAR_FILENAME
+
+* After making tarball, be sure to specify your tarball in the xml file by adding/changing the following * line. e.g. if you were me (Jarrett in this case) and had just tar'd as above and made science_magic.tar
+* you'd do
+
+<larsoft>
+<local>/uboone/app/users/moon/OpticalStudies/v04_27_01/science_magic.tgz</local> 
+</larsoft>
+
 
 * monitor jobs and batch server [here](https://fifemon.fnal.gov/monitor/dashboard/db/user-batch-details)
 * to check jobs in queue:
