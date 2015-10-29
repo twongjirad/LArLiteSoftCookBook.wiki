@@ -22,7 +22,7 @@ Same idea, but a MC example is [here](https://github.com/twongjirad/LArLiteSoftC
 * Resubmit failed jobs
 
 `
-   project.py --xml [myproject].xml --stage [stage1] --remake
+   project.py --xml [myproject].xml --stage [stage1] --makeup
 `
 
 * Nuke the stage's folders
