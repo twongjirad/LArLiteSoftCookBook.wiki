@@ -3,7 +3,7 @@
     source /grid/fermiapp/products/common/etc/setups.sh
     setup jobsub_client
     kinit <username>
-    kx509 Get authentication/proxy
+    kx509
     voms-proxy-init -noregen -rfc -voms fermilab:/fermilab/uboone/Role=Analysis
 
 ### annotated
