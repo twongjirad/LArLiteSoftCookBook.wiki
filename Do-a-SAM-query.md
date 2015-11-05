@@ -1,5 +1,7 @@
 ## The Answers
 
+(Note, you need to setup these tools. The quickest way is to [setup](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment) a uboonecode environment. SAM tools are setup.)
+
 * Look up date ranges
 
     samweb list-files "start_time> '2015-10-29T22:53:40-05:00' and start_time < '2015-10-29T22:54:40-05:00'"
