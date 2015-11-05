@@ -40,8 +40,21 @@ make a new mrb environment
 setup the environment for the code. note that the * is not part of the command.
 
     source localProducts[...]/setup
+
+checkout some code.  (Note that if you are only running programs and note developing) you can skip this and the next step.
+
+    cd srcs
+    mrb g uboonecode (and/or larcore, lardata, larsim, etc.)
+
+setup the environment
+
     mrbsetenv
 
+build (and install) the checkout code (or the code you've modified)
+
+    mrb i
+
+Get coffee.
 
 Next time to reload this environment
 
