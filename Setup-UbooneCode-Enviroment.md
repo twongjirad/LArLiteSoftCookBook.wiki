@@ -2,7 +2,7 @@
 
     source /grid/fermiapp/products/uboone/setup_uboone.sh
     ups list -aK+ uboonecode
-    setup uboonecode v04_27_00 -q e9:prof
+    setup uboonecode v04_29_00 -q e9:prof
     mkdir myubcode
     cd myubcode
     mrb newDev
