@@ -4,4 +4,4 @@
 
 ## Reference
 
-[11/2/15, 1:23:31 AM] Michael Kirby: https://cdcvs.fnal.gov/redmine/projects/sam/wiki/User_Guide_for_SAM
+https://cdcvs.fnal.gov/redmine/projects/sam/wiki/User_Guide_for_SAM
