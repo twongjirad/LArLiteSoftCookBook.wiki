@@ -11,4 +11,4 @@
 
 ### annotated
 
-starting in uboonecode v06_26_03 the swizzler executable is not built by default for whatever reason
+starting in uboonecode v04_26_03 the swizzler executable is not built by default for whatever reason
