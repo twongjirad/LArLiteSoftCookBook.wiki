@@ -3,7 +3,7 @@
       *   one
       *   two
 * Find some data to run on:
-      *   Either look for the [run]()
-      *   Use [SAM](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query)
+      *   Stumble around for the [data](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-the-data-lives)
+      *   Use [SAM](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query). *Recommended*
 * Run it
 
