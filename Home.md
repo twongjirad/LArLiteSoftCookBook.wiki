@@ -12,6 +12,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Write a project.py xml file](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job)
 * [Get the swizzler and rawdigitswriter to build](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/get-the-swizzler-and-rawdigitswriter-to-build)
 * [Make single particle MC with the PMT beam readout window](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/make-single-particle-MC-with-the-PMT-beam-readout-window)
+* [Run the Swizzler](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Run-the-Swizzler)
 
 ## Wow, I wish I could search this wiki
 
