@@ -1,12 +1,16 @@
 ## The Answers
 
-Look up date ranges
+* Look up date ranges
 
     samweb list-files "start_time> '2015-10-29T22:53:40-05:00' and start_time < '2015-10-29T22:54:40-05:00'"
 
-Look up ran number X
+* Look up ran number X
 
     samweb list-file "run_number X"
+
+*  Of course the file lists don't show up in order. If this bothers you
+
+    samweb list-file "run_number X" | sort
 
 ## Website to create/edit data definitions
 
