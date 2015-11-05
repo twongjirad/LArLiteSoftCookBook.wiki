@@ -6,8 +6,11 @@
     mkdir myubcode
     cd myubcode
     mrb newDev
-    source localProducts*/setup
+    source source localProducts_larsoft_v04_29_00_e9_prof/setup
+    cd srcs
+    mrb g uboonecode
     mrbsetenv
+    mrb i
 
 
 ### annotated
