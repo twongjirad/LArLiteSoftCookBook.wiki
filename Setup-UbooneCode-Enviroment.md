@@ -10,6 +10,7 @@
     cd srcs
     mrb g uboonecode
     mrbsetenv
+    cd .. (or from anywhere)
     mrb i
 
 
