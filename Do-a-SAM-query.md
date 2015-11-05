@@ -1,6 +1,18 @@
-## The Answer
+## The Answers
+
+Look up date ranges
 
     samweb list-files "start_time> '2015-10-29T22:53:40-05:00' and start_time < '2015-10-29T22:54:40-05:00'"
+
+Look up ran number X
+
+    samweb list-file "run_number X"
+
+## Website to create/edit data definitions
+
+[Defintion Editor] (http://samweb.fnal.gov:8480/sam/uboone/definition_editor/)
+
+Note the run number button doesn't work (of course).
 
 ## Reference
 
