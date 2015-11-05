@@ -24,9 +24,9 @@ print out a list of uboonecode versions
 
     ups list -aK+ uboonecode
 
-setup the version you desire.  for this example using "v04_27_00" with qualifier "e9:prof"
+setup the version you desire.  for this example using "v04_29_00" with qualifier "e9:prof". The version updates a lot.
 
-    setup uboonecode v04_27_00 -q e9:prof
+    setup uboonecode v04_29_00 -q e9:prof
 
 make a new directory for your copy of uboonecode
 
