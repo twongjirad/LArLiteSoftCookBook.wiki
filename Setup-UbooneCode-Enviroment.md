@@ -41,7 +41,7 @@ setup the environment for the code. note that the * is not part of the command.
 
     source localProducts[...]/setup
 
-checkout some code.  (Note that if you are only running programs and note developing) you can skip this and the next step.
+checkout some code.  (Note that if you are only running programs and note developing) you can skip this and the next step.)
 
     cd srcs
     mrb g uboonecode (and/or larcore, lardata, larsim, etc.)
