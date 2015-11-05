@@ -4,6 +4,6 @@
       *   two
 * Find some data to run on:
       *   Either look for the [run]()
-      *   Use [SAM]()
+      *   Use [SAM](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query)
 * Run it
 
