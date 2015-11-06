@@ -8,11 +8,11 @@
 
 * Look up ran number X
 
-    samweb list-file "run_number X"
+    samweb list-files "run_number X"
 
 *  Of course the file lists don't show up in order. If this bothers you
 
-    samweb list-file "run_number X" | sort
+    samweb list-files "run_number X" | sort
 
 ## Website to create/edit data definitions
 
