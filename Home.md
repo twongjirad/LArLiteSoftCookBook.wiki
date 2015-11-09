@@ -15,7 +15,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Get the swizzler and rawdigitswriter to build](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/get-the-swizzler-and-rawdigitswriter-to-build)
 
 ### LArLite
-* [Extend LArSoft Data Types]
+* [Extend LArSoft Data Types](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Extend-LArSoft-Data-Types)
 
 ### Run on the Grid
 * [Setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
