@@ -10,7 +10,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Setup a Uboonecode environment](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment)
 * [Make single particle MC with the PMT beam readout window](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/make-single-particle-MC-with-the-PMT-beam-readout-window)
 
-### Swizzler
+### Swizzle
 * [Run the Swizzler](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Run-the-Swizzler)
 * [Get the swizzler and rawdigitswriter to build](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/get-the-swizzler-and-rawdigitswriter-to-build)
 
@@ -21,7 +21,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
 * [Write a project.py xml file](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job)
 
-### Misc.
+### Whatever
 * [Find the data](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-the-data-lives)
 
 
