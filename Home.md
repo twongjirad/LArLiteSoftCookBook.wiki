@@ -16,6 +16,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 
 ### LArLite
 * [Extend LArSoft Data Types](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Extend-LArSoft-Data-Types)
+* LArLitify (i.e. run LiteMaker)
 
 ### Run on the Grid
 * [Setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
