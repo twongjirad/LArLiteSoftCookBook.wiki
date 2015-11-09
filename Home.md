@@ -6,13 +6,24 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 
 ## Crap, how do I..?
 
+### LArSoft
 * [Setup a Uboonecode environment](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment)
-* [Setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
-* [Find the data ](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-the-data-lives)
-* [Write a project.py xml file](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job)
-* [Get the swizzler and rawdigitswriter to build](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/get-the-swizzler-and-rawdigitswriter-to-build)
 * [Make single particle MC with the PMT beam readout window](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/make-single-particle-MC-with-the-PMT-beam-readout-window)
+
+### Swizzler
 * [Run the Swizzler](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Run-the-Swizzler)
+* [Get the swizzler and rawdigitswriter to build](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/get-the-swizzler-and-rawdigitswriter-to-build)
+
+### LArLite
+* [Extend LArSoft Data Types]
+
+### Run on the Grid
+* [Setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
+* [Write a project.py xml file](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job)
+
+### Misc.
+* [Find the data](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-the-data-lives)
+
 
 ## Wow, I wish I could search this wiki
 
