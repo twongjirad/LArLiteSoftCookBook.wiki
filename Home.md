@@ -24,6 +24,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 
 ### Whatever
 * [Find the data](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-the-data-lives)
+* [Use PyLArD](https://github.com/twongjirad/pylard/wiki/uBooNE-Meeting-Demo)
 
 
 ## Wow, I wish I could search this wiki
