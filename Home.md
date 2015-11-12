@@ -16,6 +16,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 
 ### LArLite
 * [Extend LArSoft Data Types](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Extend-LArSoft-Data-Types)
+* [I/O With LArLite Data Files](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/IO-With-LArLite-Datafiles)
 * LArLitify (i.e. run LiteMaker)
 
 ### Run on the Grid
