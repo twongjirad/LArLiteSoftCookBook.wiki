@@ -1,4 +1,4 @@
-### the answer
+### The answer
 
 checkout the scripts [here](https://github.com/twongjirad/LArLiteSoftCookBook/tree/master/examples/gensingleparticle_wbeamwin)
 
@@ -12,7 +12,7 @@ Hopefully it merges without a problem.
 
 The scripts above show where to insert it in the processing chain (i.e. the detsim stage).
 
-### annotation
+### Annotation
 
 by default, the PMT readout will only produce cosmic discriminator windows. This is because the event generator (larsim/EventGenerator/SingleGen_module.cc) does not make a sim::BeamGateInfo data product (larsim/Simulation/BeamGateInfo). This is used by ubooncecode/uboone/OpticalADCSim_module.cc to determine if a beam window readout is needed.
 
