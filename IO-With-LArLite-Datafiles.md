@@ -34,4 +34,4 @@ Other times if you inspect the help menu you'll find that calling certain functi
 
 An example of an inefficient, yet sill effective code is [here](https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/LArLite_IO_example.py)
 
-
+Among other things this code reads in the position and initial particle energy of some Monte Carlo single  generated particle. It also reads in some data from opflash whih was run on said MC sample such as Total PEs and time since trigger.
