@@ -1,9 +1,9 @@
 ### the answer
 1. [Checkout/Re-setup](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment) a uboone environment
 
-2. uncomment addsubdirectory(RawData) command in uboonecode/uboone/CMakeList.txt
+2. Uncomment addsubdirectory(RawData) command in uboonecode/uboone/CMakeList.txt
 
-3. setup uboonedaq_datatypes:
+3. Setup uboonedaq_datatypes:
 
     setup uboonedaq_datatypes [version] -q [qualifier] 
     
