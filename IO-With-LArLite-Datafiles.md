@@ -1,6 +1,5 @@
 If you are at this stage then you have presumably taken some events, done some sort of analysis on them, and then generated a LArLite type ROOT file. In order to access the data, use the larlite data manager tool. The general method goes as follows (in Python)
 
-`from ROOT import larlite
-YourManagerName = larlite.storage_manager()
-YourManagerName = set_io_mode(YourManagerName.kREAD) # or kWRITE or kBOTH
-`
+     from ROOT import larlite
+     YourManagerName = larlite.storage_manager()
+     YourManagerName = set_io_mode(YourManagerName.kREAD) # or kWRITE or kBOTH
