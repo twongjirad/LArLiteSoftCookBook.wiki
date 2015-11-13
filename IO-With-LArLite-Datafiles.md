@@ -2,7 +2,7 @@ If you are at this stage then you have presumably taken some events, done some s
 
      from ROOT import larlite
      YOUR_MANAGER = larlite.storage_manager()
-     YOUR_MANAGER = set_io_mode(YOUR_MANAGER.kREAD) # or kWRITE or kBOTH
+     YOUR_MANAGER.set_io_mode(YOUR_MANAGER.kREAD) # or kWRITE or kBOTH
      YOUR_MANAGER.add_in_filename(YOUR_FILE)
      YOUR_MANAGER.set_in_rootdir("") #Must include even if trees are not in subdirs
      YOUR_MANAGER.open()
