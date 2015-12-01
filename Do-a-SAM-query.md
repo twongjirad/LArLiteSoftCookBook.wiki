@@ -20,6 +20,8 @@
 
 Note the run number button doesn't work (of course).
 
+Pick out raw binary only: file_format = binaryraw-uncompressed
+
 ## How to make a file list with file locations (for use in project.py)
 
 (note we will use files for run 3170 as an example)
