@@ -1,5 +1,16 @@
 ### The answer
 
+As of 12/3/2015 the readout beam window is now made by default. However, there are changes to the optical MC that now only reside in local directories.  I am not sure what the path is towards bringing these modifications back into the repo.
+
+But here is Taritree's local copy:
+
+    /uboone/app/users/tmw/dev/mcc7.0_kazu
+
+Here is the source from Kazu (warning this and the above will probably diverge): 
+
+    /uboone/app/users/uboonepro/mcc7.0/lar_v04_29_02
+
+
 checkout the scripts [here](https://github.com/twongjirad/LArLiteSoftCookBook/tree/master/examples/gensingleparticle_wbeamwin)
 
 note that any single particle fcl file (in ubooncode/fcl/gen/single) will "probably" work
