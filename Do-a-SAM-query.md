@@ -18,11 +18,12 @@
 
 [Defintion Editor] (http://samweb.fnal.gov:8480/sam/uboone/definition_editor/)
 
-Note the run number button doesn't work (of course).
+Tips:
 
 Pick out raw binary only: 
 
     file_format = binaryraw-uncompressed
+
 
 ## How to make a file list with file locations (for use in project.py)
 
