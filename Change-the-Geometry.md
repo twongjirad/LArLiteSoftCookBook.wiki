@@ -12,6 +12,6 @@ You'll need to change the following:
          ROOT:            "microboonev8.gdml"
          DisableWiresInG4: true                           # Whether to use wirefree geometry in LArG4                                                                                                              
                                                           #  As per Brians request, wire free file is specified by                                                                                                 
-                                                         #  [GDMLFileName]_nowires.gdml                                                                                                                           
+                                                          #  [GDMLFileName]_nowires.gdml                                                                                                                           
     }
 
