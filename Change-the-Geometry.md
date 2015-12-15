@@ -15,3 +15,12 @@ You'll need to change the following:
                                                           #  [GDMLFileName]_nowires.gdml                                                                                                                           
     }
 
+If DisableWiresInG4 is true, then it will look for a file [GDMLFilename]_nowires.gdml. If there is no such file, make sure this is set to false. (Or create an identical file with such a name.)
+
+The GDML file is found by searching the path in the FW_SEARCH_PATH environment variable. Type 'echo $FW_SEARCH_PATH' to see what's in it.  You'll see a folder in the beginning that looks something like: 
+
+[working directory]/build_slf6.x86_64/uboonecode/gdml
+
+Put your new GDML file into here.
+
+Note that sensitive volumes for the optical detectors are created for every logical volume whose name is 'volOpDetSensitive'.
