@@ -38,6 +38,10 @@ Now, bring in just the files we need. In srcs/uboone/uboonecode
     git checkout origin/feature/tmw_swtrigger_analyzer CMakeList.txt
     git checkout origin/feature/tmw_swtrigger_analyzer fcl/run_fememulator_fromraw.fcl
 
+Hmm. I am having trouble pushing items into this branch. For now, copy the above files from:
+
+    /uboone/app/users/tmw/projects/swtrigger/larsoft/srcs/uboonecode/uboone/Calibrations/Optical
+
 OK. now you need to modify the CMakeList.txt file so that it knows how to build and link against the software trigger repo. Open CMakeList.txt and edit the lines
 
     set( SWTRIGGER_LIBDIRECTORY /uboone/app/users/tmw/fememulator/build/lib )
