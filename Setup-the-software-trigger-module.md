@@ -71,7 +71,7 @@ Look at [this](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-q
 
 Or if you want EXT unbiased events use
 
-   ub_project.stage=mergeext_unbiased
+    ub_project.stage=mergeext_unbiased
 
 in your sam query to get swizzled unbiased, EXT events.
 
