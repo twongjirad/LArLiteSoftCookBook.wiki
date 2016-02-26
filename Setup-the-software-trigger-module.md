@@ -60,5 +60,7 @@ Get coffee. I hope it works.
 
 I usually analyze right from the binary.  Look in the fcl folder and try:
 
-    lar -c fcl/run_fememulator_fromraw.fcl -s <some udaq file>
+    lar -c fcl/run_fememulator_fromraw.fcl -s <some ubdaq file>
+
+Look at [this](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query) if you want to try and find a recent binary file.
 
