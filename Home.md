@@ -10,6 +10,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Setup a Uboonecode environment](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment)
 * [Make single particle MC with the PMT beam readout window](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/make-single-particle-MC-with-the-PMT-beam-readout-window)
 * [Change the Geometry](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Change-the-Geometry)
+* [Setup a specific tagged version of uboonecode](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Checkout-a-specific-Tag-of-UBooNE-Code)
 
 ### Swizzle
 * [Run the Swizzler](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Run-the-Swizzler)
