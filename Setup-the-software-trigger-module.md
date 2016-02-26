@@ -37,8 +37,9 @@ Now, bring in just the files we need. In srcs/uboone/uboonecode
     git checkout origin/feature/tmw_swtrigger_analyzer FEMemulator_module.cc
     git checkout origin/feature/tmw_swtrigger_analyzer CMakeList.txt
     git checkout origin/feature/tmw_swtrigger_analyzer fcl/run_fememulator_fromraw.fcl
+    git checkout origin/feature/tmw_swtrigger_analyzer fcl/run_fememulator_fromswizzled.fcl
 
-Hmm. I am having trouble pushing items into this branch. For now, copy the above files from:
+Hmm. I am having trouble pushing these items into this branch. For now, copy the above files from:
 
     /uboone/app/users/tmw/projects/swtrigger/larsoft/srcs/uboonecode/uboone/Calibrations/Optical
 
@@ -62,5 +63,15 @@ I usually analyze right from the binary.  Look in the fcl folder and try:
 
     lar -c fcl/run_fememulator_fromraw.fcl -s <some ubdaq file>
 
-Look at [this](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query) if you want to try and find a recent binary file.
+You can also run from a swizzled file
+
+    lar -c fcl/run_fememulator_fromswizzled.fcl
+
+Look at [this](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query) if you want to try and find a recent binary file. 
+
+Or if you want EXT unbiased events use
+
+   ub_project.stage=mergeext_unbiased
+
+in your sam query to get swizzled unbiased, EXT events.
 
