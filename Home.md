@@ -30,6 +30,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Where are the latest MC files?](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-are-the-latest-MC-files%3F)
 * [Use PyLArD](https://github.com/twongjirad/pylard/wiki/uBooNE-Meeting-Demo)
 * [Do a SAMweb query](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query)
+* [Inspect a DAQ config fcl file ](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Get-the-DAQ-config)
 
 
 ## Wow, I wish I could search this wiki
