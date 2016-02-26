@@ -1,0 +1,60 @@
+### First
+
+Before doing anything, setup a uboonecode environment. This is optional, but recommended. It helps to get you the right versions of CMake and gcc.
+
+### Clone and build the software trigger repo
+
+At some working directory of your choosing
+
+    git clone https://github.com/twongjirad/fememulator.git
+    source configure_gpvm.sh (only if you DID NOT setup a uboonecode environment)
+    cmake CMakeList.txt
+    make
+
+If things went well you'll find libSWTriggerBase.so and libFEMTrigger.so in build/lib
+
+You might see the following problems:
+
+* something about how stdc++11 is not a valid flag: sometimes, for whatever reason cmake will find the old gcc version on the gpvm (in /usr/bin/gcc). This is gcc 4.4. (To check type 'which gcc' to make sure you have the correct gcc setup).  If this happens, one hacky solution is to go into the CMakeCache.txt and change the GCC versions
+
+set
+
+    CMAKE_C_COMPILER:FILEPATH=gcc
+
+and
+
+    CMAKE_CXX_COMPILER:FILEPATH=g++
+
+### Get the software trigger analyzer from the right branch
+
+Note, at some point this needs to go into develop. The question of how to deal with the dependency software trigger repo has to be figured out first.
+
+I know this works with uboonecode version: v04_26_04_05. The fastest thing is to setup an environment with this version. [Setup a uboonecode environment.](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment) [Then checkout the specific tagged version.](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Checkout-a-specific-Tag-of-UBooNE-Code)
+
+Now, bring in just the files we need. In srcs/uboone/uboonecode
+
+    cd Calibration/Optical
+    git checkout origin/feature/tmw_swtrigger_analyzer FEMemulator_module.cc
+    git checkout origin/feature/tmw_swtrigger_analyzer CMakeList.txt
+    git checkout origin/feature/tmw_swtrigger_analyzer fcl/run_fememulator_fromraw.fcl
+
+OK. now you need to modify the CMakeList.txt file so that it knows how to build and link against the software trigger repo. Open CMakeList.txt and edit the lines
+
+    set( SWTRIGGER_LIBDIRECTORY /uboone/app/users/tmw/fememulator/build/lib )
+    set( SWTRIGGER_INCDIRECTORY /uboone/app/users/tmw/fememulator  )
+
+
+Note those paths is where my copy lives.
+
+### Start the build
+
+    mrb i
+
+Get coffee. I hope it works.
+
+### What should I run?
+
+I usually analyze right from the binary.  Look in the fcl folder and try:
+
+    lar -c fcl/run_fememulator_fromraw.fcl -s <some udaq file>
+
