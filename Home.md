@@ -12,6 +12,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Change the Geometry](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Change-the-Geometry)
 * [Setup a specific tagged version of uboonecode](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Checkout-a-specific-Tag-of-UBooNE-Code)
 * [Setup the software trigger analyzer, FEMemulator_module](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-the-software-trigger-module)
+* [Not waste so much time building the code](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Not-waste-so-much-time-building-the-code)
 
 ### Swizzle
 * [Run the Swizzler](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Run-the-Swizzler)
