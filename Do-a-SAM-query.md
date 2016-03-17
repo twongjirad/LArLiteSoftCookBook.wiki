@@ -24,13 +24,17 @@ Pick out raw binary only:
 
     file_format = binaryraw-uncompressed
 
-Merged EXT+BNB events:
+Merged EXT+BNB events (swizzled):
 
     ub_project.stage=mergeext_bnb
 
-Merged BNB events:
+Merged BNB events (swizzeld):
 
     ub_project.stage=mergebnb
+
+Reco1 files:
+
+    ub_project.stage=reco1
 
 ## How to make a file list with file locations (for use in project.py)
 
