@@ -9,14 +9,16 @@ At some working directory of your choosing
     git clone https://github.com/twongjirad/fememulator.git
     source configure_gpvm.sh (if you DID NOT setup a uboonecode environment)
     source configure.sh (if you DID setup a uboonecode env. *RECOMMENDED*)
-    cmake CMakeList.txt
+    mkdir build
+    cd build
+    cmake ../CMakeList.txt
     make
 
 If things went well you'll find libSWTriggerBase.so and libFEMTrigger.so in build/lib
 
 You might see the following problems:
 
-* something about how stdc++11 is not a valid flag: sometimes, for whatever reason cmake will find the old gcc version on the gpvm (in /usr/bin/gcc). This is gcc 4.4. (To check type 'which gcc' to make sure you have the correct gcc setup).  If this happens, one hacky solution is to go into the CMakeCache.txt and change the GCC versions
+* something about how stdc++11 is not a valid flag: sometimes, for whatever reason cmake will find the old gcc version on the gpvm (in /usr/bin/gcc). This is gcc 4.4. Look at the output of CMake closely to see which c++ and c compiler it identified.  If this happens, one hacky solution is to go into the CMakeCache.txt and set the compilers.
 
 set
 
@@ -25,6 +27,15 @@ set
 and
 
     CMAKE_CXX_COMPILER:FILEPATH=g++
+
+Once you make this change run (from the build directory)
+
+    cmake ../CMakeCache.txt
+
+If all is well type the following to build:
+
+    make
+
 
 ### Get the software trigger analyzer from the right branch
 
