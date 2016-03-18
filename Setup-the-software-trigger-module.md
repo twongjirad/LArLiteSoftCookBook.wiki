@@ -1,8 +1,12 @@
+### Quick Note
+
+There are two pieces of code to setup. The first is the software trigger algorithm, which exists in its own repository.  (It will eventually become a UPS product.) The second is the larsoft modules which can call this code. These live in [larsoft]/srcs/uboonecode/Calibration/Optical.
+
 ### First
 
 Before doing anything, setup a uboonecode environment. This is optional, but recommended. It helps to get you the right versions of CMake and gcc.
 
-### Clone and build the software trigger repo
+### Clone and build the (external) software trigger repo
 
 At some working directory of your choosing
 
