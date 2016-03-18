@@ -7,7 +7,8 @@ Before doing anything, setup a uboonecode environment. This is optional, but rec
 At some working directory of your choosing
 
     git clone https://github.com/twongjirad/fememulator.git
-    source configure_gpvm.sh (only if you DID NOT setup a uboonecode environment)
+    source configure_gpvm.sh (if you DID NOT setup a uboonecode environment)
+    source configure.sh (if you DID setup a uboonecode env. *RECOMMENDED*)
     cmake CMakeList.txt
     make
 
