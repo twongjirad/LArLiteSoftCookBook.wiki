@@ -91,3 +91,12 @@ Or if you want EXT unbiased events use
 
 in your sam query to get swizzled unbiased, EXT events.
 
+### Prepping your build to run on the Grid
+
+Because the software trigger code is not yet a UPS repository, one must perform an additional step in order to get your build to run on the grid.
+
+You have to copy the libraries of the software trigger, found in [software trig dir]/build/lib into the localProducts folder.
+
+    cp $SWTRIGDIR/build/lib/* $MRB_INSTALL/uboonecode/v04_26_04_05/slf6.x86_64.e7.prof/lib
+
+Note that your version of uboonecode might be different of course.
