@@ -100,3 +100,8 @@ You have to copy the libraries of the software trigger, found in [software trig 
     cp $SWTRIGDIR/build/lib/* $MRB_INSTALL/uboonecode/v04_26_04_05/slf6.x86_64.e7.prof/lib
 
 Note that your version of uboonecode might be different of course.
+
+Finally, make sure to tar it up before sending out to the grid: 
+
+    make_tar_uboone.sh larsoft.tar
+
