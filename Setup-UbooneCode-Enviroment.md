@@ -64,5 +64,5 @@ Next time to reload this environment
     mrbsetenv
 
 
-Note, that by default, when you check out a new copy of uboonecode (the 'mrb g' command above), you are placed on the develop branch.   
+Note, that by default, when you check out a new copy of uboonecode (the 'mrb g' command above), you are placed on the develop branch.   If you want to checkout a specific tagged version of uboonecode, then checkout this [page](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Checkout-a-specific-Tag-of-UBooNE-Code).
     
