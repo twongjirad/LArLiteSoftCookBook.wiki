@@ -6,7 +6,7 @@
     mkdir myubcode
     cd myubcode
     mrb newDev
-    source source localProducts_larsoft_v05_08_00_e9_prof/setup
+    source localProducts_larsoft_v05_08_00_e9_prof/setup
     cd srcs
     mrb g uboonecode
     mrbsetenv
@@ -24,9 +24,9 @@ print out a list of uboonecode versions
 
     ups list -aK+ uboonecode
 
-setup the version you desire.  for this example using "v04_29_00" with qualifier "e9:prof". The version updates a lot.
+setup the version you desire.  for this example using "v05_08_00" with qualifier "e9:prof". The version updates a lot.
 
-    setup uboonecode v04_29_00 -q e9:prof
+    setup uboonecode v05_08_00 -q e9:prof
 
 make a new directory for your copy of uboonecode
 
@@ -63,4 +63,6 @@ Next time to reload this environment
     source localProducts*/setup
     mrbsetenv
 
+
+Note, that by default, when you check out a new copy of uboonecode (the 'mrb g' command above), you are placed on the develop branch.   
     
