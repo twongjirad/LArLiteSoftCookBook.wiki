@@ -33,7 +33,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Use PyLArD](https://github.com/twongjirad/pylard/wiki/uBooNE-Meeting-Demo)
 * [Do a SAMweb query](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query)
 * [Inspect a DAQ config fcl file ](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Get-the-DAQ-config)
-
+* [Event Rate per 6.6E20 POT from TDR](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Event-Rate-from-TDR)
 
 ## Wow, I wish I could search this wiki
 
