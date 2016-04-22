@@ -11,6 +11,6 @@
 
 It will output a RawDigitWriter file for PMT only data. This is just a simple ROOT tree with a vector of waveforms. There are other branches to tell what event number, run, channel, etc. is associated with this waveform.
 
-Annotated
+### Annotated
 
 last checked 4/22 on develop
