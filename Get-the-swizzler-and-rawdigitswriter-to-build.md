@@ -5,7 +5,7 @@
 
 3. Setup uboonedaq_datatypes:
 
-    setup uboonedaq_datatypes [version] -q [qualifier] 
+     setup uboonedaq_datatypes [version] -q [qualifier] 
     
 
 4. mrb i
