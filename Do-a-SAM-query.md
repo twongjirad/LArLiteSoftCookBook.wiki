@@ -46,6 +46,43 @@ Reco1 files:
 
         samweb list-files "run_number 3170" | sort | awk '{print "/pnfs/uboone/data/uboone/raw/online/assembler/v6_00_00/00/00/31/70/"$0}' > filelist_run3170.txt
 
+## How to get file meta data
+
+Example
+
+    samweb get-metadata PhysicsRun-2016_2_23_17_14_14-0005121-00004_20160224T073553_ext_bnb_20160224T215538_merged_20160411T145529_reco1_20160412T111133_reco2.root
+
+Returns
+
+             File Name: PhysicsRun-2016_2_23_17_14_14-0005121-00004_20160224T073553_ext_bnb_20160224T215538_merged_20160411T145529_reco1_20160412T111133_reco2.root                      
+               File Id: 8723440
+           Create Date: 2016-04-12T12:10:19+00:00
+                  User: uboonepro
+             File Type: data
+           File Format: artroot
+             File Size: 9385593090
+              Checksum: enstore:2906646635
+        Content Status: good
+                 Group: uboone
+             Data Tier: reconstructed
+           Application: art dataapr2016recostage2 v05_08_00
+           Event Count: 99
+           First Event: 2
+            Last Event: 244
+            Start Time: 2016-04-12T08:43:36+00:00
+              End Time: 2016-04-12T11:11:33+00:00
+              fcl.name: reco_uboone_data_Feb2016_driver_stage2.fcl
+           fcl.version: v05_08_00
+       ub_project.name: reco_outextbnb
+      ub_project.stage: reco2
+    ub_project.version: prod_v05_08_00
+                  Runs: 5121.0004 (physics)
+                        5121.0003 (physics)
+                        5121.0002 (physics)
+                        5121.0001 (physics)
+                        5121.0000 (physics)
+                Parents: PhysicsRun-2016_2_23_17_14_14-0005121-00004_20160224T073553_ext_bnb_20160224T215538_merged_20160411T145529_reco1.root
+
 ## Reference
 
 https://cdcvs.fnal.gov/redmine/projects/sam/wiki/User_Guide_for_SAM
