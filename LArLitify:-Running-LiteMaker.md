@@ -81,6 +81,12 @@ Then we can run this by
 
 Note that by default, the deconvolved wire products are not converted. You'll get a whole set of larlite files.
 
+## Running on the grid
+
+[See this.](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/LArLite-on-the-Grid)
+
+# Notes
+
 ## Notes on LArSoft/LArLite data translation
 
 So what is the point of LiteMaker, well, we are transferring data from one framework to another.  This means translating the LArSoft data type into the LArLite data type.  This isn't one-to-one. Mostly, in the LArLite version, all the LArSoft crap inherited from art is being stripped off.  This computer can't read our minds as to how to do this, so we need a conversion tool. This is LiteMaker.  
