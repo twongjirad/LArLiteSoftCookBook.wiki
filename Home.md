@@ -37,6 +37,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Inspect a DAQ config fcl file ](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Get-the-DAQ-config)
 * [Event Rate per 6.6E20 POT from TDR](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Event-Rate-from-TDR)
 * [Get to the slow monitor via VNC](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Log-into-the-slow-control-monitor-via-VNC)
+* [Deep Learning focused instructions](https://github.com/twongjirad/UBTutorials/wiki)
 
 ## Wow, I wish I could search this wiki
 
