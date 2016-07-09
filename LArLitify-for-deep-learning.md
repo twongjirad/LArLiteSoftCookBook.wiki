@@ -15,7 +15,7 @@ Then use the fcl files in uboonecode/job/deeplearn
 
 For example,
 
-   lar -c data_to_larlite.fcl -s [source larsoft file]
+    lar -c data_to_larlite.fcl -s [source larsoft file]
 
 ## Running on the grid
 
