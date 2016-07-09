@@ -31,7 +31,7 @@ In your uboonecode repository,
 
 OK. We now have a build of uboonecode with LiteScanner ready to go. How do we convert?  LiteMaker is a LarSoft EDAnalyzer, so do the usual, we add it to the list of modules for the lar exectuable to run using a fcl file.
 
-Now, there is a lot of data products stuffed into a LArSof art file for better or for worse. Often, you only care about a certain data product. So LiteMaker needs to be told what it should convert so that your files aren't filled with unwanted stuff. Also, a design choice is to be able to strip one set of data products into file A, another into file B, another into file C...  This allows one to grab a set of products into A. But then realize you also want B and have larlite combine those files together.  This comes at the cost of the user have to keep track of what files have what and what files go together.  
+Now, there is a lot of data products stuffed into a LArSof art file for better or for worse. Often, you only care about a certain data product. So LiteMaker needs to be told what it should convert so that your files aren't filled with unwanted stuff. Also, a design choice is to be able to strip one set of data products into file A, another into file B, another into file C...  This allows one to grab a set of products into A. But then realize you also want B and have larlite combine those files together.  Or one makes all the products, but transfers only those useful at the moment.  This comes at the cost of the user have to keep track of what files have what and what files go together.  
 
 Anyway, you'll find in the uboone/LiteMaker directory a 'job' directory.  It contains the fcl parameter sets that define an analyzer to extract a set of products. This directory has the following in it:
 
