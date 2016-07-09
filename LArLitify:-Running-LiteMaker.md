@@ -26,3 +26,20 @@ In your uboonecode repository,
          mrb i -j10
 
      Note: make sure you setup larlite above.  The build configuration in LiteMaker assumes the presence of LARLITE environment variables to find larlite headers and libraries.
+
+## LArSoft/LArLite data translation
+
+ 
+
+## Troubleshooting
+
+### linking problems
+
+You might see errors like this:
+
+
+     [100%] Linking CXX shared library ../../lib/libuboonecode_uboone_LiteMaker.so
+CMakeFiles/uboonecode_uboone_LiteMaker.dir/ScannerAlgo.cxx.o: In function `void larlite::ScannerAlgo::ScanData<MuCS::MuCSRecoData>(art::Handle<std::vector<MuCS::MuCSRecoData, std::allocator<MuCS::MuCSRecoData> > > const&, larlite::event_base*)':
+/uboone/app/users/tmw/dev/v05_08_00_02_supera/srcs/uboonecode/uboone/LiteMaker/ScannerAlgo.template.h:603: undefined reference to `larlite::mucsreco::mucsreco(float, float, float, float, float, float, float, float, float, int, int)'
+
+When cmake is at the 'linking' stage it is telling an executable or library of functions where to find the function and variable names the library uses.  When we get an undefined reference, it can't find those functions, nor the libraries for them. In this case, the LiteMaker library can't find the larlite version of the data product (here MuCS data). This probably means your larlite is out-dated. Go to your larlite folder, do git pull, then rebuild.
