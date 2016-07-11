@@ -11,7 +11,7 @@ one can do this (after setting up and checking out uboonecode)
 
 Then setup this code to be able to [larlitify](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/LArLitify:-Running-LiteMaker)
 
-Then use the fcl files in uboonecode/job/deeplearn
+Then use the fcl files in uboonecode/fcl/deeplearn
 
 For example,
 
