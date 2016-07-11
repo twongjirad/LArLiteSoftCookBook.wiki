@@ -35,7 +35,7 @@ So...
    2. go to your larlite folder
    3. setup larlite (i.e. put folders containing binaries and libraries into your PATH and LD_LIBRARY_PATH; setup LARLITE environment variables)
 
-         source configure/setup.sh
+         source config/setup.sh
 
 
 
