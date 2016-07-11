@@ -22,7 +22,7 @@ So...
 
   4. configure larlite
      
-          source configure/setup.sh
+          source config/setup.sh
 
   5. build (optional with 4 cores using the -j4 argument)
 
