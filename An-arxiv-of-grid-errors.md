@@ -22,4 +22,6 @@ where `11390277.0@fifebatch1.fnal.gov` is an example of a job id.  You'll get a 
   * `.out` is the standard output from the job
   * `.err` is the standard error output from the job
 
-# 
+# Trouble determining application name.
+
+This message is found in the `.out` file.
