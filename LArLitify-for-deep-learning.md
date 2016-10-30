@@ -20,3 +20,23 @@ For example,
 ## Running on the grid
 
 [See this.](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/LArLite-on-the-Grid)
+
+## Comments
+
+Note that the UPS dependency configuration file (uboonecode/ups/product_deps) sets up a copy of larlite for you automatically.
+
+    ...
+    # Add the dependent product and version
+    
+    product          version
+    swtrigger       v02_02_01
+    larlite         v05_09_00
+    ...
+
+Do not setup your own larlite and then build the code.  To make sure the right larlite is being pointed to, try:
+
+    > echo $LARLITE_BASEDIR
+    /grid/fermiapp/products/uboone/larlite/v05_09_00/Linux64bit+2.6-2.12
+
+You can see the larlite copy lives in the ups product area (/grid/fermiapp/products/uboone).
+
