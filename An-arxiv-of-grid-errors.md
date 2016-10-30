@@ -43,3 +43,14 @@ What it is trying to do is dump the FCL configuration to standard out and then f
     > ART_DEBUG_CONFIG=1 lar -c mcc7_cosmic_extbnb_detsim_to_larlite.fcl 2>&1 > /dev/null | grep process_name: | tr -d '"' | awk '{print $2}'
     MCCEXTBNB2LL
 
+## possible solution: the FCL on the grid isn't working
+
+Note that `process_name` is usually right at the top of the output. This might mean that the fcl configuration cannot be completed, often from a missing fcl file when running on the grid.
+
+If you modify a fcl file, you need to run `mrb i` to make sure it gets install in the correct location.  You also need to run `make_tar_uboone.sh`, which produces the tar file of your uboonecode copy that will run on the grid. (see grid instructions wiki). For code being run on a worker node, the folder it looks at will be in
+
+    localProducts_larsoft_v05_08_00_e9_prof/uboonecode/v05_08_00_01/job
+
+Note that `v05_08_00_e9_prof` and `v05_08_00_01` will change with your version of uboonecode.
+
+Make sure that after you run `mrb i`, all the fcl files you need are there.  You can also double check the tarball from `make_tar_uboone.sh`.  Untar the one you think it getting sent to the grid. Verify that the fcl file is in the job folder of the tarball output.
