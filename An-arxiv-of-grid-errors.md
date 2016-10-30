@@ -47,7 +47,7 @@ What it is trying to do is dump the FCL configuration to standard out and then f
 
 Note that `process_name` is usually right at the top of the output. This might mean that the fcl configuration cannot be completed, often from a missing fcl file when running on the grid.
 
-If you modify a fcl file, you need to run `mrb i` to make sure it gets install in the correct location.  You also need to run `make_tar_uboone.sh`, which produces the tar file of your uboonecode copy that will run on the grid. (see grid instructions wiki). For code being run on a worker node, the folder it looks at will be in
+If you modify a fcl file, you need to run `mrb i` to make sure it gets installed in the correct location.  You also need to run `make_tar_uboone.sh`, which produces the tar file of your uboonecode copy that will run on the grid. (see grid instructions wiki page). For code being run on a worker node, the folder it looks at will be in
 
     localProducts_larsoft_v05_08_00_e9_prof/uboonecode/v05_08_00_01/job
 
@@ -57,4 +57,4 @@ Make sure that after you run `mrb i`, all the fcl files you need are there.  You
 
 ### specific example
 
-I added a new lartify module to produce the data product that contains TPC wire statuses.  I made a new fcl `litemc_chstatus.fcl` and included it into my driver fcl file via `#include "litemc_chstatus.fc"`.  Iteratively, it worked just fine.  But I failed to get it into the `job` folder before I tarred up by copy of uboonecode.  To fix it, I copied the fcl file into `uboone/LiteMaker/job/litemc`, ran `mrb i`, and verified it got installed into the localProducts job folder. I then tarred up the modified copy and tried again. This seem to fix the problem.
+I added a new lartify module to produce the data product that contains TPC wire statuses.  I made a new fcl `litemc_chstatus.fcl` and included it into my driver fcl file via `#include "litemc_chstatus.fc"`.  Running interactively on the gpvms, it worked just fine.  But I failed to get it into the `job` folder before I tarred up by copy of uboonecode.  To fix it, I copied the fcl file into `uboone/LiteMaker/job/litemc`, ran `mrb i`, and verified it got installed into the localProducts job folder. I then tarred up the modified copy and tried again. This seem to fix the problem.
