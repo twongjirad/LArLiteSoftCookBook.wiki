@@ -53,4 +53,8 @@ If you modify a fcl file, you need to run `mrb i` to make sure it gets install i
 
 Note that `v05_08_00_e9_prof` and `v05_08_00_01` will change with your version of uboonecode.
 
-Make sure that after you run `mrb i`, all the fcl files you need are there.  You can also double check the tarball from `make_tar_uboone.sh`.  Untar the one you think it getting sent to the grid. Verify that the fcl file is in the job folder of the tarball output.
+Make sure that after you run `mrb i`, all the fcl files you need are there.  You can also double check the tarball from `make_tar_uboone.sh`.  Untar the one you think is getting sent to the grid. Verify that the fcl file is in the job folder of the tarball output.
+
+### specific example
+
+I added a new lartify module to produce the data product that contains TPC wire statuses.  I made a new fcl `litemc_chstatus.fcl` and included it into my driver fcl file via `#include "litemc_chstatus.fc"`.  Iteratively, it worked just fine.  But I failed to get it into the `job` folder before I tarred up by copy of uboonecode.  To fix it, I copied the fcl file into `uboone/LiteMaker/job/litemc`, ran `mrb i`, and verified it got installed into the localProducts job folder. I then tarred up the modified copy and tried again. This seem to fix the problem.
