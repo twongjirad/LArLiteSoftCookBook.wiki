@@ -24,4 +24,22 @@ where `11390277.0@fifebatch1.fnal.gov` is an example of a job id.  You'll get a 
 
 # Trouble determining application name.
 
-This message is found in the `.out` file.
+This message is found in the `.out` file.  It comes from calling the launch script (`.sh`) and involves the following block:
+
+    export ART_DEBUG_CONFIG=1
+    APPNAME=`lar -c $FCL 2>&1 > /dev/null | grep process_name: | tr -d '"' | awk '{print $2}'`
+    if [ $? -ne 0 ]; then
+       echo "lar -c $FCL failed to run. May be missing a ups product, library, or fcl file."
+       exit 1
+    fi
+    unset ART_DEBUG_CONFIG
+    if [ x$APPNAME = x ]; then
+      echo "Trouble determining application name."
+      exit 1
+    fi
+
+What it is trying to do is dump the FCL configuration to standard out and then find the name of the job.  As a test one can try to run the same command with the intended fcl file:
+
+    > ART_DEBUG_CONFIG=1 lar -c mcc7_cosmic_extbnb_detsim_to_larlite.fcl 2>&1 > /dev/null | grep process_name: | tr -d '"' | awk '{print $2}'
+    MCCEXTBNB2LL
+
