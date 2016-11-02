@@ -4,11 +4,19 @@ The fcl files to do this are on a special branch.  So first, one needs to setup 
 
 As of the time of this writing, checkout the write base uboonecode, do
 
+    source /grid/fermiapp/products/uboone/setup_uboone.sh
     setup uboonecode v05_08_00_02 -q e9:prof
+    mkdir myubcode
+    cd myubcode
+    mrb newDev
+    source localProducts_larsoft_v05_08_00_e9_prof/setup
+    cd srcs
+    mrb g uboonecode
 
 and then one can do this (after setting up and checking out uboonecode) to get the right branch
 
-     git checkout -b [username]_v05_08_00_01_dl_v00 origin/v05_08_00_01_dl_v00
+    cd uboonecode
+    git checkout -b [username]_v05_08_00_01_dl_v00 origin/v05_08_00_01_dl_v00
 
 Then setup this code to be able to [larlitify](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/LArLitify:-Running-LiteMaker)
 
