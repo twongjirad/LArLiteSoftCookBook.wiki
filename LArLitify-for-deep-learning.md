@@ -2,7 +2,7 @@ This is a special case for lartifying.  Some first calibration adjustments are m
 
 The fcl files to do this are on a special branch.  So first, one needs to setup a uboonecode environment and checkout the special DL branch.
 
-As of the time of this writing, checkout the write base uboonecode, do
+As of the time of this writing, checkout the correct base uboonecode version, do
 
     source /grid/fermiapp/products/uboone/setup_uboone.sh
     setup uboonecode v05_08_00_02 -q e9:prof
