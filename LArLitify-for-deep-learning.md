@@ -18,6 +18,16 @@ and then one can do this (after setting up and checking out uboonecode) to get t
     cd uboonecode
     git checkout -b [username]_v05_08_00_01_dl_v00 origin/v05_08_00_01_dl_v00
 
+Finally, set the environment:
+
+    mrbsetenv
+
+And build
+
+    mrb i -j4
+
+Note that you will probably see errors when you run `mrbsetenv`.  See the 'tweak' section on how to properly deviate from the standard procedure and fix the slight problem.
+
 Then setup this code to be able to [larlitify](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/LArLitify:-Running-LiteMaker)
 
 Then use the fcl files in uboonecode/fcl/deeplearn
