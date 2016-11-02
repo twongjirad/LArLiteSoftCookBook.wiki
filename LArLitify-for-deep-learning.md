@@ -2,18 +2,19 @@ This is a special case for lartifying.  Some first calibration adjustments are m
 
 The fcl files to do this are on a special branch.  So first, one needs to setup a uboonecode environment and checkout the special DL branch.
 
-As of the time of this writing, checkout the correct base uboonecode version, do
+As of the time of this writing, checkout the correct base uboonecode version, go to a folder where you want your code to live -- probably somewhere under `/uboone/app/users/[your_user_name]`.
 
+    
     source /grid/fermiapp/products/uboone/setup_uboone.sh
-    setup uboonecode v05_08_00_02 -q e9:prof
-    mkdir myubcode
-    cd myubcode
+    mkdir v06_13_00_dl
+    cd v06_13_00_dl
+    setup uboonecode v06_13_00_dl -q e10:prof
     mrb newDev
-    source localProducts_larsoft_v05_08_00_e9_prof/setup
+    source localProducts_larsoft_v06_13_00_e10_prof/setup
     cd srcs
     mrb g uboonecode
 
-and then one can do this (after setting up and checking out uboonecode) to get the right branch
+Note that `v06_13_00_dl` is just the name of the folder containing your copy of the code. You can name it whatever you like.  Once the environment is setup, and you've grabbed the code,  get the official DL branch
 
     cd uboonecode
     git checkout -b [username]_v05_08_00_01_dl_v00 origin/v05_08_00_01_dl_v00
