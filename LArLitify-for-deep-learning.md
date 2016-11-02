@@ -8,7 +8,7 @@ As of the time of this writing, checkout the correct base uboonecode version, go
     source /grid/fermiapp/products/uboone/setup_uboone.sh
     mkdir v06_11_00_dl
     cd v06_11_00_dl
-    setup uboonecode v06_11_00_dl -q e10:prof
+    setup uboonecode v06_11_00 -q e10:prof
     mrb newDev
     source localProducts_larsoft_v06_11_00_e10_prof/setup
     cd srcs
