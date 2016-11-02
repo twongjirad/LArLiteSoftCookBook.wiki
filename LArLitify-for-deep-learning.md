@@ -17,13 +17,23 @@ As of the time of this writing, checkout the correct base uboonecode version, go
 Note that `v06_11_00_dl` is just the name of the folder containing your copy of the code. You can name it whatever you like.  Once the environment is setup, and you've grabbed the code,  get the official DL branch
 
     cd uboonecode
-    git checkout -b [username]_v05_08_00_01_dl_v00 origin/v05_08_00_01_dl_v00
+    git checkout -b git checkout -b [username]_v06_11_00_dl_v01 origin/v06_11_00_dl_v01
+
+Note that `[username]_v06_11_00_dl_v01` can be anything you want. This is just one type of convention.
 
 Finally, set the environment:
 
     mrbsetenv
 
-And build
+You should see no errors. It'll look like this:
+
+    > mrbsetenv
+    > The working build directory is /uboone/app/users/tmw/dev/v06_11_00_dl/build_slf6.x86_64
+    > The source code directory is /uboone/app/users/tmw/dev/v06_11_00_dl/srcs
+    > ----------- check this block for errors -----------------------
+    > ----------------------------------------------------------------
+
+And then build the code.
 
     mrb i -j4
 
