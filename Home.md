@@ -1,6 +1,6 @@
 Welcome to the LArLiteSoftCookBook wiki!
 
-Dear Future Taritree,
+Dear Future Self,
 
 I hope you've been good about writing down the incantations (accio larsoft!!) needed to make things work.  If not, I'm here to bail you out.
 
