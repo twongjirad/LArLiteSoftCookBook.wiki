@@ -7,7 +7,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 ## Crap, how do I..?
 
 ### LArSoft
-* [Setup UPS, thing thing to use to setup software](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Software-using-UPS)
+* [Setup UPS, that thing to use to setup software](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Software-using-UPS)
 * [Setup a Uboonecode environment](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment)
 * [Make single particle MC with the PMT beam readout window](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/make-single-particle-MC-with-the-PMT-beam-readout-window)
 * [Change the Geometry](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Change-the-Geometry)
