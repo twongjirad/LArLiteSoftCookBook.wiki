@@ -9,6 +9,7 @@ The steps are a bit involved and are as follows:
   * make simlinks to the larlite files
   * setup a process ID file which maps the job process id to a set of larlite files
   * make a set of input filelists which provides the path to larlite files a job will run on
+  * copy the prcoess ID file to pnfs, so that it can be transferred to a worker node
   * copy the input filelists to pnfs, so that they can be transferred to a worker node
   * modify a bash script that your worker nodes on the grid will run
   * setup your project.py file to run your bash script
@@ -87,3 +88,49 @@ The basic idea is that we will map a process ID to a file ID.  The process ID is
 Before we run `supera` we will need to transfer the set of larlite files to the worker node.  We can do this through a txt file that has the path to the files we want.  There is a script to build such file lists.  In the DL branch, the folder `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools`, will contain the script, `make_procs.py`.
 
 For now, Taritree was lazy and there are no command line inputs.
+
+In the script, you need to define the following variables
+
+| variable | meaning |
+| -------- | -------------- |
+| original_procs_file | original process ID file made in the previous step |
+| out_procfile | output process file where finished file IDs are removed |
+| tmp_inputlist_dir | folder where input files are written to |
+| larlite_simlink_dir | folder with larlite simlinks made in a previous step |
+| supera_outdir | where the supera output files (or simlinks to files) live. where script looks to see which file IDs have been finished. |
+| ismc | If MC or not. If MC, there are additional files we give to `supera` |
+
+
+## Copy the process ID file to pnfs
+
+Put it somewhere on PNFS. We will ask the worker node to copy it.
+
+## Copy the input filelists to pnfs
+
+Put the folder of input files somewhere on PNFS. They will get copied to the worker nodes.
+
+## Copy the Supera config file you want to use to PNFS
+
+Examples for 
+
+* data: `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools/supera_bnb_cosmic.cfg`
+* MC: `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools/supera_mcc7_bnb_cosmic.cfg`
+
+## Modify a bash script that your worker nodes on the grid will run
+
+In `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools`, make a copy of either `run_grid_supera_example_mc.sh` or `run_grid_supera_example_data.sh` depending on if your files are for data or MC.  We'll have to make some modifications.
+
+### set the path to your current process ID file
+
+    # copy over the procs file                                                                                                                                                                              
+    ifdh cp /pnfs/uboone/persistent/users/tmw/dl_thrumu/simlinks/procs.txt .
+
+### set the path to your supera cfg file
+
+    # copy over config                                                                                                                                                                                      
+    ifdh cp /pnfs/uboone/persistent/users/tmw/supera_mcc7_bnb_cosmic.cfg .
+
+### set the path to you input file lists
+
+    # get flist                                                                                                                                                                                             
+    flist=`echo ${LARLITE_FILEID} | awk '{ printf("/pnfs/uboone/persistent/users/tmw/dl_thrumu/jobfilelists/mcc7_cosmic_v00_p00/flist_%04d.txt",$1)}'`
