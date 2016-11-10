@@ -47,6 +47,43 @@ In the fcl folder of the DL uboonecode branch, you'll find a python script `srcs
 
 As the above says, provide the xml file you used to larlitify your larsoft files, and then provide a folder where simlinks to the output of your grid jobs should go.  Note: you should put that folder somewhere on PNFS (`/pnfs/uboone/scratch/users/` or `/pnfs/uboone/persistent/users/`).
 
-After you run it, you should find in the output folder, simlinks with ordered by a number:
+After you run it, you should find in the output folder, simlinks with ordered by a number. As an example:
 
+    > ifdh ls /pnfs/uboone/persistent/users/tmw/dl_thrumu/simlinks/mcc7_bnb_cosmic_v00_p00
+    ...
+    /pnfs/fnal.gov/usr/uboone/persistent/users/tmw/dl_thrumu/simlinks/mcc7_bnb_cosmic_v00_p00/larlite_mcinfo_0018.root
+    /pnfs/fnal.gov/usr/uboone/persistent/users/tmw/dl_thrumu/simlinks/mcc7_bnb_cosmic_v00_p00/larlite_mcinfo_0019.root
+    ...
+    /pnfs/fnal.gov/usr/uboone/persistent/users/tmw/dl_thrumu/simlinks/mcc7_bnb_cosmic_v00_p00/larlite_wire_0018.root
+    /pnfs/fnal.gov/usr/uboone/persistent/users/tmw/dl_thrumu/simlinks/mcc7_bnb_cosmic_v00_p00/larlite_wire_0019.root
+    ...
     
+
+## setup a process ID files 
+
+This file will help the worker node map its process id to a set of larlite files.  To start, you should have a certain number of files to get through. We need to make a text file with a sequence from 0 to N-1 ID numbers:
+
+    > seq 0 N > original_processid_set.txt
+
+Open it, and you'll see a bunch of numbers in order:
+
+    > cat original_processid_set.txt
+    0
+    1
+    2
+    3
+    ...
+
+The basic idea is that we will map a process ID to a file ID.  The process ID is the line number in the text file. In the above, process ID of `2` will map to file ID `2`, which means supera will process files that look like
+    
+    larlite_opreco_0002.root
+    larlite_opdigit_0002.root
+    larlite_wire_0002.root
+    ...
+
+
+## Define input filelists
+
+Before we run `supera` we will need to transfer the set of larlite files to the worker node.  We can do this through a txt file that has the path to the files we want.  There is a script to build such file lists.  In the DL branch, the folder `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools`, will contain the script, `make_procs.py`.
+
+For now, Taritree was lazy and there are no command line inputs.
