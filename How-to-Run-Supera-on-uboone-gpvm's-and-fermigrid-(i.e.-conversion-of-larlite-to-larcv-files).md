@@ -32,5 +32,21 @@ If you setup the DL branch of ubooneboone code, larcv should also be setup in th
     ***********************
     usage: supera [cfg file] [output file] [input 1] [input 2] [input 3] [input 4]
 
+The following assumes you've set things up via the uboonecode DL branches:
 
+     remotes/origin/v05_08_00_01_dl_v00
+     remotes/origin/v06_11_00_dl_v01
 
+## Make simlinks
+
+In the fcl folder of the DL uboonecode branch, you'll find a python script `srcs/uboonecode/fcl/deeplearn/dl_production_v00/link_maker.py`.  The usage is:
+
+    > python link_maker.py
+    usage: link_maker.py [xmlfile] [folder where simlinks should be made]
+    special: if folder is simply kazu, links made at: '/uboone/data/users/kterao/dl_production_symlink_v00/%s' % UNIQUE_NAME
+
+As the above says, provide the xml file you used to larlitify your larsoft files, and then provide a folder where simlinks to the output of your grid jobs should go.  Note: you should put that folder somewhere on PNFS (`/pnfs/uboone/scratch/users/` or `/pnfs/uboone/persistent/users/`).
+
+After you run it, you should find in the output folder, simlinks with ordered by a number:
+
+    
