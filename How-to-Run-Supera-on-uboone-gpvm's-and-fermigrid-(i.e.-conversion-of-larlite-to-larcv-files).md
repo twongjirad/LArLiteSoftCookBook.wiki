@@ -85,7 +85,7 @@ The basic idea is that we will map a process ID to a file ID.  The process ID is
 
 ## Define input filelists
 
-Before we run `supera` we will need to transfer the set of larlite files to the worker node.  We can do this through a txt file that has the path to the files we want.  There is a script to build such file lists.  In the DL branch, the folder `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools`, will contain the script, `make_procs.py`.
+Before we run `supera` we will need to transfer the set of larlite files to the worker node.  We can do this through a txt file that has the path to the files we want.  There is a script to build such file lists.  In the DL branch, the folder `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools`, will contain the script, `make_input_filelists.py`.
 
 For now, Taritree was lazy and there are no command line inputs.
 
@@ -137,3 +137,20 @@ In `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools`, make a copy of either `run_g
 
     # input file list directory                                                                                                                                                                             
     inputlistdir=/pnfs/uboone/persistent/users/tmw/dl_thrumu/jobfilelists/data_extbnb_v00_p00
+
+## Setup your XML file
+
+Examples can be found at:
+
+* data: `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools/project_larv5_supera_extbnb_v00_p00.xml`
+* MC: `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools/project_larv5_supera_mcc7_bnb_cosmic_v00_p00.xml`
+
+## Submit
+
+    project.py --xml [xml file] --stage supera --submit
+
+## When all your jobs are done. Update your process file:
+
+Run `srcs/uboonecode/fcl/deeplearn/dl_production_v00/link_maker.py` again, but this time, point to your supera xml file.
+
+The run `make_input_filelists.py` to update the process ID list. Move this to PNFS.  Repeat until all the files have been made.
