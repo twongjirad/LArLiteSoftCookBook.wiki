@@ -122,15 +122,18 @@ In `srcs/uboonecode/fcl/deeplearn/gpvmsuperatools`, make a copy of either `run_g
 
 ### set the path to your current process ID file
 
-    # copy over the procs file                                                                                                                                                                              
-    ifdh cp /pnfs/uboone/persistent/users/tmw/dl_thrumu/simlinks/procs.txt .
+    # process ID file                                                                                                                                                                                       
+    procfile=/pnfs/uboone/persistent/users/tmw/dl_thrumu/simlinks/procs.txt
 
-### set the path to your supera cfg file
+### set the path to your supera cfg file and the cfg file name
 
-    # copy over config                                                                                                                                                                                      
-    ifdh cp /pnfs/uboone/persistent/users/tmw/supera_mcc7_bnb_cosmic.cfg .
+    # supera config file path                                                                                                                                                                               
+    superacfgpath=/pnfs/uboone/persistent/users/tmw/supera_bnb_cosmic.cfg
+
+    # supera cfg file                                                                                                                                                                                       
+    superacfgname=supera_bnb_cosmic.cfg
 
 ### set the path to you input file lists
 
-    # get flist                                                                                                                                                                                             
-    flist=`echo ${LARLITE_FILEID} | awk '{ printf("/pnfs/uboone/persistent/users/tmw/dl_thrumu/jobfilelists/mcc7_cosmic_v00_p00/flist_%04d.txt",$1)}'`
+    # input file list directory                                                                                                                                                                             
+    inputlistdir=/pnfs/uboone/persistent/users/tmw/dl_thrumu/jobfilelists/data_extbnb_v00_p00
