@@ -149,8 +149,30 @@ Examples can be found at:
 
     project.py --xml [xml file] --stage supera --submit
 
-## When all your jobs are done. Update your process file:
+## When jobs done. We have to hack the lar.stat files 
+
+Need to do this until we can figure out a way to get lar to return status 0.
+
+## Call --checkana
+
+OK
+
+## Call --makeup
+
+This will fail, but it will clean out "bad" folders.
+
+## Update your simlinks
 
 Run `srcs/uboonecode/fcl/deeplearn/dl_production_v00/link_maker.py` again, but this time, point to your supera xml file.
 
+## Update your process ID file
+
 The run `make_input_filelists.py` to update the process ID list. Move this to PNFS.  Repeat until all the files have been made.
+
+## Hack the files.list 
+
+Call hack_project_filelist.py to put good folders into files.list.  Copy to log file of project.  This allows project.py to pass the check where it compares number of files to make with number of bad files.
+
+# Resubmit with --makeup
+
+Repeat the last several steps until all files good.
