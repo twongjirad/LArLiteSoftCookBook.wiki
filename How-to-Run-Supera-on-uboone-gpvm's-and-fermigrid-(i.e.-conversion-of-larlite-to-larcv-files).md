@@ -14,7 +14,22 @@ The steps are a bit involved and are as follows:
   * modify a bash script that your worker nodes on the grid will run
   * setup your project.py file to run your bash script
 
-Its a lot of steps, and basically, we've hijacked the `project.py` routine to run the executable, `supera`, that is not `lar`.
+
+## A few intro notes
+
+It might be a little helpful to describe what we are trying to achieve here.  The FermiGrid runs Condor, a framework for managing jobs run over a cluster.  Project.py is the tool we use to submit larsoft jobs (i.e. run the executable `lar`) on the grid.  Instead of figuring out how to talk to the FermiGrid directly, we're going to hijack the `project.py` routines to run the executable, `supera`.
+
+To do this, we take advantage of the fact that we can run an initialization script before `lar` is run. This is specified by the `<initscript>` tag in a project.py xml file.  In this script, we will have the worker node
+
+  * download larlite files to run and then
+  * run supera
+
+At the end of the job, any output files will be transferred from the worker node back to where we specify in the project.py xml file, typically somewhere on `/pnfs`.
+
+Therefore, we need to tell the jobs which files to load and what the output file should be called.  We also need to keep track of all the jobs that worked.  That's the role the various scripts we'll call do.
+
+To setup the input, we will the `link_maker.py` script to read in the "good" files from project.py output files and logs, and make a directory where the files are sumlinked with names that are numbered sequentially.  This will be input files to process.
+
 
 ## Pre-reqs
 
