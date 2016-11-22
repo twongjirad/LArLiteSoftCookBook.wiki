@@ -130,7 +130,10 @@ Put it somewhere on PNFS. We will ask the worker node to copy it. For example:
 
 ## Copy the input filelists to pnfs
 
-Put the folder of input files somewhere on PNFS. They will get copied to the worker nodes.
+Put the folder of input files somewhere on PNFS. They will get copied to the worker nodes. Example:
+
+    ifdh cp -r jobfilelists /pnfs/uboone/persistent/users/tmw/dl_thrumu/jobfilelists/data_bnb_v00_p00
+
 
 ## Copy the Supera config file you want to use to PNFS
 
