@@ -124,7 +124,9 @@ In the script, you need to define the following variables
 
 ## Copy the process ID file to pnfs
 
-Put it somewhere on PNFS. We will ask the worker node to copy it.
+Put it somewhere on PNFS. We will ask the worker node to copy it. For example:
+
+     ifdh cp supera_processids.txt [location on PNFS somewhere]
 
 ## Copy the input filelists to pnfs
 
