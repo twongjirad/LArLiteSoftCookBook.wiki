@@ -17,18 +17,24 @@ The steps are a bit involved and are as follows:
 
 ## A few intro notes
 
-It might be a little helpful to describe what we are trying to achieve here.  The FermiGrid runs Condor, a framework for managing jobs run over a cluster.  Project.py is the tool we use to submit larsoft jobs (i.e. run the executable `lar`) on the grid.  Instead of figuring out how to talk to the FermiGrid directly, we're going to hijack the `project.py` routines to run the executable, `supera`.
+It might be helpful to describe what we are trying to achieve here.  The FermiGrid runs Condor, a software framework for managing jobs run over a cluster.  `project.py`, written by Herb, is the tool we use to submit larsoft jobs (i.e. run the executable `lar`) on the grid.  `project.py` takes care of setting up the LArSoft environment we specify and for handling the transfer of input files, either specified by a text file list or through a samweb definition, to the work nodes for processing.  Instead of figuring out how to talk to the FermiGrid directly, we're just going to hijack the `project.py` routines to run our executable, `supera`.
 
-To do this, we take advantage of the fact that we can run an initialization script before `lar` is run. This is specified by the `<initscript>` tag in a project.py xml file.  In this script, we will have the worker node
+To do this, we take advantage of the fact that `project.py` can run an initialization script before it calls `lar`. This is specified by the `<initscript>` tag in a project.py xml file.  In this script, we will have the worker node
 
   * download larlite files to run and then
-  * run supera
+  * run supera.
 
-At the end of the job, any output files will be transferred from the worker node back to where we specify in the project.py xml file, typically somewhere on `/pnfs`.
+And once it's done, we'll run a dummy larsoft program so that `project.py` finished succesfully.  At the end of the job, any output files will be transferred from the worker node back to where we specify in the project.py xml file, typically somewhere on `/pnfs`.
 
 Therefore, we need to tell the jobs which files to load and what the output file should be called.  We also need to keep track of all the jobs that worked.  That's the role the various scripts we'll call do.
 
-To setup the input, we will the `link_maker.py` script to read in the "good" files from project.py output files and logs, and make a directory where the files are sumlinked with names that are numbered sequentially.  This will be input files to process.
+To setup the input, we will use the `link_maker.py` script to read in the "good" files from `project.py` output files and logs, and make a directory where the files are simlinked with names that are numbered sequentially.  This will be input files to process.  Each file will be numbered by some FILEID, and it is through this number that we will keep track of what needs to be run and which worker node downloads which files. 
+
+How will we tell which files a given worker node should download?  First we will collect all the FILEIDs that need to be run in a file. This is the jobs of the `make_input_filelists.py` script.  
+
+For each worker node job, condor provides a process ID via the environment variable `PROCESS`. We will use the `PROCESS` variable to get the `PROCESS`th line from the file ID list, which provides us a FILEID to process on that worker node.
+
+After the worker nodes are done. We'll check which FILEID files were made succesfully. We update our FILEID list and submit more jobs. We repeat this until we are finished.
 
 
 ## Pre-reqs
