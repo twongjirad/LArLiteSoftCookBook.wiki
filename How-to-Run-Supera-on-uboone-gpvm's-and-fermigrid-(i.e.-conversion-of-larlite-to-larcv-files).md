@@ -134,6 +134,7 @@ Put the folder of input files somewhere on PNFS. They will get copied to the wor
 
     ifdh cp -r jobfilelists /pnfs/uboone/persistent/users/tmw/dl_thrumu/jobfilelists/data_bnb_v00_p00
 
+Note if you need to delete the directory in order to update the input file lists, try to use `ifdh` commands.  See [here](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/ifdh-tips).
 
 ## Copy the Supera config file you want to use to PNFS
 
