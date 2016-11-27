@@ -176,30 +176,64 @@ Examples can be found at:
 
     project.py --xml [xml file] --stage supera --submit
 
-## When jobs done. We have to hack the lar.stat files 
+# When jobs done. Checking for failed jobs and resubmitting
 
-Need to do this until we can figure out a way to get lar to return status 0.
+These are steps for resubmitting.
 
-## Call --checkana
+## Let `project.py` check if the job ran properly
 
-OK
+    project.py --xml [xml file] --stage supera --checkana
+ 
+## Make simlinks for the supera files
+
+    python link_maker.py [project.py xml file] [directory for your supera simlinks]
+
+## Run make_input_filelists.py
+
+This will check if a supera file with a given FILEID was made AND if the file makes sense. You'll see something like:
+
+    >python make_input_filelists.py
+    proc file made:  procs.txt
+    processes finished:  143
+    processes remaining:  150
+
+This indicates that 150 jobs didn't return properly.  The list of FILEIDs will be in `procs.txt` or whatever file you told the `make_input_filelists.py` script to output with your FILEIDs.
+
+## Update the process file 
+
+Remove your old process file and update it
+    
+    ifdh rm /pnfs/uboone/persistent/users/tmw/dl_thrumu/simlinks/procs.txt
+    ifdh cp procs.txt /pnfs/uboone/persistent/users/tmw/dl_thrumu/simlinks/procs.txt
+
+## Remove your bad files
+
+To be safe, we should use `ifdh rm` to get rid of these files which live on `/pnfs`.
+
+    cat badlist.txt | xargs -n 1 readlink | xargs -n 1 ifdh rm
+    
+
+Notes on what this command does:
+
+  * `cat` prints the contents of the badlist file to standard out
+  * `xargs` captures all those entries and sends the output, one at a time (`-n 1`) to `readlink`, which is a command to print the location of a simlink to standard out
+  * `xargs` captures all of the simlink locations, and one at a time, sends the locations to `ifdh rm`
+
+## Call --checkana again
+
+you should see that it finds that the same number of files are missing. For example:
+
+    ...
+    Adding layer two for path /pnfs/uboone/persistent/users/tmw/dl_thrumu/larv5_supera_mcc7_bnbcosmic/log/v05_08_00/events.list.
+    149 processes with errors.
+    150 missing files.
+  
+## change the number of jobs in your `project.py` xml file
+
+This way we do not launch more jobs than we need to.
 
 ## Call --makeup
 
-This will fail, but it will clean out "bad" folders.
+## Repeat this last portion until all files OK
 
-## Update your simlinks
-
-Run `srcs/uboonecode/fcl/deeplearn/dl_production_v00/link_maker.py` again, but this time, point to your supera xml file.
-
-## Update your process ID file
-
-The run `make_input_filelists.py` to update the process ID list. Move this to PNFS.  Repeat until all the files have been made.
-
-## Hack the files.list 
-
-Call hack_project_filelist.py to put good folders into files.list.  Copy to log file of project.  This allows project.py to pass the check where it compares number of files to make with number of bad files.
-
-# Resubmit with --makeup
-
-Repeat the last several steps until all files good.
+... or you find that there are some stubborn files that probably have problems.
