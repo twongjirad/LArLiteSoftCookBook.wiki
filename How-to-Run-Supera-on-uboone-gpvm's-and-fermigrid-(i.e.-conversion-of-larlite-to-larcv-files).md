@@ -178,7 +178,7 @@ Examples can be found at:
 
 # When jobs done. Checking for failed jobs and resubmitting
 
-These are steps for resubmitting.
+These are steps for resubmitting. Warning, it will get a little wonky as we have to work around some aspects of `project.py` which wasn't build to do what we're doing.
 
 ## Let `project.py` check if the job ran properly
 
@@ -234,6 +234,21 @@ This way we do not launch more jobs than we need to.
 
 ## Call --makeup
 
-## Repeat this last portion until all files OK
+## Repeat (mostly) this last section until all files OK
+
+(Note: of course change the path to your output folder for the examples below.)
+
+There will be an important difference when you check (using `checkana`) the second and later batches of jobs.  When running in file generation mode, `project.py` uses the process ID to label the jobs. This will cause it to think that you've duplicated files the second time around (and more).  To get around this, go into the log folder and make the bad.list file empty.
+
+    ifdh rm /pnfs/uboone/persistent/users/tmw/dl_thrumu/larv5_supera_mcc7_bnbcosmic/log/v05_08_00/bad.list
+    touch bad.list
+    ifdh cp bad.list /pnfs/uboone/persistent/users/tmw/dl_thrumu/larv5_supera_mcc7_bnbcosmic/log/v05_08_00/bad.lis
+
+This will prevent `project.py` form deleting good runs just because the process ID is the same (but not the FILEID, which is our important label).  You also need to tell it the number of missing jobs. Do this by copying the process list from `make_input_filelist.py` to the `missing.list` file. 
+
+    ifdh rm /pnfs/uboone/persistent/users/tmw/dl_thrumu/larv5_supera_mcc7_bnbcosmic/log/v05_08_00/missing.list
+    ifdh cp procs.txt /pnfs/uboone/persistent/users/tmw/dl_thrumu/larv5_supera_mcc7_bnbcosmic/log/v05_08_00/missing.list
+
+run `--makeup` again.  It might fail the first time. If so, just run the command again.
 
 ... or you find that there are some stubborn files that probably have problems.
