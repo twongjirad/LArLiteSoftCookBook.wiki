@@ -8,7 +8,7 @@
     mrb newDev
     source localProducts_larsoft_v05_08_00_e9_prof/setup
     cd srcs
-    mrb g uboonecode
+    mrb g uboonecode -t v05_08_00
     mrbsetenv
     cd .. (or from anywhere)
     mrb i
