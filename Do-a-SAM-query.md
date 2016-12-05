@@ -40,7 +40,7 @@ Reco1 files:
 
 (note we will use files for run 3170 as an example)
 
-* First list the files:  samweb list-file "run_number 3170"
+* First list the files:  samweb list-files "run_number 3170"
 * Then pick one file at random and get it's location: samweb locate-file "PhysicsRun-2015_10_4_10_7_54-0003170-00312.ubdaq"
 * Now make a sorted file list with the folder
 
