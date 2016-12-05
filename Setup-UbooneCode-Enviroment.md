@@ -44,15 +44,15 @@ setup the environment for the code. note that the * is not part of the command.
 checkout some code.  (Note that if you are only running programs and note developing) you can skip this and the next step.)
 
     cd srcs
-    mrb g uboonecode (and/or larcore, lardata, larsim, etc.)
+    mrb g uboonecode  -t v05_08_00 (and/or larcore, lardata, larsim, etc.)
 
 setup the environment
 
     mrbsetenv
 
-build (and install) the checkout code (or the code you've modified)
+build (and install) the checkout code (or the code you've modified). You can determine the number of cores used to build the code after -j.
 
-    mrb i
+    mrb i -j 4
 
 Get coffee.
 
