@@ -105,6 +105,14 @@ Just to be concrete, I am going to assume I am setting up the PMT Precut Algo re
        # End Group definition
        #*************************************************
 
+* clone the repo to v01_00_00/source
+* build the code
+* make the module folder
 
+      mkdir v01_00_00/Linux64bit+3.10-2.17/lib
+      mkdir v01_00_00/Linux64bit+3.10-2.17/include
 
-       
+* copy headers into include and libraries into lib
+* copy into ups region
+
+      cp -r dlpmtprecutalgo /grid/fermiapp/products/uboone
