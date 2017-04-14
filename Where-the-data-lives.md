@@ -1,10 +1,16 @@
 ### the answer
 
-raw binary
+you can find links to the production files at the [Analysis Tools page](http://www-microboone.fnal.gov/at_work/AnalysisTools/)
+
+Use [SAM](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query) to get information on the files.
+
+If you can't wait:
+
+the raw binary is in regions that look like
 
     /pnfs/uboone/data/uboone/raw/online/assembler/v6_00_00/
 
-swizzled example:
+and for the swizzled:
 
     /pnfs/uboone/data/uboone/raw/Swizzler/swizzle/
 
