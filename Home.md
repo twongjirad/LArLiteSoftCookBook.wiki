@@ -28,7 +28,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 
 ### LArCV
 
-* [How to Run Supera on uboone gpvm's and fermigrid (i.e. conversion of larlite to larcv files)] (https://github.com/twongjirad/LArLiteSoftCookBook/wiki/How-to-Run-Supera-on-uboone-gpvm's-and-fermigrid-(i.e.-conversion-of-larlite-to-larcv-files))
+* [How to Run Supera on uboone gpvm's and fermigrid (i.e. conversion of larlite to larcv files)](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/How-to-Run-Supera-on-uboone-gpvm's-and-fermigrid-(i.e.-conversion-of-larlite-to-larcv-files))
 
 ### Run on the Grid
 * [Setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
@@ -49,4 +49,4 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 
 ## Wow, I wish I could search this wiki
 
-You can! Granted you are willing to install a browser [app] (https://github.com/linyows/github-wiki-search)
+You can! Granted you are willing to install a browser [app](https://github.com/linyows/github-wiki-search)
