@@ -8,13 +8,14 @@
     mrb newDev
     source localProducts_larsoft_[version]_[qualifier]/setup
     cd srcs
-    mrb g uboonecode -t [version]
+    mrb g uboonecode
+    cd uboonecode
+    git checkout -b [branch name] [version]
     mrbsetenv
     cd .. (or from anywhere)
     mrb i
 
 where `[version]` looks something like `v06_34_01` and `[qualifier]` looks like `e10:prof`.
-
 
 ## annotated instructions
 
@@ -83,7 +84,7 @@ As you might image, `src` is source code goes.  `build_slf.x86_64` is where the 
 
     source localProducts[...]/setup 
 
-# checkout some source code
+### checkout some source code
 
 Though the build environment is now created, we still need some source code to modify.  The next step is to checkout some code.  (Note that if you are only running programs and note developing) you can skip this and the next step.)
 
@@ -140,7 +141,7 @@ build (and install) the checked out code (or the code you've modified). You can 
 
 Get coffee, this is going to take awhile.
 
-### Next time to reload this environment
+## Next time to reload this environment
 
     source /grid/fermiapp/products/uboone/setup_uboone.sh
     cd myubcode
