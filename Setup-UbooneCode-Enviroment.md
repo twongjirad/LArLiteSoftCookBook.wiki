@@ -15,7 +15,7 @@
     cd .. (or from anywhere)
     mrb i
 
-where `[version]` looks something like `v06_34_01` and `[qualifier]` looks like `e14:prof`.
+where `[version]` looks something like `v06_34_01` and `[qualifier]` looks like `e14:prof`. `[branch name]` is the name of the branch you'll park your changes to uboonecode. It should have the following pattern: `feature/[fnal username]_[one or two word description of the code you are writing]`.
 
 ## annotated instructions
 
