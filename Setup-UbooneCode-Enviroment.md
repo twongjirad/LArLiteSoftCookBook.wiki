@@ -103,14 +103,19 @@ If you want to check the status of your kerberos ticket do
 
 So, by default, `mrb g uboonecode` will checkout the uboonecode repository and leave you at the HEAD of the `develop` branch.  This is the latest and greatest.  Usually what you want to do is to fork from your known version, make some changes, test it out, then push back into the repo.  Now, you do not want to check into the `develop` branch without first making sure your code can build and operates appropriately. At the same time, you want to share your code with others via the repository. We resolve this tension by making a new feature branch that is tracking a tagged version.
 
+    cd uboonecode
     git checkout -b feature/[your username]_[short one or two word description of your new code] v06_34_01
 
-Let's break down this command for a second. `git checkout` gets source code from the repository.  We use the `-b` flag to tell git to checkout the code into a new branch.  In principle, you can call this branch whatever you want. But we try to use the git flow pattern (google it) on MicroBooNE, so we use the convention the above convention for branch names.  Finally, the last part of the command `v06_34_01` is just the tag name.  We want to start our new branch on a tagged version of the repo. This way we can update the repo. (`git pull`) without updating our copy of the source code. Since things change so much, within a week, the HEAD of develop will refer to a new tagged version and your build environment will become all out of sync. When the time comes to merge your changes to develop, you can do this using
+Let's break down this command. `git checkout` gets source code from the repository.  We use the `-b` flag to tell git to checkout the code into a new branch.  In principle, you can call this branch whatever you want. But we try to use the git flow pattern (google it) on MicroBooNE, so we use the above convention for branch names.  Finally, the last part of the command `v06_34_01` is just the tag name.  We want to start our new branch on a tagged version of the repo. This way we can update the repo. (`git pull`) without updating our copy of the source code. Since things change so much, within a week, the HEAD of develop will refer to a new tagged version and your build environment will likely become all out of sync with larsoft dependencies. 
+
+However, at some point you will need to sync up with develop.  When that time comes, you can merge your changes to develop, by using (from the `src/uboonecode` folder)
 
     git checkout develop
     git pull
     git checkout feature/[your username]_[your branch name]
     git merge develop
+
+The first command switches branches to develop. (Remember to commit your code first before switching).  The second command updates your local copy of the repository and updates the source code to the current state of develop.  The third command brings you back to your branch. The fourth command merges the changes in develop into your branch. 
 
 ### Finally, setup your build environment
 
