@@ -15,7 +15,7 @@
     cd .. (or from anywhere)
     mrb i
 
-where `[version]` looks something like `v06_34_01` and `[qualifier]` looks like `e10:prof`.
+where `[version]` looks something like `v06_34_01` and `[qualifier]` looks like `e14:prof`.
 
 ## annotated instructions
 
