@@ -46,6 +46,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Deep Learning focused instructions](https://github.com/twongjirad/UBTutorials/wiki)
 * [FNAL `ifdh` Tips: working with `/pnfs`](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/ifdh-tips)
 * [Make a UPS product](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Make-or-Update-an-UPS-product-on-the-GPVMs)
+* [MCC8 Anatree Branches](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/MCC8-Ana-Tree-Branches)
 
 ## Wow, I wish I could search this wiki
 
