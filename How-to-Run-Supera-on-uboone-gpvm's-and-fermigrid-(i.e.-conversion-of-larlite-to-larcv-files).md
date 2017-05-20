@@ -1,3 +1,7 @@
+# THESE INSTRUCTIONS ARE DEPRECATED
+
+Go [here](https://github.com/twongjirad/UBTutorials/wiki/Running-Supera) for instructions on how to setup the new Supera. Then use [this](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job) to setup a project.py xml script and run on the grid.
+
 # How to run LArCV's Supera on GPVMs
 
 Supera is the name of the program in LArCV that converts larlite data into the LArCV file format used in DL training and analysis.
