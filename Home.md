@@ -29,7 +29,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 ### LArCV
 
 * [Convert LArSoft data into larlite/larcv data](https://github.com/twongjirad/UBTutorials/wiki/Running-Supera)
-* [How to Run Supera on uboone gpvm's and fermigrid (i.e. conversion of larlite to larcv files)](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/How-to-Run-Supera-on-uboone-gpvm's-and-fermigrid-(i.e.-conversion-of-larlite-to-larcv-files))
+* [OLD: How to Run Supera on uboone gpvm's and fermigrid](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/How-to-Run-Supera-on-uboone-gpvm's-and-fermigrid-(i.e.-conversion-of-larlite-to-larcv-files))
 
 ### Run on the Grid
 * [Setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
