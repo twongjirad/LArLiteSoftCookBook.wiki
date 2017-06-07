@@ -1,4 +1,4 @@
-# Making a Sample of Images
+# Preparing Images
 
 We describe the steps to make neutrino interaction pictures from the very beginning
 
@@ -16,7 +16,27 @@ Click on the view tab.  In the source, find the version of ubooncode
     parent uboonecode v06_37_00	
     defaultqual e14	
 
-Here, the version we will need to setup is v06_37_00. We also make note of the qualify e14. We will use this version and qualifer for what follows, but these tags can change.	
+Here, the version we will need to setup is v06_37_00. We also make note of the qualify e14. We will use this version and qualifier for what follows, but these tags can change.
+
+Using the version and qualifier, follow [these instructions](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment). We summarize them here. Replace `djt45` with your username.
+
+    source /grid/fermiapp/products/uboone/setup_uboone.sh
+    cd /uboone/app/users/djt45
+    mkdir develop_dl
+    cd develop_dl
+    setup uboonecode v06_37_00 -q e14:prof
+    mrb newDev
+    source localProducts_larsoft_v06_37_00_e14_prof/setup
+    cd srcs
+    mrb g uboonecode
+    cd uboonecode
+    git checkout develop_dl
+    mrb i -j4
+
+
+
+
+
 
 
 
