@@ -35,10 +35,13 @@ Using the version and qualifier, follow [these instructions](https://github.com/
     mrb i -j4
 
 
+To re-setup a new shell to use this code
+
+    source /grid/fermiapp/products/uboone/setup_uboone.sh
+    cd /uboone/app/users/djt45/develop_dl/
+    source localProducts_larsoft_v06_37_00_e14_prof/setup
+    mrbsetenv
 
 
 
-
-
-
-
+### 
