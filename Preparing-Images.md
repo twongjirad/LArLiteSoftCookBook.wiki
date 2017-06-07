@@ -2,7 +2,7 @@
 
 We describe the steps to make neutrino interaction pictures from the very beginning
 
-### Setup `develop_dl` branch of UBooNE Code
+## Setup `develop_dl` branch of UBooNE Code
 
 First, determine the tagged version of uboonecode required.
 
@@ -44,4 +44,29 @@ To re-setup a new shell to use this code
 
 
 
-### 
+## Selecting a fcl file to use
+
+The choice of file depends on one's aim. These are located in
+
+    /uboone/app/users/djt45/develop_dl/srcs/uboonecode/fcl/deeplearn
+
+
+### Simulation `fcl` files
+
+| fcl | sample | produces |
+| dlmc_bnb_nc_larlite.fcl | | |
+| dlmc_bnb_nu_larlite.fcl | | |
+| dlmc_bnb_nue_appearance_larlite.fcl | | |
+| dlmc_bnb_nue_intrinsic_larlite.fcl | | |
+| dlmc_mcc8_cosmic_larlite.fcl | | |
+| dlmc_1e1p_larlite.fcl |  pseudo-1e1p events created by generating particles from a common vertex. | yes |
+| dlmc_1e1p3d_larlite.fcl | pseudo-1e1p events created by generating particles from a common vertex. stores 3D voxel info. | yes |
+| dlmc_1mu1p_larlite.fcl | | |
+| dlmc_multip_muminus.fcl | | |
+| dlmc_multipvtx_larlite.fcl | | |
+| dlmc_singlep_X | | |
+
+### Data processing `fcl` files
+
+| fcl | sample |
+| dldata_fclbase_driver.fcl | processes data. makes larlite files |
