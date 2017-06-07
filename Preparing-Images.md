@@ -2,6 +2,10 @@
 
 We describe the steps to make neutrino interaction pictures from the very beginning. To keep things focused, this tutorial will cover how to make MC neutrino + EXT-unbiased overlay events.
 
+We will first make 8 events, using test files.  One should run the chain and confirm through the LArCV event display that things are working.
+
+Once the images look good, we'll run a grid job capable of producing order of 10k events we need.
+
 ## Setup `develop_dl` branch of UBooNE Code
 
 First, determine the tagged version of uboonecode required.
@@ -81,4 +85,27 @@ We provide a table of the fcl files below for reference. However, for the aim of
 ### Brief Explanation of these files
 
 Let's take `dldata_supera_larlite.fcl` as an example.
+
+## Testing on an example data file
+
+It's often good to check that things are still working on a small sample before running a grid job.
+
+## Process the cosmic data test file
+
+I have placed a trial data file, EXT-unbiased, cosmic sample located at:
+
+     /
+
+Run
+
+    lar -c dldata_supera_larlite.fcl -s testfile
+
+### Generate 8 neutrino interactions
+
+Run
+
+    lar -c dlmc_bnb_nu_larlite_supera.fcl
+
+
+# Merge the cosmic and neutrino images
 
