@@ -1,6 +1,6 @@
 # Preparing Images
 
-We describe the steps to make neutrino interaction pictures from the very beginning
+We describe the steps to make neutrino interaction pictures from the very beginning. To keep things focused, this tutorial will cover how to make MC neutrino + EXT-unbiased overlay events.
 
 ## Setup `develop_dl` branch of UBooNE Code
 
@@ -50,6 +50,11 @@ The choice of file depends on one's aim. These are located in
 
     /uboone/app/users/djt45/develop_dl/srcs/uboonecode/fcl/deeplearn
 
+
+We provide a table of the fcl files below for reference. However, for the aim of generating neutrino+cosmic overlays we will need
+
+* dldata_driver_larlite_supera.fcl
+* dlmc_bnb_nu_larlite_supera.fcl
 
 ### Simulation `fcl` files
 
