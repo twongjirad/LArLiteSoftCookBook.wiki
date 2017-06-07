@@ -54,6 +54,7 @@ The choice of file depends on one's aim. These are located in
 ### Simulation `fcl` files
 
 | fcl | sample | produces |
+| --- | ------ | -------- |
 | dlmc_bnb_nc_larlite.fcl | | |
 | dlmc_bnb_nu_larlite.fcl | | |
 | dlmc_bnb_nue_appearance_larlite.fcl | | |
@@ -69,4 +70,10 @@ The choice of file depends on one's aim. These are located in
 ### Data processing `fcl` files
 
 | fcl | sample |
+| --- | ------ |
 | dldata_fclbase_driver.fcl | processes data. makes larlite files |
+
+### Brief Explanation of these files
+
+Let's take `dldata_supera_larlite.fcl` as an example.
+
