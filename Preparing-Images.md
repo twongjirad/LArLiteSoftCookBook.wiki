@@ -31,6 +31,7 @@ Using the version and qualifier, follow [these instructions](https://github.com/
     mrb g uboonecode
     cd uboonecode
     git checkout develop_dl
+    mrbsetenv
     mrb i -j4
 
 
