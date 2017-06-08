@@ -6,6 +6,10 @@ We will first make 8 events, using test files.  One should run the chain and con
 
 Once the images look good, we'll run a grid job capable of producing order of 10k events we need.
 
+### Notes
+
+* replace occurrences of my username, `tmw`, with your FNAL username
+
 ## Setup `develop_dl` branch of UBooNE Code
 
 First, determine the tagged version of uboonecode required.
@@ -59,8 +63,8 @@ We provide a table of the fcl files below for reference.
 
 However, we've prepared special fcl files for this tutorial.  These will be used to make the neutrino+cosmic overlays events 
 
-* srcs/uboonecode/uboonde/LArCVImageMaker/example_drivers/dldata_driver_larlite_supera.fcl
-* srcs/uboonecode/uboonde/LArCVImageMaker/example_drivers/dlmc_bnb_nu_larlite_supera.fcl
+* /uboone/app/users/tmw/develop_dl/srcs/uboonecode/uboonde/LArCVImageMaker/example_drivers/dldata_driver_larlite_supera.fcl
+* /uboone/app/users/tmw/develop_dl/srcs/uboonecode/uboonde/LArCVImageMaker/example_drivers/dlmc_bnb_nu_larlite_supera.fcl
 
 ### Simulation `fcl` files
 
