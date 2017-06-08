@@ -32,6 +32,10 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [OLD: How to Run Supera on uboone gpvm's and fermigrid](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/How-to-Run-Supera-on-uboone-gpvm's-and-fermigrid-(i.e.-conversion-of-larlite-to-larcv-files))
 * [Setting up DL code -- based on larlite and larcv -- on OS X](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setting-up-the-DL-Code-on-OS-X)
 
+### Deep Learning
+* [Prepare images](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Preparing-Images)
+* [Deep Learning focused instructions](https://github.com/twongjirad/UBTutorials/wiki)
+
 ### Run on the Grid
 * [Setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
 * [Write a project.py xml file](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job)
@@ -45,7 +49,6 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Inspect a DAQ config fcl file ](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Get-the-DAQ-config)
 * [Event Rate per 6.6E20 POT from TDR](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Event-Rate-from-TDR)
 * [Get to the slow monitor via VNC](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Log-into-the-slow-control-monitor-via-VNC)
-* [Deep Learning focused instructions](https://github.com/twongjirad/UBTutorials/wiki)
 * [FNAL `ifdh` Tips: working with `/pnfs`](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/ifdh-tips)
 * [Make a UPS product](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Make-or-Update-an-UPS-product-on-the-GPVMs)
 * [MCC8 Anatree Branches](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/MCC8-Ana-Tree-Branches)
