@@ -210,3 +210,5 @@ So we want to go back to the fcl file and set the input TPC image tree name to `
      }
 
 You'll want to do the same with InputStream1, which is for the MC data. 
+
+Now you're ready to run the merger.  Give it a try, and check the output image in the LArCV display.
