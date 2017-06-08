@@ -238,11 +238,11 @@ The file is basically read, except you need to customize it. Please change the f
 | dl_part | this is where you can put a versioning tag, in case you want to rerun a sample, but don't want to delete the old one -- yet |
 | username | set your username |
 | projectout | This is where the output files of the project go. Make sure this folder exists before running. |
-| <larsoft><local> </local></larsoft> | points to where the tar ball of the code is.  More on this later. |
-| <fcldir> </fcldir> | location where you copied the fcl files on /uboone/app/... |
-| <inputdef></inputdef> | pre-defined data sets by MicroBooNE's production team. We are using the one for unbiased triggered events, basically a random sampling of off-beam events. |
-| <numjobs> N </numjobs> | Run N jobs. Set for 8 for now for a grid test |
-| <maxfilesperjob> M </maxfilesperjob>  | The number of jobs, each worker node will process.
+| larsoft/local | points to where the tar ball of the code is.  More on this later. |
+| fcldir | location where you copied the fcl files on /uboone/app/... |
+| inputdef | pre-defined data sets by MicroBooNE's production team. We are using the one for unbiased triggered events, basically a random sampling of off-beam events. |
+| numjobs | Run N jobs. Set for 8 for now for a grid test |
+| maxfilesperjob  | The number of jobs, each worker node will process.
 
 
 ### What was this `larsoft.tar` for
