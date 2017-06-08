@@ -136,4 +136,77 @@ This also requires a copy of the `dllee_unified` repo.  Go to the LArCV, again. 
 You can run the merger program by 
 
 
-    python merger.py simple_merger.cfg [larcv_mc_file.root] [larcv_data_
+    python merger.py simple_merger.cfg [larcv_mc_file.root] [larcv_data_file.root]
+
+Now, before you run, we have to change/check the configuration file, `simpler_merger.cfg`.
+
+We use the configuration file to tell the program what the name of the `TTree` objects inside the file the program should use.
+
+### Quick aside about the file
+
+The configuration file is in the `fihcl` format, a format invented by Fermilab and implemented in larcv/larlite by Kazu.  It consists as of a nested set of parameter blocks or sets with each block having a name. The blocks are marked with `{}`.  
+
+### back to changing the file
+
+    InputStream2: {
+      Verbosity:    2
+      EnableFilter: true
+      RandomAccess: false
+      ProcessType:  ["DataStream"]
+      ProcessName:  ["CosmicImage"]
+      ...
+      ProcessList: {
+        CosmicImage: {
+          Verbosity:        2
+          Profile:          true
+          TPCImageProducer: "tpc"
+          PMTImageProducer: "pmt"
+          ChStatusProducer: "tpc"
+          ROIProducer : ""
+          SegmentImageProducer : ""
+        }
+      }
+     }
+
+
+This the parameter set for Input stream 2, which is the second file in the argument list and is meant for the cosmic file.  Inside the block there is the ProcessList, this holds configuration parameter sets for the operations performed on the image. For CosmicImage, this process is responsible for reading in the data. What we need to do is tell it the name of the TTree's in the cosmic file.
+
+What should these names be? We can find it by looking inside the file. Do this by
+
+    twongjirad@tmw-Blade:~/working/larbys/dllee_unified/LArCV/production/v06$ root -l  larcv_data_20170608_130328_703691.root 
+    root [0] 
+    Attaching file larcv_data_20170608_130328_703691.root as _file0...
+    (TFile *) 0x55780623b340
+    root [1] .ls
+    TFile**		larcv_data_20170608_130328_703691.root	
+     TFile*		larcv_data_20170608_130328_703691.root	
+      KEY: TTree	image2d_wire_tree;1	wire tree
+      KEY: TTree	chstatus_wire_tree;1	wire tree
+      KEY: TTree	image2d_pmt_tree;1	pmt tree
+    root [2] 
+ 
+We want to load the images, whose trees are prefixed by `image2d`.  Note there are two such trees. One tree holds the PMT images, the other holds an image of signals from the wire plane. This tree is labeled with `wire`.
+
+So we want to go back to the fcl file and set the input TPC image tree name to `wire`.
+
+    InputStream2: {
+      Verbosity:    2
+      EnableFilter: true
+      RandomAccess: false
+      ProcessType:  ["DataStream"]
+      ProcessName:  ["CosmicImage"]
+      ...
+      ProcessList: {
+        CosmicImage: {
+          Verbosity:        2
+          Profile:          true
+          TPCImageProducer: "tpc"
+          PMTImageProducer: "pmt"
+          ChStatusProducer: "tpc"
+          ROIProducer : ""
+          SegmentImageProducer : ""
+        }
+      }
+     }
+
+You'll want to do the same with InputStream1, which is for the MC data. 
