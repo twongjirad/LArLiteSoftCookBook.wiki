@@ -212,3 +212,73 @@ So we want to go back to the fcl file and set the input TPC image tree name to `
 You'll want to do the same with InputStream1, which is for the MC data. 
 
 Now you're ready to run the merger.  Give it a try, and check the output image in the LArCV display.
+
+
+## Running on the FNAL Grid
+
+Running on the grid at Fermilab involves configuring the `lar` program (which you ran above) to work on the worker nodes of the grid. One configures and launches such jobs using the `project.py` script.
+
+### Configure the job using a `project.py` xml file
+
+In `/uboone/app/users/tmw/develop_dl/srcs/uboonecode/uboonde/LArCVImageMaker/example_drivers/` you'll find two files
+
+* project_supera_extunbiased.xml
+* project_supera_bnb_nu_foroverlay.xml
+
+These configure the job for data and the MC respectively.
+
+### Data xml file
+
+The file is basically read, except you need to customize it. Please change the following parameters:
+
+| Parameter | What it should do |
+|-----------|-------------------|
+| release | sets the version of uboonecode |
+| name | you're free to call this project whatever you like |
+| dl_part | this is where you can put a versioning tag, in case you want to rerun a sample, but don't want to delete the old one -- yet |
+| username | set your username |
+| projectout | This is where the output files of the project go. Make sure this folder exists before running. |
+| <larsoft><local> </local></larsoft> | points to where the tar ball of the code is.  More on this later. |
+| <fcldir> </fcldir> | location where you copied the fcl files on /uboone/app/... |
+| <inputdef></inputdef> | pre-defined data sets by MicroBooNE's production team. We are using the one for unbiased triggered events, basically a random sampling of off-beam events. |
+| <numjobs> N </numjobs> | Run N jobs. Set for 8 for now for a grid test |
+| <maxfilesperjob> M </maxfilesperjob>  | The number of jobs, each worker node will process.
+
+
+### What was this `larsoft.tar` for
+
+Our modified code will be compressed in this tarball.  The workers that complete the job on the grid have restricted access to things like the network or what network hard drives it can read or write to. So, the typical thing is to package your code and ship it over to the cluster and to each of the nodes. When the worker node runs, it will unpack your build of the code and run it.
+
+To make this, go to the base folder of your larsoft code folder.  (This is where you mrb newDev.)
+
+Then type
+
+    make_uboone_tar.sh larsoft.tar
+
+Finally, we need to make sure that output folder exists
+
+    mkdir -p path_to_output_dir
+
+### Run the grid job
+
+Note, if you haven't done so in a day, reset your grid credentials using the setup_grid_proxy.sh I can provide you -- or run the following
+
+    setup jobsub_client
+    kinit [username]
+    kx509
+    voms-proxy-init -noregen -rfc -voms fermilab:/fermilab/uboone/Role=Analysis
+
+Finally,
+
+    project.py --xml project_supera_extunbiased.xml --stage supera --submit
+
+After a few seconds you can type the following command to check the status of your job
+
+    jobsub_q --user [username]
+
+You can keep checking the status in this way. Once the job is done, it will no longer appear in the list.
+
+
+
+
+
