@@ -278,7 +278,40 @@ After a few seconds you can type the following command to check the status of yo
 
 You can keep checking the status in this way. Once the job is done, it will no longer appear in the list.
 
+Again, you can check the output by downloading it to your computer and viewing it. It's going to be in the output directory you specified in the xml file. The files will be in the sub-folder
 
+    [output dir]/out/[jobid number]/
+
+If you don't see them, something went wrong. You can look at the error in the log folder
+
+   [output dir]/log/[jobid number]/larStage0.err
+
+### MC xml file
+
+Setting this up is basically the same as above. The only difference is that
+
+    <numevents>1000</numevents>
+
+Matters. For the data, the number of events is dictated by the number of files you process. For the MC, since we are generating events, this number is actually relevant along with the `<numjobs>` parameter.
+
+The number of events per job will be `numevents/numjobs`. You want to set this for a max of 100 or so.
+
+### Checking the output of the grid jobs
+
+Once the jobs are complete, project.py can check them for you. Run
+
+    project.py --xml [xml config file] --stage supera --checkana
+
+### Merge the files (if you want)
+
+    project.py --xml [xml config file] --stage supera --merge
+
+This is more convenient for running on your laptop. But warning, this is going to be a very large file, depending on the number of events.  You are better off running the merger on the FNAL grid.
+
+### Merging with the FNAL grid
+
+*coming soon* 
+    
 
 
 
