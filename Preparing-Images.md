@@ -302,6 +302,12 @@ Once the jobs are complete, project.py can check them for you. Run
 
     project.py --xml [xml config file] --stage supera --checkana
 
+### Rerunning bad jobs
+
+Sometimes job don't finish properly. You can rerun after checking them using `--checkana` by
+
+    project.py --xml [xml config file] --stage supera --makeup
+
 ### Merge the files (if you want)
 
     project.py --xml [xml config file] --stage supera --merge
