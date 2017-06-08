@@ -200,9 +200,9 @@ So we want to go back to the fcl file and set the input TPC image tree name to `
         CosmicImage: {
           Verbosity:        2
           Profile:          true
-          TPCImageProducer: "tpc"
+          TPCImageProducer: "wire"
           PMTImageProducer: "pmt"
-          ChStatusProducer: "tpc"
+          ChStatusProducer: "wire"
           ROIProducer : ""
           SegmentImageProducer : ""
         }
