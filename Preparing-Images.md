@@ -90,7 +90,7 @@ However, we've prepared special fcl files for this tutorial.  These will be used
 
 ### Brief Explanation of these files
 
-Let's take `dldata_supera_larlite.fcl` as an example.
+Let's take `dldata_larlite_supera.fcl` as an example. [More to come]
 
 ## Testing on an example data file
 
@@ -102,7 +102,7 @@ Copy the example fcl files, those in `example_drivers`, to some working director
 
 To run the cosmic, use the following command which will process an example larsot cosmic ray file
 
-    lar -c dldata_supera_larlite.fcl -s /uboone/data/users/tmw/dl_test_files/testfile_mcc8_r6307_extunbiased.root
+    lar -c dldata_larlite_supera.fcl -s /uboone/data/users/tmw/dl_test_files/testfile_mcc8_r6307_extunbiased.root
 
 ### Generate 8 neutrino interactions
 
@@ -127,6 +127,13 @@ Another note: you can run this viewer from any folder in your file system, just 
     python $LARCV_BASEDIR/mac/view_rgb.py [your_larcv_file.root]
 
 
-
 # Merge the cosmic and neutrino images
 
+This also requires a copy of the `dllee_unified` repo.  Go to the LArCV, again. Then go to 
+
+    production/v06
+
+You can run the merger program by 
+
+
+    python merger.py simple_merger.cfg [larcv_mc_file.root] [larcv_data_
