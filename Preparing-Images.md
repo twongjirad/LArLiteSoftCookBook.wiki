@@ -92,7 +92,7 @@ Let's take `dldata_supera_larlite.fcl` as an example.
 
 It's often good to check that things are still working on a small sample before running a grid job.
 
-## Process the cosmic data test file
+### Process the cosmic data test file
 
 Copy the example fcl files, those in `example_drivers`, to some working directory.  You can also run the program in the `example_drivers` folder. 
 
@@ -105,6 +105,23 @@ To run the cosmic, use the following command which will process an example larso
 Run
 
     lar -c dlmc_bnb_nu_larlite_supera.fcl -n 8
+
+
+### Checking the files with the LArCV viewer
+
+On your laptop, you should build the DL LEE code, if you haven't done so already. For instructions on this go [here]().
+
+If you have, go to the `dllee_unified/LArCV` folder, and copy the `larcv_[data/mc]_[timestamp].root` files you made in the previous steps. To run the viewer type
+
+    python mac/view_rgb.py [your_larcv_file.root]
+
+
+Note, remember to run `configure.sh` in your `dllee_unified` folder to setup the proper environment variables in your shell.
+
+Another note: you can run this viewer from any folder in your file system, just use the full path
+
+    python $LARCV_BASEDIR/mac/view_rgb.py [your_larcv_file.root]
+
 
 
 # Merge the cosmic and neutrino images
