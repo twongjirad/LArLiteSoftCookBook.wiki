@@ -63,8 +63,8 @@ We provide a table of the fcl files below for reference.
 
 However, we've prepared special fcl files for this tutorial.  These will be used to make the neutrino+cosmic overlays events 
 
-* /uboone/app/users/tmw/develop_dl/srcs/uboonecode/uboonde/LArCVImageMaker/example_drivers/dldata_driver_larlite_supera.fcl
-* /uboone/app/users/tmw/develop_dl/srcs/uboonecode/uboonde/LArCVImageMaker/example_drivers/dlmc_bnb_nu_larlite_supera.fcl
+* /uboone/app/users/tmw/develop_dl/srcs/uboonecode/uboone/LArCVImageMaker/example_drivers/dldata_driver_larlite_supera.fcl
+* /uboone/app/users/tmw/develop_dl/srcs/uboonecode/uboone/LArCVImageMaker/example_drivers/dlmc_bnb_nu_larlite_supera.fcl
 
 ### Simulation `fcl` files
 
