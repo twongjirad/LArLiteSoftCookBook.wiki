@@ -255,6 +255,8 @@ Then type
 
     make_uboone_tar.sh larsoft.tar
 
+### Make the output folder 
+
 Finally, we need to make sure that output folder exists
 
     mkdir -p path_to_output_dir
