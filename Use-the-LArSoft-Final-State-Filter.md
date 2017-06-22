@@ -36,7 +36,7 @@ dlmc_filters: {
 }
 ```
 
-in the `uboonecode/fcl/deeplearn` folder of uboonecode.
+in the file `dlmc_fclbase_producers.fcl` located in the `uboonecode/fcl/deeplearn` folder of uboonecode.
 
 
 
