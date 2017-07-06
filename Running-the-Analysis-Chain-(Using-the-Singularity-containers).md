@@ -1,6 +1,6 @@
 # Running the Analysis Chain using the DLLEE Singularity Containers
 
-These instructions are here to guide one through running any of the steps of the DLLEE Analysis Chain using Singularity containers. So far the only system this has been setup on is the Tufts cluster and the Mccaffrey workstation at the Michigan.
+These instructions are here to guide one through running any of the steps of the DLLEE Analysis Chain using Singularity containers. So far the systems that have Singularity setup to run is the Tufts cluster and the Mccaffrey workstation at Michigan.
 
 These are the following steps
 
