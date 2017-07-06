@@ -195,9 +195,36 @@ Launch a bunch of jobs using:
 where `N` is the number of jobs.  In principle, its that easy.  There has been some problems with permissions, however. Currently, looking into options to make sure this isn't an issue.
 
 ## SSNET
-
+ 
+The basic structure of the scripts are similiar to the tagger for SSNet (and the rest of the steps).
 
 ### On Tufts
+
+First, clone the script repo by 
+
+    git clone https://github.com/LArbys/ssnet-tuftscluster-scripts.git
+
+Go into the folder.
+
+There you should edit the file `make_inputlist.py` and point to the source files, which is now the tagger output.  Then run the script:
+
+    python make_inputlists.py
+
+When you run the python script, the same types of products emerge: a folder, `inputlists`, that contain the input files to ssnet for each file and a `jobidlist.txt` with the list FileIDs for all the tagger files.
+
+Next, change the job submission script, `submit.sh`, to point to the right elements:
+
+```
+
+...
+CONTAINER=/cluster/kappa/90-days-archive/wongjiradlab/larbys/images/singularity-dllee-ubuntu/singularity-dllee-ssnet.img
+WORKDIR=/cluster/home/twongj01/grid_jobs/ssnet-tuftscluster-scripts
+INPUTLISTDIR=${WORKDIR}/inputlists
+OUTPUTDIR=/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/numu_1muNpfiltered/out_week0626/ssnet
+JOBIDLIST=/cluster/home/twongj01/grid_jobs/ssnet-tuftscluster-scripts/rerunlist.txt
+...
+
+```
 
 ### On McCaffrey
 
