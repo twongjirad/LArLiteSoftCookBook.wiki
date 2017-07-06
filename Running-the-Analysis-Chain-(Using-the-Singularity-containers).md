@@ -21,3 +21,15 @@ The goal is to have a set of events we will use for weekly integration tests. Yo
 * MC: full BNB cocktail sample
 * DATA: EXT-BNB events
 
+## Making a container
+
+### DLLEE Unified container: for tagger, vertex, vertex analysis, tagger analysis stages
+
+### SSNet container: for ssnet stage
+
+
+## SUPERA
+
+Instructions for this is on the wiki
+
+## TAGGER
