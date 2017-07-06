@@ -77,6 +77,16 @@ Go to your home directory. It will look something like this
 
     /cluster/home/username
 
+I'll distinguish this area, which can ony hold about 3 GB from the `wongjiradlab` space, which is 10s of TB in size, and is located at
+
+     /cluster/tufts/wongjiradlab
+
+or the same place at:
+
+    /cluster/kappa/90-days-archive/wongjiradlab
+
+Note that the former, `/cluster/tufts` cannot be seen from the containers. So it is better, when referring to this folder in job scripts, to use the latter, `/cluster/kappa`. 
+
 You can make a folder for the scripts, but anywhere underneath the home folder is required.
 
 Clone the scripts repository for the tagger
