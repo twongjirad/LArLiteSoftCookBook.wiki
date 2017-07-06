@@ -73,6 +73,48 @@ Instructions for this is on the main page of this wiki.
 
 ### On Tufts
 
+Go to your home directory. It will look something like this
+
+    /cluster/home/username
+
+You can make a folder for the scripts, but anywhere underneath the home folder is required.
+
+Clone the scripts repository for the tagger
+
+    git clone https://github.com/twongjirad/dllee-tufts-slurm.git
+
+Go into the folder. The first thing to do is to prepare the list of jobs to run.  To do so, go into `make_inputlists.py` and choose the sample. Edit the location of the `larcv` or `larlite` files if needed.
+
+```
+...
+# MCC8.1 Samples                                                                                                                                                                                            
+# --------------                                                                                                                                                                                            
+
+# MCC8.1 nue+MC cosmic: Tufts                                                                                                                                                                               
+#LARCV_SOURCE="/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/nue_1eNpfiltered/supera"                                                                                                      
+#LARLITE_SOURCE="/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/nue_1eNpfiltered/larlite"                                                                                                   
+
+# MCC8.1 nue+MC cosmics: mccaffrey                                                                                                                                                                          
+#LARCV_SOURCE="/home/taritree/larbys/data/mcc8.1/nue_1eNpfiltered/supera"                                                                                                                                   
+#LARLITE_SOURCE="/home/taritree/larbys/data/mcc8.1/nue_1eNpfiltered/larlite"                                                                                                                                
+
+# MCC8.1 nue-only: Tufts                                                                                                                                                                                    
+#LARCV_SOURCE="/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/nue_nocosmic_1eNpfiltered/supera"                                                                                             
+#LARLITE_SOURCE="/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/nue_nocosmic_1eNpfiltered/larlite"                                                                                          
+
+# MCC8.1 numu+cosmic: Tufts                                                                                                                                                                                 
+LARCV_SOURCE="/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/numu_1muNpfiltered/supera"
+LARLITE_SOURCE="/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/numu_1muNpfiltered/larlite"
+
+# MCC8.1 NCpi0: Tufts                                                                                                                                                                                       
+# NOT MADE YET                                                                                                                                                                                              
+
+# MCC8.1 Cocktail: Tufts                                                                                                                                                                                    
+# NOT MADE YET  
+...        
+```
+    
+
 ### On McCaffrey
 
 ## SSNET
