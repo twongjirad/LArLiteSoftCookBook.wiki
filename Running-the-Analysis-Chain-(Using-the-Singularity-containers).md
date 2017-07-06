@@ -113,7 +113,59 @@ LARLITE_SOURCE="/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/n
 # NOT MADE YET  
 ...        
 ```
-    
+
+Here, we're going to run the numu+cosmic sample on the Tufts cluster.
+
+Now, make the various input files doing
+
+    python make_inputlists.py
+
+This will make two things. One is a folder with a bunch of text files. They are given names based on a FileID number that has been arbitrary assigned to each file.  Inside these text files are the paths to either the larcv or larlite files.  The other file that is made is `jobidlist.txt`. This has a list of the different FileIDs.  Make a copy of this and call it `rerunlist.txt`.
+
+    cp jobidlist.txt rerunlist.txt
+
+As we process events, we'll remove finished FileIDs from `rerunlist.txt` until it is empty.
+
+Now we have to modify the submission script to point to the right locations.  Open, `submit.sh`. You'll see the following
+
+```
+#!/bin/bash                                                                                                                                                                                                 
+#                                                                                                                                                                                                           
+#SBATCH --job-name=tagger_numu                                                                                                                                                                              
+#SBATCH --output=tagger_numu_log.txt                                                                                                                                                                        
+#                                                                                                                                                                                                           
+#SBATCH --ntasks=7                                                                                                                                                                                          
+#SBATCH --time=2:00:00                                                                                                                                                                                      
+#SBATCH --mem-per-cpu=4000                                                                                                                                                                                  
+
+module load singularity
+
+srun singularity exec /cluster/kappa/90-days-archive/wongjiradlab/larbys/images/dllee_unified/singularity-dllee-unified-070517.img bash -c "cd /cluster/home/twongj01/grid_jobs/dllee-tufts-slurm && source\
+ run_job.sh /cluster/home/twongj01/grid_jobs/dllee-tufts-slurm/tagger.cfg /cluster/home/twongj01/grid_jobs/dllee-tufts-slurm/inputlists /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/numu_1muNpfiltered/out_week0626/tagger/ /cluster/home/twongj01/grid_jobs/dllee-tufts-slurm/rerunlist.txt"
+```
+
+The parameters
+
+| parameter | what it does |
+|---------  | ------------ |
+| output    | job messages go into this log file. name it whatever you want. |
+| ntasks    | this is the number of jobs to run. one FileID per job will be processed. |
+| time      | the maximum time the job should run in HH:MM:SS format.  At the end of this time, the job will be killed.  But the lower the number, the better priority I think. | 
+| mem-per-cpu | the amount of RAM requested per node (in MB) |
+
+So make the sure the following arguments are correct:
+
+* The path of the singularity image: `/cluster/kappa/90-days-archive/wongjiradlab/larbys/images/dllee_unified/singularity-dllee-unified-070517.img`
+* The location of your script repo: `/cluster/home/twongj01/grid_jobs/dllee-tufts-slurm`
+* Path to the tagger.cfg file
+* The output dir: `/cluster/home/twongj01/grid_jobs/dllee-tufts-slurm/inputlists /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/numu_1muNpfiltered/out_week0626/tagger/`
+* The location of rerunlist.txt
+
+In otherwords that last command is
+
+    srun singularity exec [path to image] bash -c "cd [workdir] && source run_job.sh [tagger cfg] [output dir] [path to rerunlist.txt]
+
+
 
 ### On McCaffrey
 
