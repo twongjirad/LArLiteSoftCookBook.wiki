@@ -169,7 +169,23 @@ In otherwords that last command is
 
 ### On McCaffrey
 
+The same idea as running on the Tufts cluster, but here we're running on a single, many-cored workstation.  
+
+Go into the `make_inputlist.py` file and choose the paths for your sample, but for the mccaffrey system.  
+
+Make the input files in the same as above.
+
+Now edit, `run_mccaffrey_job.sh`.  Change the values of the various variables.
+
+You should now open a `screen`. This way you can leave your ssh session and the jobs won't quit.
+Launch a bunch of jobs using:
+
+   run_mccaffrey_job.sh N
+
+where `N` is the number of jobs.  In principle, its that easy.  There has been some problems with permissions, however. Currently, looking into options to make sure this isn't an issue.
+
 ## SSNET
+
 
 ### On Tufts
 
