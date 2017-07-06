@@ -23,13 +23,71 @@ The goal is to have a set of events we will use for weekly integration tests. Yo
 
 ## Making a container
 
+In order to make a singularity container you will need a computer where you can run sudo commands in linux.  This will usually mean your laptop. For Mac OSX users, you probably have to install a VM, e.g. vagrant.
+
+You can follow the installation instructions for Singularity [here](http://singularity.lbl.gov/docs-quick-start-installation).
+
+Instructions for OS X [here](http://singularity.lbl.gov/install-mac).*WARNING* the instructions uses homebrew to install some dependencies.  If you use macports, do not install brew as well. This can cause your system to become unstable if you are not careful.
+
 ### DLLEE Unified container: for tagger, vertex, vertex analysis, tagger analysis stages
+
+To make the container, first clone the repo containing the boostrap file (i.e. the file with instructions for Singularity on how to build the container). Then go into the folder.
+
+    git clone https://github.com/twongjirad/singularity-dllee-ubuntu
+    cd singularity-dllee-ubuntu
+
+Make an empty image with an allocated space of 6 GB. The last argument is the name of the image. You can call it whatever you want.  
+
+    singularity create --size 6000 singularity-dllee-unified-070417.img
+
+Next, build the image using the bootstrap file
+
+    sudo singularity bootstrap singularity-dllee-unified-070417.img Singularity
+
+Now we have to go into the container and copy into it the MicroBooNE photon library data.  First, place the file in /tmp (make that folder on your computer or VM if you don't have it). If you don't have a copy of the library, just ask someone where you can get one.
+
+    cp uboone_photon_library_v6_efield.root /tmp/
+
+We copy the file to this location because when we load the image, this will folder will be mounted into the container.  So, now go into the container. You'll first get a prompt that looks like `Singularity>`. Type `bash` to start a bash shell.
+
+    sudo singularity shell --writable singularity-dllee-unified-070417.img
+    Singularity> bash
+
+Now copy the photon library into the right place.
+
+    cp /tmp/uboone_photon_library_v6_efield.root /usr/local/share/dllee_unified/larlite/UserDev/SelectionTool/OpT0Finder/PhotonLibrary/dat/
+
+Finally, exit the container. You'll have to type `exit` twice.
+
+That's it. Now transfer the container to either Tufts or Michigan.    
 
 ### SSNet container: for ssnet stage
 
+Instructions later. Don't anticipate this changing much.
 
 ## SUPERA
 
-Instructions for this is on the wiki
+Instructions for this is on the main page of this wiki.
 
 ## TAGGER
+
+### On Tufts
+
+### On McCaffrey
+
+## SSNET
+
+### On Tufts
+
+### On McCaffrey
+
+## Vertex
+
+### On Tufts
+
+### On McCaffrey
+
+## Tagger Analysis Metrics
+
+## Vertex Efficiency Metrics
+
