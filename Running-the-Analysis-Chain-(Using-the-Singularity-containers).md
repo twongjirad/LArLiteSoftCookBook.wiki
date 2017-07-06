@@ -196,11 +196,11 @@ where `N` is the number of jobs.  In principle, its that easy.  There has been s
 
 ## SSNET
  
-The basic structure of the scripts are similiar to the tagger for SSNet (and the rest of the steps).
+The basic structure of the scripts are similar to the tagger for SSNet (and the rest of the steps).
 
 ### On Tufts
 
-First, clone the script repo by 
+First, SSNet produces a number of large temporary files.  The home folders on the Tufts cluster are not very large, only about 3 GB.  One should make a space in the common area, `/cluster/tufts/wongjiradlab`, and clone the the SSNet scripts repo into it using 
 
     git clone https://github.com/LArbys/ssnet-tuftscluster-scripts.git
 
@@ -225,6 +225,8 @@ JOBIDLIST=/cluster/home/twongj01/grid_jobs/ssnet-tuftscluster-scripts/rerunlist.
 ...
 
 ```
+
+Remember to set the number of jobs to run by adjust the parameter to the argument `--ntasks=N`, and the time allotted for each job, `--time=HH:MM:SS`. SSNet is the slowest step by far.  One rule of thumb is that 60 events takes a little under 2 hours. I typically set things to 5 or 8 hours for such a sample, just in case there are a number of events where a whole image is covered in cROIs.
 
 ### On McCaffrey
 
