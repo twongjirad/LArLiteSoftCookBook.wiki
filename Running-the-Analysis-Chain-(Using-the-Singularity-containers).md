@@ -136,7 +136,7 @@ This will make two things. One is a folder with a bunch of text files. They are 
 
 As we process events, we'll remove finished FileIDs from `rerunlist.txt` until it is empty.
 
-Now we have to modify the submission script to point to the right locations.  Open, `submit.sh`. You'll see the following
+Now we have to modify the submission script to point to the right locations.  Open or create, `submit.sh`. You'll see the following
 
 ```
 #!/bin/bash                                                                                                                                                                                                 
@@ -175,7 +175,9 @@ In otherwords that last command is
 
     srun singularity exec [path to image] bash -c "cd [workdir] && source run_job.sh [tagger cfg] [output dir] [path to rerunlist.txt]
 
+Finally, submit the job
 
+    sbatch submit.sh
 
 ### On McCaffrey
 
