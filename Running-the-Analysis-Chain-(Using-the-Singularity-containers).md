@@ -212,9 +212,9 @@ There you should edit the file `make_inputlist.py` and point to the source files
 
     python make_inputlists.py
 
-When you run the python script, the same types of products emerge: a folder, `inputlists`, that contain the input files to ssnet for each file and a `jobidlist.txt` with the list FileIDs for all the tagger files.
+When you run the python script, the same types of products emerge: a folder, `inputlists`, that contain the input files to ssnet for each file and a `jobidlist.txt` with the list FileIDs for all the tagger files. As with the tagger, make a copy of jobidlist.txt and call it rerunlist.txt
 
-Next, change the job submission script, `submit.sh`, to point to the right elements:
+Next, change the job submission script, `submit.sh`, to point to the right elements. Note that if you prepared your own container using the above instructions, it will not by default contain the information necessary to run ssnet. So for running ssnet keep the singularity image location shown below, change only your workdir, inputlistdir,outputdir, and jobidlist:
 
 ```
 
