@@ -36,7 +36,7 @@ To make the container, first clone the repo containing the boostrap file (i.e. t
     git clone https://github.com/twongjirad/singularity-dllee-ubuntu
     cd singularity-dllee-ubuntu
 
-Make an empty image with an allocated space of 6 GB. The last argument is the name of the image. You can call it whatever you want.  
+Make an empty image with an allocated space of 6 GB. The last argument is the name of the image. You can call it whatever you want.  (One convention is to keep the date at the end of the filename for bookkeeping purposes.)
 
     singularity create --size 6000 singularity-dllee-unified-070417.img
 
@@ -48,7 +48,7 @@ Now we have to go into the container and copy into it the MicroBooNE photon libr
 
     cp uboone_photon_library_v6_efield.root /tmp/
 
-We copy the file to this location because when we load the image, this will folder will be mounted into the container.  So, now go into the container. You'll first get a prompt that looks like `Singularity>`. Type `bash` to start a bash shell.
+We copy the file to this location because when we load the image, this folder will be mounted in the container.  So, now go into the container. You'll first get a prompt that looks like `Singularity>`. Type `bash` to start a bash shell. These commands go something like this:
 
     sudo singularity shell --writable singularity-dllee-unified-070417.img
     Singularity> bash
@@ -57,7 +57,7 @@ Now copy the photon library into the right place.
 
     cp /tmp/uboone_photon_library_v6_efield.root /usr/local/share/dllee_unified/larlite/UserDev/SelectionTool/OpT0Finder/PhotonLibrary/dat/
 
-Finally, exit the container. You'll have to type `exit` twice.
+Finally, exit the container. You'll have to type `exit` twice (he first time to leave the container's bash shell and the second time to leave the container).
 
 That's it. Now transfer the container to either Tufts or Michigan.    
 
@@ -67,17 +67,17 @@ Instructions later. Don't anticipate this changing much.
 
 ## SUPERA
 
-Instructions for this is on the main page of this wiki.
+Instructions for this is on the main page of this wiki. You can follow this [link](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Preparing-Images).
 
-## TAGGER
+## COSMIC TAGGER/CROI SELECTION
 
 ### On Tufts
 
-Go to your home directory. It will look something like this
+Go to your home directory. This directory will look something like this
 
     /cluster/home/username
 
-I'll distinguish this area, which can ony hold about 3 GB from the `wongjiradlab` space, which is 10s of TB in size, and is located at
+I'll distinguish this area, which can only hold about 3 GB from the `wongjiradlab` space, which is 10s of TB in size and is located at
 
      /cluster/tufts/wongjiradlab
 
@@ -87,13 +87,20 @@ or the same place at:
 
 Note that the former, `/cluster/tufts` cannot be seen from the containers. So it is better, when referring to this folder in job scripts, to use the latter, `/cluster/kappa`. 
 
-You can make a folder for the scripts, but anywhere underneath the home folder is required.
+Because the `/home` directories are so limited in capacity, it is recommended to create a workspace in the `wongjiradlab` folders. Just go to 
 
-Clone the scripts repository for the tagger
+    /cluster/tufts/wongjiradlab
 
+and make a folder with your username, for example
+
+    mkdir /cluster/tufts/wongjiradlab/obama
+
+Go into your working folder and clone the scripts repository for the tagger
+
+    cd /cluster/tufts/wongjiradlab/obama
     git clone https://github.com/twongjirad/dllee-tufts-slurm.git
 
-Go into the folder. The first thing to do is to prepare the list of jobs to run.  To do so, go into `make_inputlists.py` and choose the sample. Edit the location of the `larcv` or `larlite` files if needed.
+Go into this folder. The first thing to do is to prepare the list of jobs to run.  To do so, go into `make_inputlists.py` and choose the sample you want to run by uncommented to variables that indicate where the source files are. Edit the location of the `larcv` or `larlite` files if needed. Or if you made your own, point to the location of your files. For example, this will look like
 
 ```
 ...
@@ -126,15 +133,15 @@ LARLITE_SOURCE="/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/n
 
 Here, we're going to run the numu+cosmic sample on the Tufts cluster.
 
-Now, make the various input files doing
+Now, make the various input files by running
 
     python make_inputlists.py
 
-This will make two things. One is a folder with a bunch of text files. They are given names based on a FileID number that has been arbitrary assigned to each file.  Inside these text files are the paths to either the larcv or larlite files.  The other file that is made is `jobidlist.txt`. This has a list of the different FileIDs.  Make a copy of this and call it `rerunlist.txt`.
+This will make two things. One is a folder with a bunch of text files. They are given names based on a FileID number that has been arbitrarily assigned to each file.  Inside these text files are the paths to either the larcv or larlite files.  The other file that is made is `jobidlist.txt`. This has a list of the different FileIDs.  Make a copy of this and call it `rerunlist.txt`.
 
     cp jobidlist.txt rerunlist.txt
 
-As we process events, we'll remove finished FileIDs from `rerunlist.txt` until it is empty.
+As we process events, we'll remove finished FileIDs from `rerunlist.txt` until it is empty. But we need the `jobidlist.txt` file in tact in order to know how many FileIDs are left to run.
 
 Now we have to modify the submission script to point to the right locations.  Open or create, `submit.sh`. You'll see the following
 
@@ -143,16 +150,26 @@ Now we have to modify the submission script to point to the right locations.  Op
 #                                                                                                                                                                                                           
 #SBATCH --job-name=tagger_numu                                                                                                                                                                              
 #SBATCH --output=tagger_numu_log.txt                                                                                                                                                                        
-#                                                                                                                                                                                                           
-#SBATCH --ntasks=7                                                                                                                                                                                          
-#SBATCH --time=2:00:00                                                                                                                                                                                      
+#SBATCH --ntasks=100                                                                                                                                                                                        
+#SBATCH --time=4:00:00                                                                                                                                                                                      
 #SBATCH --mem-per-cpu=4000                                                                                                                                                                                  
+
+WORKDIR=/cluster/kappa/90-days-archive/wongjiradlab/grid_jobs/dllee-tufts-slurm
+CONTAINER=/cluster/kappa/90-days-archive/wongjiradlab/larbys/images/dllee_unified/singularity-dllee-unified-071017.img
+CONFIG=${WORKDIR}/tagger.cfg
+INPUTLISTDIR=${WORKDIR}/inputlists
+OUTPUTDIR=/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/numu_1muNpfiltered/out_week071017/tagger                                                                                          
+#OUTPUTDIR=/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/nue_1eNpfiltered/out_week071017/tagger
+#OUTPUTDIR=/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/corsika_mc2/out_week071017/tagger                                                                                                 
+JOBIDLIST=${WORKDIR}/rerunlist.txt
 
 module load singularity
 
-srun singularity exec /cluster/kappa/90-days-archive/wongjiradlab/larbys/images/dllee_unified/singularity-dllee-unified-070517.img bash -c "cd /cluster/home/twongj01/grid_jobs/dllee-tufts-slurm && source\
- run_job.sh /cluster/home/twongj01/grid_jobs/dllee-tufts-slurm/tagger.cfg /cluster/home/twongj01/grid_jobs/dllee-tufts-slurm/inputlists /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/numu_1muNpfiltered/out_week0626/tagger/ /cluster/home/twongj01/grid_jobs/dllee-tufts-slurm/rerunlist.txt"
+srun singularity exec ${CONTAINER} bash -c "cd ${WORKDIR} && source run_job.sh ${CONFIG} ${INPUTLISTDIR} ${OUTPUTDIR} ${JOBIDLIST}"
+
 ```
+
+You'll most likely have to change the location of stored in `WORKDIR`. This should be the location the repository you cloned. The other thing to change is the location where the output files should go, `OUTPUTDIR`. Take care not to put your files in the wrong location, or overwrite other peoples files. If you updated the container or want to run your own, modify `CONTAINER`.
 
 The parameters
 
@@ -163,21 +180,25 @@ The parameters
 | time      | the maximum time the job should run in HH:MM:SS format.  At the end of this time, the job will be killed.  But the lower the number, the better priority I think. | 
 | mem-per-cpu | the amount of RAM requested per node (in MB) |
 
-So make the sure the following arguments are correct:
-
-* The path of the singularity image: `/cluster/kappa/90-days-archive/wongjiradlab/larbys/images/dllee_unified/singularity-dllee-unified-070517.img`
-* The location of your script repo: `/cluster/home/twongj01/grid_jobs/dllee-tufts-slurm`
-* Path to the tagger.cfg file
-* The output dir: `/cluster/home/twongj01/grid_jobs/dllee-tufts-slurm/inputlists /cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/numu_1muNpfiltered/out_week0626/tagger/`
-* The location of rerunlist.txt
-
-In otherwords that last command is
-
-    srun singularity exec [path to image] bash -c "cd [workdir] && source run_job.sh [tagger cfg] [output dir] [path to rerunlist.txt]
-
-Finally, submit the job
+Once this is all correct, you can submit the job. Do this by running,
 
     sbatch submit.sh
+
+To see information about your jobs, type
+
+    squeue --u [username]
+
+One thing this command will show (in the leftmost column) is the ID number for this job.
+
+To kill your jobs
+
+    scancel [job ID number]
+
+Once the job finishes (`squeue` returns nothing for your username), you should do a basic check to see if all the files were made.  First, edit the script, `check_jobs.py`, by setting `TAGGER_FOLDER` to point to the output folder.  Then, run
+
+    /.singularity_check_jobs.sh
+
+The script will return how many jobs are in total, how many of those launched needed to be rerun, and the number of jobs that remain to be run.  Once the latter two numbers are zero, you can proceed to the next step.
 
 ### On McCaffrey
 
@@ -194,15 +215,15 @@ Launch a bunch of jobs using:
 
    run_mccaffrey_job.sh N
 
-where `N` is the number of jobs.  In principle, its that easy.  There has been some problems with permissions, however. Currently, looking into options to make sure this isn't an issue.
+where `N` is the number of jobs.  In principle, it's that easy.  However, there have been some problems with permissions in the past.  An attempt to fix this has been made. Make sure that your account is part of the `larbys` group. If you're not, or you're having trouble, contact TMW.
 
 ## SSNET
  
-The basic structure of the scripts are similar to the tagger for SSNet (and the rest of the steps).
+The basic structure of the scripts is similar to the tagger for SSNet (and the rest of the steps).
 
 ### On Tufts
 
-First, SSNet produces a number of large temporary files.  The home folders on the Tufts cluster are not very large, only about 3 GB.  One should make a space in the common area, `/cluster/tufts/wongjiradlab`, and clone the the SSNet scripts repo into it using 
+First, SSNet produces a number of large temporary files.  The home folders on the Tufts cluster are not very large, only about 3 GB.  One should make a space in the common area, `/cluster/tufts/wongjiradlab`, and clone the SSNet scripts repo into it using 
 
     git clone https://github.com/LArbys/ssnet-tuftscluster-scripts.git
 
