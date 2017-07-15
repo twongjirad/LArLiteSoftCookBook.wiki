@@ -188,6 +188,12 @@ To see information about your jobs, type
 
     squeue --u [username]
 
+For example, you might see something like this
+
+              JOBID    PARTITION    NAME   USER     ST       TIME  NODES NODELIST(REASON)
+              14973370     batch    tagger twongj01  R      34:08     10 alpha[008-017]
+
+
 One thing this command will show (in the leftmost column) is the ID number for this job.
 
 To kill your jobs
