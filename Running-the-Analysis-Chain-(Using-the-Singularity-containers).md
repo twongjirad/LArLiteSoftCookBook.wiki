@@ -202,7 +202,7 @@ To kill your jobs
 
 Once the job finishes (`squeue` returns nothing for your username), you should do a basic check to see if all the files were made.  First, edit the script, `check_jobs.py`, by setting `TAGGER_FOLDER` to point to the output folder.  Then, run
 
-    /.singularity_check_jobs.sh
+    ./singularity_check_jobs.sh
 
 The script will return how many jobs are in total, how many of those launched needed to be rerun, and the number of jobs that remain to be run.  Once the latter two numbers are zero, you can proceed to the next step.
 
