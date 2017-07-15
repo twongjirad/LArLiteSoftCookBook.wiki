@@ -244,26 +244,70 @@ When you run the python script, the same types of products emerge: a folder, `in
 Next, change the job submission script, `submit.sh`, to point to the right elements. Note that if you prepared your own container using the above instructions, it will not by default contain the information necessary to run ssnet. So for running ssnet keep the singularity image location shown below, change only your workdir, inputlistdir,outputdir, and jobidlist:
 
 ```
+#!/bin/bash                                                                                                                                                                                                 
+#                                                                                                                                                                                                           
+#SBATCH --job-name=ssnet                                                                                                                                                                                    
+#SBATCH --output=ssnet_log.txt                                                                                                                                                                              
+#                                                                                                                                                                                                           
+#SBATCH --ntasks=100                                                                                                                                                                                        
+#SBATCH --time=8:00:00                                                                                                                                                                                      
+#SBATCH --mem-per-cpu=4000                                                                                                                                                                                  
 
-...
 CONTAINER=/cluster/kappa/90-days-archive/wongjiradlab/larbys/images/singularity-dllee-ubuntu/singularity-dllee-ssnet.img
-WORKDIR=/cluster/home/twongj01/grid_jobs/ssnet-tuftscluster-scripts
+WORKDIR=/cluster/kappa/90-days-archive/wongjiradlab/grid_jobs/ssnet-tuftscluster-scripts
 INPUTLISTDIR=${WORKDIR}/inputlists
-OUTPUTDIR=/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/numu_1muNpfiltered/out_week0626/ssnet
-JOBIDLIST=/cluster/home/twongj01/grid_jobs/ssnet-tuftscluster-scripts/rerunlist.txt
-...
+JOBLIST=${WORKDIR}/rerunlist.txt
 
+OUTDIR=/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/numu_1muNpfiltered/out_week071017/ssnet                                                                                              
+#OUTDIR=/cluster/kappa/90-days-archive/wongjiradlab/larbys/data/mcc8.1/nue_1eNpfiltered/out_week071017/ssnet
+
+module load singularity
+srun singularity exec ${CONTAINER} bash -c "cd ${WORKDIR} && source run_job.sh ${WORKDIR} ${INPUTLISTDIR} ${OUTDIR} ${JOBLIST}"
 ```
 
 Remember to set the number of jobs to run by adjust the parameter to the argument `--ntasks=N`, and the time allotted for each job, `--time=HH:MM:SS`. SSNet is the slowest step by far.  One rule of thumb is that 60 events takes a little under 2 hours. I typically set things to 5 or 8 hours for such a sample, just in case there are a number of events where a whole image is covered in cROIs.
 
+With `submit.sh` set, run the job using
+
+    sbatch submit.sh
+
+When the jobs are done, check them by pointing the script, `check_jobs.py`, to look into the ssnet output folder. Then run
+
+    ./singularity_check_jobs.sh
+
+Like in the tagger, you want to iterate until the number of remaining jobs is 0.
+
 ### On McCaffrey
+
+[To do.]
 
 ## Vertex
 
+The pattern of the steps will be very familiar to you by now.
+
 ### On Tufts
 
+Clone the scripts repository somewhere in your `wongjiradlab` user folder.
+
+    git clone https://github.com/LArbys/ssnet-tuftscluster-scripts.git
+
+Update the `make_inputlist.py` file to generate input lists and a job ID list text file.
+
+Edit, `submit.sh` to point to the right container, work directory, and output directory.
+
+Run using
+
+     sbatch submit.sh
+
+Check the output using
+
+     ./singularity_check_jobs.py
+
+Repeat until all the files are processed.
+
 ### On McCaffrey
+
+[to do]
 
 ## Tagger Analysis Metrics
 
