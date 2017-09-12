@@ -166,18 +166,29 @@ JOBIDLIST=${WORKDIR}/rerunlist.txt
 module load singularity
 
 srun singularity exec ${CONTAINER} bash -c "cd ${WORKDIR} && source run_job.sh ${CONFIG} ${INPUTLISTDIR} ${OUTPUTDIR} ${JOBIDLIST}"
-
 ```
+
+Note that the lines with `#SBATCH` are special. These are arguments to the batch submission system, `slurm`.
 
 You'll most likely have to change the location of stored in `WORKDIR`. This should be the location the repository you cloned. The other thing to change is the location where the output files should go, `OUTPUTDIR`. Take care not to put your files in the wrong location, or overwrite other peoples files. If you updated the container or want to run your own, modify `CONTAINER`.
 
-The parameters
+Note that the tagger configuration is slightly different for MC and data. In the submit.sh file you need to pick between them. (Example below sets the data.)
+
+```
+# For MC
+#CONFIG=${WORKDIR}/tagger.cfg
+# For Data
+CONFIG=${WORKDIR}/tagger_data.cfg
+```
+
+
+The parameters for the slurm configuration
 
 | parameter | what it does |
 |---------  | ------------ |
 | output    | job messages go into this log file. name it whatever you want. |
 | ntasks    | this is the number of jobs to run. one FileID per job will be processed. |
-| time      | the maximum time the job should run in HH:MM:SS format.  At the end of this time, the job will be killed.  But the lower the number, the better priority I think. | 
+| time      | the maximum time the job should run in HH:MM:SS format.  At the end of this time, the job will be killed.  But the lower the number, the better priority I think. Tagger jobs take about 20-30 seconds per event. | 
 | mem-per-cpu | the amount of RAM requested per node (in MB) |
 
 Once this is all correct, you can submit the job. Do this by running,
