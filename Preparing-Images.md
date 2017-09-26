@@ -1,5 +1,7 @@
 # Preparing Images
 
+* Note, minor changes for production. Mostly using a new branch. *
+
 We describe the steps to make neutrino interaction pictures from the very beginning. To keep things focused, this tutorial will cover how to make MC neutrino + EXT-unbiased overlay events.
 
 We will first make 8 events, using test files.  One should run the chain and confirm through the LArCV event display that things are working.
@@ -10,7 +12,7 @@ Once the images look good, we'll run a grid job capable of producing order of 10
 
 * replace occurrences of my username, `tmw`, with your FNAL username
 
-## Setup `develop_dl` branch of UBooNE Code
+## Setup `DL_br` branch of UBooNE Code
 
 First, determine the tagged version of uboonecode required.
 
@@ -21,24 +23,28 @@ Click on the view tab.  In the source, find the version of ubooncode
     # This @product_deps@ file defines dependencies for this package. 
     # The *parent* line must the first non-commented line and defines this product and version	
     # The version must be of the form vxx_yy_zz (e.g. v01_02_03)	
-    parent uboonecode v06_37_00	
-    defaultqual e14	
+    parent uboonecode v06_26_01_04	
+    defaultqual e10	
 
-Here, the version we will need to setup is v06_37_00. We also make note of the qualify e14. We will use this version and qualifier for what follows, but these tags can change.
+Here, the version we will need to setup is v06_26_01_04. We also make note of the qualify e10. We will use this version and qualifier for what follows, but these tags can change.
 
-Using the version and qualifier, follow [these instructions](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment). We summarize them here. Replace `djt45` with your username.
+Using the version and qualifier, follow [these instructions](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment). We summarize them here. Replace `tmw` with your username.
 
+    kinit
     source /grid/fermiapp/products/uboone/setup_uboone.sh
     cd /uboone/app/users/tmw
     mkdir develop_dl
     cd develop_dl
-    setup uboonecode v06_37_00 -q e14:prof
+    setup uboonecode v06_26_01_04 -q e10:prof
     mrb newDev
-    source localProducts_larsoft_v06_37_00_e14_prof/setup
+    source localProducts_larsoft_v06_26_01_04_e10_prof/setup
     cd srcs
     mrb g uboonecode
-    cd uboonecode
-    git checkout develop_dl
+    mrb g lardataobj
+    cd lardataobj
+    git checkout feature/zennamo_uB_DLIntegration
+    cd ../uboonecode
+    git checkout DL_br
     mrbsetenv
     mrb i -j4
 
@@ -47,12 +53,20 @@ To re-setup a new shell to use this code
 
     source /grid/fermiapp/products/uboone/setup_uboone.sh
     cd /uboone/app/users/tmw/develop_dl/
-    source localProducts_larsoft_v06_37_00_e14_prof/setup
+    source localProducts_larsoft_v06_26_01_04_e10_prof/setup
     mrbsetenv
 
 
 
 ## Selecting a fcl file to use
+
+### Data processing `fcl` files
+
+For data use:  `/uboone/app/users/tmw/projects/dlprod_test/standard_ana_larcv_uboone_datafake.fcl`
+
+Copy it to whichever folder you are working.
+
+Below covers making MC images. 
 
 The choice of file depends on one's aim. Most are located in
 
@@ -81,12 +95,6 @@ However, we've prepared special fcl files for this tutorial.  These will be used
 | dlmc_multip_muminus.fcl | | |
 | dlmc_multipvtx_larlite.fcl | | |
 | dlmc_singlep_X | | |
-
-### Data processing `fcl` files
-
-| fcl | sample |
-| --- | ------ |
-| dldata_fclbase_driver.fcl | processes data. makes larlite files |
 
 ### Brief Explanation of these files
 
