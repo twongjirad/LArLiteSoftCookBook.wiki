@@ -110,7 +110,7 @@ Copy the example fcl files, those in `example_drivers`, to some working director
 
 To run the cosmic, use the following command which will process an example larsot cosmic ray file
 
-    lar -c dldata_larlite_supera.fcl -s /uboone/data/users/tmw/dl_test_files/testfile_mcc8_r6307_extunbiased.root
+    lar -c standard_ana_larcv_uboone_datafake.fcl -s /uboone/data/users/tmw/dl_test_files/testfile_mcc8_r6307_extunbiased.root
 
 ### Generate 8 neutrino interactions
 
