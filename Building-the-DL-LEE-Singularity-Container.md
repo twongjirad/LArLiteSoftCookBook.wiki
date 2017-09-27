@@ -40,7 +40,7 @@ To do this, get a copy from someone (e.g. email Taritree for one). Then move it 
 
 Then a shell inside the container using
 
-    sudo singularity shell my_dllee_unified.img
+    sudo singularity shell -w my_dllee_unified.img
 
 It'll provide a prompt. Type `bash`, to start a bash shell.
 
