@@ -36,6 +36,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Prepare images](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Preparing-Images)
 * [Deep Learning focused instructions](https://github.com/twongjirad/UBTutorials/wiki)
 * [Run the DL analysis chain](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Running-the-Analysis-Chain-(Using-the-Singularity-containers))
+* [Get/Create a Singularity Container] (https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Building-the-DL-LEE-Singularity-Container)
 
 ### Run on the Grid
 * [Setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
