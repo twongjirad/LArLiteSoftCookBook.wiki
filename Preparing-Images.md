@@ -60,27 +60,50 @@ To re-setup a new shell to use this code
 
 ## Selecting a fcl file to use
 
-### Data processing `fcl` files
+### LArCV/LArLite DATA conversion `fcl` files
 
-For data use:  `/uboone/app/users/tmw/projects/dlprod_test/standard_ana_larcv_uboone_datafake.fcl`
+If one just wants to make larcv (and larlite) files needed for the downstream DL analysis, run the fcl files in
+`uboonecode/fcl/deeplearn`
 
-Copy it to whichever folder you are working.
+Note that, currently, the downstream analysis requires a larcv file and a opreco larlite file. The latter stores vital trigger information.
 
-Below covers making MC images. 
+| fcl | sample | produces |
+| --- | ------ | -------- |
+| standard_supera_data_noreco2d.fcl | simple conversion | larcv, opreco |
+| standard_supera_data.fcl | simple conversion with hits stored | larcv, opreco, reco2d |
+| standard_supera_data_wpmtprecuts_noreco2d.fcl | apply DL PMT precuts before conversion | larcv, opreco |
+| standard_supera_data_wpmtprecuts.fcl| apply DL PMT precuts before conversion, save hits | larcv, opreco, reco2d |
 
-The choice of file depends on one's aim. Most are located in
+These should be in the FHICL_SEARCH_PATH and can be run our of the box via
 
-    /uboone/app/users/tmw/develop_dl/srcs/uboonecode/fcl/deeplearn
+    lar -c [fcl above] -s [input larsoft file]
 
+### LArCV/LArLite MC conversion `fcl` files
 
-We provide a table of the fcl files below for reference. 
+If one just wants to make larcv (and larlite) MC files needed for the downstream DL analysis, run the fcl files in
+`uboonecode/fcl/deeplearn`
 
-However, we've prepared special fcl files for this tutorial.  These will be used to make the neutrino+cosmic overlays events 
+Note that, currently, the downstream analysis requires a larcv file and a opreco larlite file. The latter stores vital trigger information. For MC, we also save truth information used to study the output of the analysis.
 
-* /uboone/app/users/tmw/develop_dl/srcs/uboonecode/uboone/LArCVImageMaker/example_drivers/dldata_driver_larlite_supera.fcl
-* /uboone/app/users/tmw/develop_dl/srcs/uboonecode/uboone/LArCVImageMaker/example_drivers/dlmc_bnb_nu_larlite_supera.fcl
+| fcl | sample | produces |
+| --- | ------ | -------- |
+| standard_supera_mc_noreco2d.fcl | simple conversion | larcv, opreco, mcinfo |
+| standard_supera_mc.fcl | simple conversion with hits stored | larcv, opreco, reco2d, mcinfo |
+| standard_supera_mc_wpmtprecuts_noreco2d.fcl | apply DL PMT precuts before conversion | larcv, opreco, mcinfo |
+| standard_supera_mc_wpmtprecuts.fcl| apply DL PMT precuts before conversion, save hits | larcv, opreco, reco2d, mcinfo |
+
+### Cosmic Neutrino + DATA overlay fcl
+
+For overlays, one wants to make cosmic images that pass the precuts and neutrino images that pass the precuts.
+
+For data, use `standard_supera_data_wpmtprecuts_noreco2d.fcl`.
+For MC, use `standard_supera_mc_wpmtprecuts_noreco2d.fcl`
 
 ### Simulation `fcl` files
+
+*Might be outdated*
+
+These fcl files are for generating events from scratch and then processing the output to larcv and larlite files.
 
 | fcl | sample | produces |
 | --- | ------ | -------- |
@@ -98,7 +121,7 @@ However, we've prepared special fcl files for this tutorial.  These will be used
 
 ### Brief Explanation of these files
 
-Let's take `dldata_larlite_supera.fcl` as an example. [More to come]
+[More to come]
 
 ## Testing on an example data file
 
@@ -110,13 +133,13 @@ Copy the example fcl files, those in `example_drivers`, to some working director
 
 To run the cosmic, use the following command which will process an example larsot cosmic ray file
 
-    lar -c standard_ana_larcv_uboone_datafake.fcl -s /uboone/data/users/tmw/dl_test_files/testfile_mcc8_r6307_extunbiased.root
+    lar -c standard_supera_data_wpmtprecuts.fcl -s /uboone/data/users/tmw/dl_test_files/testfile_mcc8_r6307_extunbiased.root
 
-### Generate 8 neutrino interactions
+### Generate N MC neutrino interactions
 
 Run
 
-    lar -c dlmc_bnb_nu_larlite_supera.fcl -n 8
+    lar -c dlmc_bnb_nu_larlite_supera.fcl -n N
 
 
 ### Checking the files with the LArCV viewer
