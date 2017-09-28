@@ -18,15 +18,15 @@ First, determine the tagged version of uboonecode required.
 
 Go the redmine repository browser [here](https://cdcvs.fnal.gov/redmine/projects/uboonecode/repository/changes/ups/product_deps?rev=develop_dl)
 
-Click on the view tab.  In the source, find the version of ubooncode
+Click on the view tab.  In the source, find the version of uboonecode
 
     # This @product_deps@ file defines dependencies for this package. 
     # The *parent* line must the first non-commented line and defines this product and version	
     # The version must be of the form vxx_yy_zz (e.g. v01_02_03)	
-    parent uboonecode v06_26_01_04	
+    parent uboonecode v06_26_01_06	
     defaultqual e10	
 
-Here, the version we will need to setup is v06_26_01_04. We also make note of the qualify e10. We will use this version and qualifier for what follows, but these tags can change.
+Here, the version we will need to setup is v06_26_01_06. We also make note of the qualify e10. We will use this version and qualifier for what follows, but these tags can change.
 
 Using the version and qualifier, follow [these instructions](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment). We summarize them here. Replace `tmw` with your username.
 
@@ -35,7 +35,7 @@ Using the version and qualifier, follow [these instructions](https://github.com/
     cd /uboone/app/users/tmw
     mkdir develop_dl
     cd develop_dl
-    setup uboonecode v06_26_01_04 -q e10:prof
+    setup uboonecode v06_26_01_06 -q e10:prof
     mrb newDev
     source localProducts_larsoft_v06_26_01_04_e10_prof/setup
     cd srcs
