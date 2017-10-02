@@ -30,3 +30,6 @@ Information as of 10/2/2017
 
 
       int itype = simb::kNuanceOffset + genie::utils::ghep::NuanceReactionCode(record);
+
+* This is what NuanceReactionCode function is (as of GENIE 2.12.2).  [Method](https://gist.github.com/twongjirad/162ef1c05119d152b8190738baef1885)
+
