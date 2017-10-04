@@ -23,10 +23,10 @@ Click on the view tab.  In the source, find the version of uboonecode
     # This @product_deps@ file defines dependencies for this package. 
     # The *parent* line must the first non-commented line and defines this product and version	
     # The version must be of the form vxx_yy_zz (e.g. v01_02_03)	
-    parent uboonecode v06_26_01_06	
+    parent uboonecode v06_26_01_07	
     defaultqual e10	
 
-Here, the version we will need to setup is v06_26_01_06. We also make note of the qualify e10. We will use this version and qualifier for what follows, but these tags can change.
+Here, the version we will need to setup is v06_26_01_07. We also make note of the qualify e10. We will use this version and qualifier for what follows, but these tags can change.
 
 Using the version and qualifier, follow [these instructions](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment). We summarize them here. Replace `tmw` with your username.
 
@@ -35,14 +35,14 @@ Using the version and qualifier, follow [these instructions](https://github.com/
     cd /uboone/app/users/tmw
     mkdir develop_dl
     cd develop_dl
-    setup uboonecode v06_26_01_06 -q e10:prof
+    setup uboonecode v06_26_01_07 -q e10:prof
     mrb newDev
-    source localProducts_larsoft_v06_26_01_04_e10_prof/setup
+    source localProducts_larsoft_v06_26_01_05_e10_prof/setup
     cd srcs
     mrb g uboonecode
     mrb g lardataobj
     cd lardataobj
-    git checkout feature/zennamo_uB_DLIntegration
+    git checkout v06_26_01_01_branch
     cd ../uboonecode
     git checkout DL_br
     mrbsetenv
@@ -53,7 +53,7 @@ To re-setup a new shell to use this code
 
     source /grid/fermiapp/products/uboone/setup_uboone.sh
     cd /uboone/app/users/tmw/develop_dl/
-    source localProducts_larsoft_v06_26_01_04_e10_prof/setup
+    source localProducts_larsoft_v06_26_01_05_e10_prof/setup
     mrbsetenv
 
 
@@ -62,13 +62,16 @@ To re-setup a new shell to use this code
 
 ### LArCV/LArLite DATA conversion `fcl` files
 
-If one just wants to make larcv (and larlite) files needed for the downstream DL analysis, run the fcl files in
+The default fcl file is in `uboonecode/fcl/ana` and is `standard_larcv_uboone_data.fcl`. When in doubt use this.
+
+Other options for making larcv (and larlite) files needed for the downstream DL analysis, run the fcl files in
 `uboonecode/fcl/deeplearn`
 
 Note that, currently, the downstream analysis requires a larcv file and a opreco larlite file. The latter stores vital trigger information.
 
 | fcl | sample | produces |
 | --- | ------ | -------- |
+| fcl/ana/standard_larcv_uboone_data.fcl | default | larcv,opreco |
 | standard_supera_data_noreco2d.fcl | simple conversion | larcv, opreco |
 | standard_supera_data.fcl | simple conversion with hits stored | larcv, opreco, reco2d |
 | standard_supera_data_wpmtprecuts_noreco2d.fcl | apply DL PMT precuts before conversion | larcv, opreco |
