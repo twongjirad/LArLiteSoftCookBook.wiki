@@ -14,6 +14,9 @@ and for the swizzled:
 
     /pnfs/uboone/data/uboone/raw/Swizzler/swizzle/
 
+on evb (log into ws01 then evb) this is where the raw data sits before moving:
+
+    /data/uboonedaq/rawdata/
 
 ### annotated
 
