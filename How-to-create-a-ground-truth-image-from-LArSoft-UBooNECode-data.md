@@ -6,5 +6,6 @@ Notes on how to do this
 
 * after your write your module, you need to setup the fcl files to run it
 * to do so using a template soluation, add a configuration for it in dlprod_fclbase_analyzer.fcl by creating a copy of SuperaWholeView and then set the configuration super fcl.
+* add the configuration to the set of dl analyzers: `dlprod_analyzers`
 * then you can call this analyzer in your driver fcl file
 * tutorial slides are needed here I think.
