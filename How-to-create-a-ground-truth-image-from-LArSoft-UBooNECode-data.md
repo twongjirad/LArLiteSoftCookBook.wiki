@@ -1,14 +1,14 @@
 ## Quick Summary on how to do this
 
-* First, create a Supera process module. Use one of the existing ones as a template -- but, basically, one is gathering truth larsoft data products and passing it to a function to create your ground truth labels
-* The Supera header also includes lines to create a factory instance for your module, so that the maanger module, `LArSoftSuperaSriver` can call it up and run it
-* The `LArSoftSuperaSriver` is configured using a supera fcl file, which allows you to run a series of supera modules.  The modules can reference the produces of upstream supera models in case that is helpful in generatingn your ground truth.
-
+* Check out a copy of uboonecode using v06_26_01_07 and get the DL_br branch
+* Check out a copy of lardataobj using the v06_27_01_01 branch. Modify the product_deps to roll back the parent version to v1_11_00_02
+* In `uboonecode/LArCVImageMaker` create a Supera process module. Use one of the existing ones as a template -- but, basically, one is gathering truth larsoft data products and passing it to a function to create your ground truth labels
+* The module definition needs to include a factory instance for the module as well, so that the manager module, `LArSoftSuperaSriver` can call up the new Supera module and run it
+* The `LArSoftSuperaSriver` is configured using a supera fcl file, which allows you to run a series of supera modules.  The modules can reference the produces of upstream supera modules in case that is helpful in generating your ground truth.
 * after your write your module, you need to setup the fcl files to run it
-* to do so using a template soluation, add a configuration for it in dlprod_fclbase_analyzer.fcl by creating a copy of SuperaWholeView and then set the configuration super fcl.
+* to do so, add a configuration for it in dlprod_fclbase_analyzer.fcl by creating a copy of SuperaWholeView and then set the configuration super fcl.
 * add the configuration to the set of dl analyzers: `dlprod_analyzers`
-* then you can call this analyzer in your driver fcl file
-* tutorial slides are needed here I think.
+* then you can call this analyzer in your driver fcl file. An example to modify is in `uboonecode/fcl/deeplean/standard_larcv_uboone.fcl`
 
 # Tutorial
 
