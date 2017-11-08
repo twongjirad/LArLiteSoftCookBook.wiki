@@ -78,12 +78,12 @@ Now we have this development environment setup. But to develop, we need source c
 
 We have to checkout a specific branch of the code for two pieces of the uboonecode/larsoft software stack
 * uboonecode: branch DL_br
-* lardataobj: branch xxxx
+* lardataobj: branch v06_26_01_01_branch
 
 For lardataobj
 
-   cd lardataobj
-   git checkout v06_26_01_01_branch
+    cd lardataobj
+    git checkout v06_26_01_01_branch
 
 You should see this
 
