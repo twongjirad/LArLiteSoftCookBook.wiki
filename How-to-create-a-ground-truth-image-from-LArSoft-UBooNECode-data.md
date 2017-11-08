@@ -1,4 +1,4 @@
-## Quick Summary on how to do this
+## Quick expoert summary on how to do this
 
 * Check out a copy of uboonecode using v06_26_01_07 and get the DL_br branch
 * Check out a copy of lardataobj using the v06_27_01_01 branch. Modify the product_deps to roll back the parent version to v1_11_00_02
