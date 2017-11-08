@@ -32,9 +32,85 @@ When coming back to the task, you do not need to re-download the code. But each 
 
 The general description for both of these tasks is given here:
 
-Note that we have to checkout a specific branch of the code for two pieces of the uboonecode/larsoft software stack
+### Steps (checking out a fresh copy)
+
+First setup access to the uboonecode software
+
+    source /grid/fermiapp/products/uboone/setup_uboone.sh
+
+Next, activate a specific version of uboonecode (warning this changes over time)
+
+    setup uboonecode v06_26_01_07 -q e10:prof
+
+When you do this, environment variables setting up the different pieces of larsoft necessary for this version of uboonecode will have been defined.  For example, you can run `echo $UBOONECODE_DIR` to see where this copy of uboonecode lives. 
+
+However, we don't want to use the existing copy, we want to be able to get our version of the source, build it, and run our copy of uboonecode instead. To do this, first make a directory where our copy will live (you can choose whatever directory name you want, but I've made a concrete choice of `dl_brdev` here.
+
+    mkdir dl_brdev
+
+
+Now we will use `mrb`, a tool that helps us to manage our larsoft development environment, to start a new development space. Go into the `dl_brdev` folder and run
+
+    cd dl_brdev
+    mrb newDev
+
+You'll see the something similar:
+
+    building development area for larsoft v06_26_01_05 -q e10:prof
+
+    MRB_BUILDDIR is /uboone/app/users/tmw/dev/dl_brdev/build_slf6.x86_64
+    MRB_SOURCE is /uboone/app/users/tmw/dev/dl_brdev/srcs 
+    INFO: copying /cvmfs/fermilab.opensciencegrid.org/products/larsoft/larsoft/v06_26_01_05/releaseDB/base_dependency_database
+     
+    IMPORTANT: You must type
+    source /uboone/app/users/tmw/dev/dl_brdev/localProducts_larsoft_v06_26_01_05_e10_prof/setup
+    NOW and whenever you log in
+
+We follow the advice
+
+    source localProducts_larsoft_v06_26_01_05_e10_prof/setup
+
+Now we have this development environment setup. But to develop, we need source code. We go into the sources folder, `srcs` and type
+
+    cd srcs
+    mrb g uboonecode
+    mrb g lardataobj
+
+We have to checkout a specific branch of the code for two pieces of the uboonecode/larsoft software stack
 * uboonecode: branch DL_br
 * lardataobj: branch xxxx
+
+For lardataobj
+
+   cd lardataobj
+   git checkout v06_26_01_01_branch
+
+You should see this
+
+    Branch v06_26_01_01_branch set up to track remote branch v06_26_01_01_branch from origin.
+    Switched to a new branch 'v06_26_01_01_branch'
+
+Now, currently, we have to make a little hack to get things to run properly in the grid later on. Open `ups/product_deps` and change the line containing `parent lardataobj      v1_11_00_03` to
+
+    parent lardataobj      v1_11_00_02
+
+OK, no go to the uboonecode directory
+
+    cd ../uboonecode/
+    git checkout DL_br
+
+You should see this
+
+    Branch DL_br set up to track remote branch DL_br from origin.
+    Switched to a new branch 'DL_br'
+
+Now that we have copies of the source, let's start off by building it.
+
+    mrb i -j4
+
+You can go get a snack or coffee at this point.  This will take 5-10 minutes.
+
+
 
 ## Create the files we need for our truth to image conversion
 
