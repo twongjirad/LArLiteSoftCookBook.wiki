@@ -104,7 +104,11 @@ You should see this
     Branch DL_br set up to track remote branch DL_br from origin.
     Switched to a new branch 'DL_br'
 
-Now that we have copies of the source, let's start off by building it.
+Now that we have copies of the source, let's start finish setting up the mrb build environment
+
+    mrbsetenv
+
+Now we can start the build
 
     mrb i -j4
 
