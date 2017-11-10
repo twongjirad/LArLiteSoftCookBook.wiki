@@ -37,6 +37,9 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Run the DL analysis chain](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Running-the-Analysis-Chain-(Using-the-Singularity-containers))
 * [Get/Create a Singularity Container](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Building-the-DL-LEE-Singularity-Container)
 * [Rough notes for using LArSoft/UBooNE code to generate ground truth](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/How-to-create-a-ground-truth-image-from-LArSoft-UBooNECode-data)
+* [DeepLearnPhysics Tools and Tutorials](https://github.com/DeepLearnPhysics)
+* [Tensorflow LArCV tutorial](https://github.com/DeepLearnPhysics/larcv-tutorial)
+
 
 ### Run on the Grid
 * [Setup the grid proxy needed to transfer files to nodes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-Grid-Proxy)
@@ -56,6 +59,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [MCC8 Anatree Branches](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/MCC8-Ana-Tree-Branches)
 * [List of Interaction mode codes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Interaction-Mode-list)
 * [Trigger Configuration Epochs](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Trigger-Epochs-by-Run)
+
 
 ## Wow, I wish I could search this wiki
 
