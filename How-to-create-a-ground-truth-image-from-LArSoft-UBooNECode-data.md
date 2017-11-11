@@ -78,23 +78,19 @@ Now we have this development environment setup. But to develop, we need source c
 
 We have to checkout a specific branch of the code for two pieces of the uboonecode/larsoft software stack
 * uboonecode: branch DL_br
-* lardataobj: branch v06_26_01_01_branch
+* lardataobj: branch dl_br
 
 For lardataobj
 
     cd lardataobj
-    git checkout v06_26_01_01_branch
+    git checkout dl_br
 
 You should see this
 
     Branch v06_26_01_01_branch set up to track remote branch v06_26_01_01_branch from origin.
     Switched to a new branch 'v06_26_01_01_branch'
 
-Now, currently, we have to make a little hack to get things to run properly in the grid later on. Open `ups/product_deps` and change the line containing `parent lardataobj      v1_11_00_03` to
-
-    parent lardataobj      v1_11_00_02
-
-OK, no go to the uboonecode directory
+OK, now go to the uboonecode directory
 
     cd ../uboonecode/
     git checkout DL_br
@@ -104,7 +100,7 @@ You should see this
     Branch DL_br set up to track remote branch DL_br from origin.
     Switched to a new branch 'DL_br'
 
-Now that we have copies of the source, let's start finish setting up the mrb build environment
+Now that we have copies of the source, let's finish setting up the mrb build environment with
 
     mrbsetenv
 
@@ -118,5 +114,7 @@ You can go get a snack or coffee at this point.  This will take 5-10 minutes.
 
 ## Create the files we need for our truth to image conversion
 
+With the uboonecode environment built, we'll go walk through how to create a program to extract some information from larsoft data files and save it to an image.  In particular, our example will be labeling pixels of each image as coming from one instance of a particle or another. We will also save the bounding boxes around those instances.
 
+But first, it might be helpful to review this small set of [slides](https://docs.google.com/presentation/d/1_aag-FwhkW59vOSiRLCHm4lYNSujVq61-XrhFcZ419Y/edit?usp=sharing).  The slides attempt to provide a quick overview of LArSoft, LArCV and how the interface routines (Supera modules) are organized and operate.
 
