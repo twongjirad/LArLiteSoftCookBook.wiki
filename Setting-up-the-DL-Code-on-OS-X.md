@@ -49,7 +49,7 @@ Breaking this rule can lead to a big, complex mess.
 ### install DL code
 
 1. clone unified repo
-2. check setup.sh so that OPENCV_XDIR variables point to the right place.
+2. check setup.sh so that `OPENCV_LIBDIR` and `OPENCV_INCDIR` environment variables point to the right place.
 3. source configure.sh
 4. make -j4
 
