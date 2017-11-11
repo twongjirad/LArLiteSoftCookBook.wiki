@@ -12,7 +12,7 @@
 
 # Tutorial
 
-## Pre-notes
+## Background notes
 
 This work will be done on the Fermilab machines, so you will need an account there.
 
@@ -30,7 +30,7 @@ When starting out, you will need to get a copy of larsoft that contains the imag
 
 When coming back to the task, you do not need to re-download the code. But each time you log into the Fermilab machines, you will need to setup your code's environment variables again.
 
-The general description for both of these tasks is given here:
+The general description for both of these tasks is given [here](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment).
 
 ### Steps (checking out a fresh copy)
 
