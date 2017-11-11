@@ -14,6 +14,20 @@
 
     samweb list-files "run_number X" | sort
 
+*  partition an existing samweb definition into smaller pieces (this example is 3 parts)
+
+    samweb create-definition ${USER}_prod_reco2_extbnb_v8_mcc8_part0 “defname: prod_reco2_extbnb_v8_mcc8 with stride 3 offset 0”
+    samweb create-definition ${USER}_prod_reco2_extbnb_v8_mcc8_part0 “defname: prod_reco2_extbnb_v8_mcc8 with stride 3 offset 1”
+    samweb create-definition ${USER}_prod_reco2_extbnb_v8_mcc8_part0 “defname: prod_reco2_extbnb_v8_mcc8 with stride 3 offset 2”
+
+* compare a definition from a list of file names (names are the unique filenames already stored in SAM)
+
+    samweb create-definition ${USER}_blerg_blah "file_name file1,file2,file3,..."
+
+* pre-stage a dataset
+
+    samweb prestage-dataset --defname=[definition name]
+
 ## Website to create/edit data definitions
 
 [Defintion Editor] (http://samweb.fnal.gov:8480/sam/uboone/definition_editor/)
