@@ -1,6 +1,6 @@
 ## TL;DR
 
-    source source /grid/fermiapp/products/uboone/setup_uboone.sh
+    source /grid/fermiapp/products/uboone/setup_uboone.sh
 
 
 ### Tip
