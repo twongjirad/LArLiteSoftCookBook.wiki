@@ -1,6 +1,6 @@
 ### the answer
 
-you can find links to the production files at the [Analysis Tools page](http://www-microboone.fnal.gov/at_work/AnalysisTools/)
+you can find links to the production files at the [Analysis Tools page](https://microboone-exp.fnal.gov/at_work/AnalysisTools/index.html)
 
 Use [SAM](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query) to get information on the files.
 
