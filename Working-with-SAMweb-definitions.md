@@ -4,29 +4,29 @@
 
 * Look up date ranges
 
-    samweb list-files "start_time> '2015-10-29T22:53:40-05:00' and start_time < '2015-10-29T22:54:40-05:00'"
+      samweb list-files "start_time> '2015-10-29T22:53:40-05:00' and start_time < '2015-10-29T22:54:40-05:00'"
 
 * Look up ran number X
 
-    samweb list-files "run_number X"
+      samweb list-files "run_number X"
 
 *  Of course the file lists don't show up in order. If this bothers you
 
-    samweb list-files "run_number X" | sort
+       samweb list-files "run_number X" | sort
 
 *  partition an existing samweb definition into smaller pieces (this example is 3 parts)
 
-    samweb create-definition ${USER}_prod_reco2_extbnb_v8_mcc8_part0 “defname: prod_reco2_extbnb_v8_mcc8 with stride 3 offset 0”
-    samweb create-definition ${USER}_prod_reco2_extbnb_v8_mcc8_part0 “defname: prod_reco2_extbnb_v8_mcc8 with stride 3 offset 1”
-    samweb create-definition ${USER}_prod_reco2_extbnb_v8_mcc8_part0 “defname: prod_reco2_extbnb_v8_mcc8 with stride 3 offset 2”
+       samweb create-definition ${USER}_prod_reco2_extbnb_v8_mcc8_part0 “defname: prod_reco2_extbnb_v8_mcc8 with stride 3 offset 0”
+       samweb create-definition ${USER}_prod_reco2_extbnb_v8_mcc8_part0 “defname: prod_reco2_extbnb_v8_mcc8 with stride 3 offset 1”
+       samweb create-definition ${USER}_prod_reco2_extbnb_v8_mcc8_part0 “defname: prod_reco2_extbnb_v8_mcc8 with stride 3 offset 2”
 
-* compare a definition from a list of file names (names are the unique filenames already stored in SAM)
+* compose a definition from a list of file names (names are the unique filenames already stored in SAM)
 
-    samweb create-definition ${USER}_blerg_blah "file_name file1,file2,file3,..."
+       samweb create-definition ${USER}_blerg_blah "file_name file1,file2,file3,..."
 
 * pre-stage a dataset
 
-    samweb prestage-dataset --defname=[definition name]
+       samweb prestage-dataset --defname=[definition name]
 
 ## Website to create/edit data definitions
 
