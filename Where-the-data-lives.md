@@ -2,7 +2,7 @@
 
 you can find links to the production files at the [Analysis Tools page](https://microboone-exp.fnal.gov/at_work/AnalysisTools/index.html)
 
-Use [SAM](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query) to get information on the files.
+Use [SAM](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Working-with-SAMweb-definitions) to get information on the files and to use/create "definitions" which define a list of data files.
 
 If you can't wait:
 
