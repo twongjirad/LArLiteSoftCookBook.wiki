@@ -1,9 +1,4 @@
-### Pre MCC7
+Refer to the following website for the samweb definitions for various data and MC samples
 
-    /pnfs/uboone/scratch/users/uboonepro/pre_mcc7_v3_out/v04_29_02
-
-
-Notes:
-* reco: art files
-* scan: larlite files
+[Analysis Tools Webpage](https://microboone-exp.fnal.gov/at_work/AnalysisTools/index.html)
 
