@@ -132,7 +132,9 @@ Once you replace the name, this example should build.  Because we created a new 
 
     mrb i -j4
 
-This example takes in truth information from the LArSoft data product.  The truth it uses is
+This example takes in truth information from the LArSoft data product.  The truth data products it uses is
 
-* MCTrack: each instance represents the true trajectory history through the TPC active volume for "track-like" particles: muons, pions, protons, recoiling nuclei (and nuclear fragments)
-* MCShower: each instance represents the  history 
+* MCTrack: a vector of MCTruth class instances where each represents the true trajectory history through the TPC active volume for "track-like" particles: muons, pions, protons, recoiling nuclei (and nuclear fragments)
+* MCShower: a vector of MCTruth class instances where each instance contains information on "shower-like" particles: electrons and showers produced by a photon.  The exact trajectory history is not stored as that is not something that is defined. Instead, the shower start is stored and the initial direction.
+* SimCh: a vector of SimCh class instances which allows one to map charge seen at the wire at a given time with the particle that deposited the energy and the true position it was deposited.
+
