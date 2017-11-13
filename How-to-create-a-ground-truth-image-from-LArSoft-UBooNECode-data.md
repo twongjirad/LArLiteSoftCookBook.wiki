@@ -52,6 +52,8 @@ Note, on the uboone machines, you should make this directory somewhere on the ub
 
     /uboone/app/users/[your username]
 
+(if this location doesn't exist, you can make one.)
+
 Now we will use `mrb`, a tool that helps us to manage our larsoft development environment, to start a new development space. Go into the `dl_brdev` folder and run
 
     cd dl_brdev
