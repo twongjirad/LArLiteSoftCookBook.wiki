@@ -167,7 +167,68 @@ This example takes in truth information from the LArSoft data product.  The trut
 
 ### Setup the configuration (fcl) files for the new module
 
-Pick a folder to run the code -- it can be anywhere.
+Pick a folder to run the code -- it can be anywhere. For this tutorial, we'll make a folder in the `LArCVImageMaker` folder. In that folder create our working directory (and go into it)
+
+    mkdir tutorial
+    cd tutorial
+
+First, we need to create a parameter block for the LArSoft module (LArSoftSuperaSriver_module) that will call our Supera module.  We can use an existing fcl file as a template. Copy the following file into our working directory with
+
+    cp ../../../fcl/deeplearn/dlprod_fclbase_analyzers.fcl .
+
+(From the root folder of the build environment this folder is `srcs/uboonecode/fcl/deeplearn`.)
+
+Open it. You'll see a parameter block that is serving as a template for other variations
+
+    SuperaWholeView: {
+      module_type:     "LArSoftSuperaSriver"
+      supera_params:   "supera_segment.fcl"
+      out_filename:    "larcv.root"
+      unique_filename: false
+      stream:          "mc"
+    }
+
+
+Note that key parameter, `module_type`.  This is how LArSoft knows what module this parameter block is for.  Once we insert it into LArSoft's event loop (later in this tutorial), LArSoft knows to create an instance of this module using this parameter.
+
+Now we will use this block to create an instance for our version of Supera. You'll see other instances in the file: `SuperaFocusedView`, `SuperaBasic`, `SuperaMichelMC`, etc.
+
+Let's make one for ourselves
+
+    SuperaInstanceImage: @local::SuperaWholeView
+    SuperaInstanceImage.supera_params: "supera_instance_example.fcl"
+
+
+What this is doing is creating a copy of the parameter block and then changing the supera parameter fcl file to our custom one, which we will create next.
+
+Let's use a previous example
+
+   cp ../supera_example.fcl supera_instance_example.fcl
+
+Open the file, you'll see the parameters, `ProcessType` and `ProcessName`
+
+    ProcessType: ["SuperaMetaMaker","SuperaWire","SuperaOpDigit","SuperaChStatus","WireMask"]
+    ProcessName: ["SuperaMetaMaker","SuperaWire","SuperaOpDigit","SuperaChStatus","WireMask"]
+
+The first set of values are the Supera module types we are going to run. The second is the instance name assigned to it. (We often use the module name as the instance name as you can see.)
+
+You'll also see `ProcessList`. This block contains the configuration files for the modules listed above.  We use the instance name to associate a parameter block with the Supera module instance.
+
+So we need to make a block for our new module, somewhere in the `ProcessList` block add
+
+    SuperaInstanceImage: {
+      Verbosity: 0
+      OutImageLable: "instance"
+      TimeOffset: 2400
+      Origin: 0
+    }
+
+and also add our module to the list of modules so that `ProcessType` and `ProcessName` look like
+
+    ProcessType: ["SuperaMetaMaker","SuperaWire","SuperaOpDigit","SuperaChStatus","WireMask","SuperaInstanceImage"]
+    ProcessName: ["SuperaMetaMaker","SuperaWire","SuperaOpDigit","SuperaChStatus","WireMask","SuperaInstanceImage"]
+
+
 
 ### Run the example
 
