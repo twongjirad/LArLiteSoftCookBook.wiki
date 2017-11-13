@@ -318,7 +318,7 @@ If you built LArCV on your laptop and installed all the required software for th
 
 ### Check the content
 
-When developing truth labels, it is vital that one quanties the accuracy of the labels.  The networks only learn what you teach it, so don't teach it garbage.
+When developing truth labels, it is vital that one verifies the accuracy of the labels.  The networks only learn what you teach them, so don't teach them garbage.
 
 (coming soon, example checking script. But for now, example C++ code lives at this [repo](https://github.com/LArbys/larflowtools).) 
 
