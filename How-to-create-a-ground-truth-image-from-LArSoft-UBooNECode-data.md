@@ -48,6 +48,9 @@ However, we don't want to use the existing copy, we want to be able to get our v
 
     mkdir dl_brdev
 
+Note, on the uboone machines, you should make this directory somewhere on the uboone app folder
+
+    /uboone/app/users/[your username]
 
 Now we will use `mrb`, a tool that helps us to manage our larsoft development environment, to start a new development space. Go into the `dl_brdev` folder and run
 
@@ -139,6 +142,8 @@ This example takes in truth information from the LArSoft data product.  The trut
 * SimCh: a vector of SimCh class instances which allows one to map charge seen at the wire at a given time with the particle that deposited the energy and the true position it was deposited.
 
 ### Setup the configuration (fcl) files for the new module
+
+Pick a folder to run the code -- it can be anywhere.
 
 ### Run the example
 
