@@ -138,3 +138,12 @@ This example takes in truth information from the LArSoft data product.  The trut
 * MCShower: a vector of MCTruth class instances where each instance contains information on "shower-like" particles: electrons and showers produced by a photon.  The exact trajectory history is not stored as that is not something that is defined. Instead, the shower start is stored and the initial direction.
 * SimCh: a vector of SimCh class instances which allows one to map charge seen at the wire at a given time with the particle that deposited the energy and the true position it was deposited.
 
+### Setup the configuration (fcl) files for the new module
+
+### Run the example
+
+### Visualize the image
+
+### Check the content
+
+### Run on the grid
