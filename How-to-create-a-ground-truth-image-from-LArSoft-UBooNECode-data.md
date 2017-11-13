@@ -280,6 +280,12 @@ to
 
     physics.larcv: [ opreco, mcinfo, superaInstanceImage ]
 
+Also, change the `physics.end_paths` line to
+
+    physics.end_paths: [larcv]
+
+By default the file is setup to run not only our supera modules, but also `anatree` which converts all the data products into a root ntuple file and various other `litemaker` modules which convert larsoft data products into `larlite` modules.  They are useful, but waste a lot of time in our context.  But changing it to larcv, we only run our modules.
+
 Now we should be good to go!
 
 ### Run the example
@@ -289,6 +295,16 @@ Let's run the larsoft event loop `lar`.
    lar -c example_driver.fcl -s /uboone/data/users/tmw/dl_test_files/prodgenie_bnb_nu_cosmic_uboone_0_20170324T023716_gen2_432fa840-cc4e-4be6-860f-94ffe0f451d3_20170809T145905_reco1_20170809T153341_reco2.root
 
 Pro tip: don't type that out. Either copy and paste that file name or use tab-completion.
+
+If everything work, you should see the following root files (when you run `ls -lh *.root`)
+
+    -rw-r--r-- 1 tmw microboone  434 Nov 13 16:27 ana_hist.root
+    -rw-r--r-- 1 tmw microboone  19M Nov 13 16:27 larcv.root
+    -rw-r--r-- 1 tmw microboone 3.8M Nov 13 16:27 larlite_mcinfo.root
+    -rw-r--r-- 1 tmw microboone 668K Nov 13 16:27 larlite_opreco.root
+
+Note that `ana_hist.root` is empty since we removed the `anatree` module from `physics.end_paths`.  Our image is in the `larcv.root`.  We also make some larlite files that contain truth information and optical information from the PMT system. The opreco file also has information from the trigger, which is often vital in interpreting the data. For better or worse, we must keep our files bundled together.
+
 
 ### Visualize the image
 
