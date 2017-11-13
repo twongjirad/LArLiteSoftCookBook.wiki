@@ -115,7 +115,29 @@ Now we can start the build
 
 You can go get a snack or coffee at this point.  This will take 5-10 minutes.
 
+### Setting up Steps (re-activate an existing copy)
 
+First, setup the cvmfs software
+
+     source /grid/fermiapp/products/uboone/setup_uboone.sh
+
+Go to your copy of uboonecode. Following the example above, this would be something like
+
+    /uboone/app/users/[your username]/dl_brdev
+
+Reactive your build environment
+
+    source localProducts_larsoft_v06_26_01_05_e10_prof/setup
+    mrbsetenv
+
+(Note that `localProducts_larsoft_v06_26_01_05_e10_prof` might be different. It depends on the current version of the code at the time the software was setup.) If everything goes OK, you should see something like this
+
+    The working build directory is /uboone/app/users/tmw/dev/dl_brdev/build_slf6.x86_64
+    The source code directory is /uboone/app/users/tmw/dev/dl_brdev/srcs
+    ----------- check this block for errors -----------------------
+    ----------------------------------------------------------------
+
+Now you're ready to go.
 
 ## Create the files we need for our truth to image conversion
 
