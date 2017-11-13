@@ -118,3 +118,21 @@ With the uboonecode environment built, we'll go walk through how to create a pro
 
 But first, it might be helpful to review this small set of [slides](https://docs.google.com/presentation/d/1_aag-FwhkW59vOSiRLCHm4lYNSujVq61-XrhFcZ419Y/edit?usp=sharing).  The slides attempt to provide a quick overview of LArSoft, LArCV and how the interface routines (Supera modules) are organized and operate.
 
+We have provided two template files that one can use to build a super module
+
+* SuperaExampleTemplate.h.template
+* SuperaExampleTemplace.cxx.template
+
+First thing is to make a copy of both of these files, replacing `ExampleTemplate` with some name that describes the output being made. We will change it to `ExInstanceImage`
+
+    cp SuperaExampleTemplate.h.template SuperaExInstanceImage.h
+    cp SuperaExampleTemplate.cxx.template SuperaExInstanceImage.cxx
+
+Once you replace the name, this example should build.  Because we created a new file, we should rerun cmake to rebuild the build folder:
+
+    mrb i -j4
+
+This example takes in truth information from the LArSoft data product.  The truth it uses is
+
+* MCTrack: each instance represents the true trajectory history through the TPC active volume for "track-like" particles: muons, pions, protons, recoiling nuclei (and nuclear fragments)
+* MCShower: each instance represents the  history 
