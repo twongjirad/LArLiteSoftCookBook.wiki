@@ -199,9 +199,33 @@ Let's make one for ourselves
     SuperaInstanceImage.supera_params: "supera_instance_example.fcl"
 
 
-What this is doing is creating a copy of the parameter block and then changing the supera parameter fcl file to our custom one, which we will create next.
+What this is doing is creating a copy of the parameter block and then changing the supera parameter fcl file to our custom one, which we will create next. But first, add our parameter block to a parameter block, `dlprod_analyzers, that keeps a copy of all of our Supera module variations (along with some larsoft-to-larlite conversion modules). The block should look like this in the end
 
-Let's use a previous example
+    dlprod_analyzers:
+    {
+      mcinfo:  @local::litemc_mcinfo
+      simch:   @local::litemc_simch
+      
+      wire:    @local::litemc_wire
+      opdigit: @local::litemc_opdigit
+      opreco:  @local::litemc_opreco
+      
+      reco2d:  @local::litemc_reco2d
+      
+      superaWholeView:   @local::SuperaBasic
+      superaWholeViewMC: @local::SuperaMCBasic
+      superaFocusedView: @local::SuperaFocusedView
+      superaFocusedViewPlus: @local::SuperaFocusedViewPlus
+      superaFocusedView3D: @local::SuperaFocusedView3D
+      superaMichelMC:    @local::SuperaMichelMC
+      superaMichelData:  @local::SuperaMichelData
+      superaCCPi0MC:     @local::SuperaCCPi0MC
+      superaCCPi0Data:   @local::SuperaCCPi0Data
+      superaInstanceImage: @local::SuperaInstanceImage
+    }
+
+
+Now let's create the supera configuration file. Let's use a previous example:
 
    cp ../supera_example.fcl supera_instance_example.fcl
 
@@ -219,6 +243,10 @@ So we need to make a block for our new module, somewhere in the `ProcessList` bl
     SuperaInstanceImage: {
       Verbosity: 0
       OutImageLable: "instance"
+      LArMCTruthProducer:  "generator"
+      LArMCTrackProducer:  "mcreco"
+      LArMCShowerProducer: "mcreco"
+      LArSimChProducer:    "largeant"
       TimeOffset: 2400
       Origin: 0
     }
@@ -228,9 +256,39 @@ and also add our module to the list of modules so that `ProcessType` and `Proces
     ProcessType: ["SuperaMetaMaker","SuperaWire","SuperaOpDigit","SuperaChStatus","WireMask","SuperaInstanceImage"]
     ProcessName: ["SuperaMetaMaker","SuperaWire","SuperaOpDigit","SuperaChStatus","WireMask","SuperaInstanceImage"]
 
+In `SuperaInstanceImage`, you might notice a bunch of parameters that we didn't request. For example,  `LArMCTruthProducer`, `LArMCTrackProducer`, etc.  These `LAr[]Producer` parameters tell the `SuperaBase` module (from which we inherited) which larsoft data products to use and their names.
 
+Finally, we need to create a driver fcl file -- the config that pulls together all the different configuration blocks into one final parameter set that we can use to run the larsoft event loop program, `lar`.
+
+Again, we'll use an existing example as a template. Copy one using
+
+    cp ../../../fcl/deeplearn/standard_supera_mc_noreco2d.fcl example_driver.fcl
+
+Note how the top of this file has the line
+
+    #include "dlprod_fclbase_analyzers.fcl"
+
+This command includes the fcl file we modified, which lists the different Supera configurations.  
+
+Advance note: we copied this from the `uboone/fcl/deeplearn` folder. Because the `uboone/fcl` folder is where the experiment keeps (for the most part) `official` fcl files, there will be a copy of `dlprod_fclbase_analyzers.fcl` installed in the `job` folder for the build, []. Note that when the event loop tries to configure itself by reading in the driver fcl file, it will search for fcl files included using the `#include` command. Where does it look for these? It will use the environment variable `FW_SEARCH_PATH`. This variable holds a colon-separated list of directories where `lar` will look for fcl files. The search will happen first in the directory `lar` is called and then in order of the list. Once a file is found, the search for that file stops. All of this is just to tell you that we can override fcl files by modifying them in a work directory and then calling `lar` from that directory -- which is what we are doing.
+
+We want to run our Supera, we do this by editing `example_driver.fcl`.  Change the line
+
+    physics.larcv: [ opreco, mcinfo, superaWholeViewMC ]
+
+to 
+
+    physics.larcv: [ opreco, mcinfo, superaInstanceImage ]
+
+Now we should be good to go!
 
 ### Run the example
+
+Let's run the larsoft event loop `lar`.
+
+   lar -c example_driver.fcl -s /uboone/data/users/tmw/dl_test_files/prodgenie_bnb_nu_cosmic_uboone_0_20170324T023716_gen2_432fa840-cc4e-4be6-860f-94ffe0f451d3_20170809T145905_reco1_20170809T153341_reco2.root
+
+Pro tip: don't type that out. Either copy and paste that file name or use tab-completion.
 
 ### Visualize the image
 
