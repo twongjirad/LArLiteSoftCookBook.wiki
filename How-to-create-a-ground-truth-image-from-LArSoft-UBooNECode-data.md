@@ -147,8 +147,8 @@ But first, it might be helpful to review this small set of [slides](https://docs
 
 We have provided two template files that one can use to build a super module
 
-* SuperaExampleTemplate.h.template
-* SuperaExampleTemplace.cxx.template
+* SuperaExampleTemplate.h.example
+* SuperaExampleTemplace.cxx.example
 
 First thing is to make a copy of both of these files, replacing `ExampleTemplate` with some name that describes the output being made. We will change it to `ExInstanceImage`
 
