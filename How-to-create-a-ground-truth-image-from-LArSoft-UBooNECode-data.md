@@ -309,6 +309,7 @@ If everything work, you should see the following root files (when you run `ls -l
 
 Note that `ana_hist.root` is empty since we removed the `anatree` module from `physics.end_paths`.  Our image is in the `larcv.root`.  We also make some larlite files that contain truth information and optical information from the PMT system. The opreco file also has information from the trigger, which is often vital in interpreting the data. For better or worse, we must keep our files bundled together.
 
+Also, if you want to see the final configuration put together by the program when it runs, use the instructions [here](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Dump-entire-fcl-configuration) to dump out the config.
 
 ### Visualize the image
 
