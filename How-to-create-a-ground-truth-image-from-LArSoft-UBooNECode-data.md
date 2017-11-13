@@ -272,7 +272,7 @@ This command includes the fcl file we modified, which lists the different Supera
 
 Advance note: we copied this from the `uboone/fcl/deeplearn` folder. Because the `uboone/fcl` folder is where the experiment keeps (for the most part) `official` fcl files, there will be a copy of `dlprod_fclbase_analyzers.fcl` installed in the `job` folder for the build, `${MRB_INSTALL}/uboonecode/v06_26_01_07/job/`. Note that when the event loop tries to configure itself by reading in the driver fcl file, it will search for fcl files included using the `#include` command. Where does it look for these? It will use the environment variable `FHICL_FILE_PATH`. You can view this variable using
 
-    echo $FHICL_FILE_PATH` 
+    echo $FHICL_FILE_PATH
 
 This variable holds a colon-separated list of directories where `lar` will look for fcl files. The search will happen first in the directory `lar` is called and then in order of the list. Once a file is found, the search for that file stops. All of this is just to tell you that we can override fcl files by modifying them in a work directory and then calling `lar` from that directory -- which is what we are doing.
 
