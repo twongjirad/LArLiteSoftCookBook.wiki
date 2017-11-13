@@ -270,7 +270,11 @@ Note how the top of this file has the line
 
 This command includes the fcl file we modified, which lists the different Supera configurations.  
 
-Advance note: we copied this from the `uboone/fcl/deeplearn` folder. Because the `uboone/fcl` folder is where the experiment keeps (for the most part) `official` fcl files, there will be a copy of `dlprod_fclbase_analyzers.fcl` installed in the `job` folder for the build, []. Note that when the event loop tries to configure itself by reading in the driver fcl file, it will search for fcl files included using the `#include` command. Where does it look for these? It will use the environment variable `FW_SEARCH_PATH`. This variable holds a colon-separated list of directories where `lar` will look for fcl files. The search will happen first in the directory `lar` is called and then in order of the list. Once a file is found, the search for that file stops. All of this is just to tell you that we can override fcl files by modifying them in a work directory and then calling `lar` from that directory -- which is what we are doing.
+Advance note: we copied this from the `uboone/fcl/deeplearn` folder. Because the `uboone/fcl` folder is where the experiment keeps (for the most part) `official` fcl files, there will be a copy of `dlprod_fclbase_analyzers.fcl` installed in the `job` folder for the build, `${MRB_INSTALL}/uboonecode/v06_26_01_07/job/`. Note that when the event loop tries to configure itself by reading in the driver fcl file, it will search for fcl files included using the `#include` command. Where does it look for these? It will use the environment variable `FHICL_FILE_PATH`. You can view this variable using
+
+    echo $FHICL_FILE_PATH` 
+
+This variable holds a colon-separated list of directories where `lar` will look for fcl files. The search will happen first in the directory `lar` is called and then in order of the list. Once a file is found, the search for that file stops. All of this is just to tell you that we can override fcl files by modifying them in a work directory and then calling `lar` from that directory -- which is what we are doing.
 
 We want to run our Supera, we do this by editing `example_driver.fcl`.  Change the line
 
@@ -308,6 +312,25 @@ Note that `ana_hist.root` is empty since we removed the `anatree` module from `p
 
 ### Visualize the image
 
+If you built LArCV on your laptop and installed all the required software for the viewer, you can use the LArCV viewer to inspect the images. Copy the file to your laptop and then run
+
+    python $LARCV_BASEDIR/mac/view_rgb.py [path to larcv file]
+
 ### Check the content
 
+When developing truth labels, it is vital that one quanties the accuracy of the labels.  The networks only learn what you teach it, so don't teach it garbage.
+
+(coming soon, example checking script. But for now, example C++ code lives at this [repo](https://github.com/LArbys/larflowtools).) 
+
+(also coming soon, example python script to check presence of labels for pixels with above threshold charge.)
+
 ### Run on the grid
+
+Once you write your own custom Supera module and verified that it makes correct images, you will want to run a lot of data to make your training sample.  This requires running on FermiGrid.
+
+Tutorial coming, but for now one can look at these links if you want to infer how to do this. But more explicit instructions need to be written up.
+
+* create project.py xml file that configures grid jobs [notes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job)
+* example xml file can be found here: `/uboone/app/users/tmw/projects/dlprod_test/prod/cocktail/project_supera_mcc8bnb_p00.xml`
+* you should partition a samweb definition of the files. check out [here](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Working-with-SAMweb-definitions) how to do this.
+* be sure to presstage the data before running
