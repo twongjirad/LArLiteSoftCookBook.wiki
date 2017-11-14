@@ -227,7 +227,7 @@ What this is doing is creating a copy of the parameter block and then changing t
 
 Now let's create the supera configuration file. Let's use a previous example:
 
-   cp ../supera_example.fcl supera_instance_example.fcl
+   cp ../supera_basic.fcl supera_instance_example.fcl
 
 Open the file, you'll see the parameters, `ProcessType` and `ProcessName`
 
