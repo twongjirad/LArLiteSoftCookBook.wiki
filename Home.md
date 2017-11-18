@@ -49,7 +49,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Find the data](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-the-data-lives)
 * [Where are the latest MC files?](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-are-the-latest-MC-files%3F)
 * [Use PyLArD](https://github.com/twongjirad/pylard/wiki/uBooNE-Meeting-Demo)
-* [Working with SAMweb definitions](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Do-a-SAM-query)
+* [Working with SAMweb definitions](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Working-with-SAMweb-definitions)
 * [Inspect a DAQ config fcl file ](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Get-the-DAQ-config)
 * [Event Rate per 6.6E20 POT from TDR](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Event-Totals-for-6.6E20-POT-from-TDR)
 * [Get to the slow monitor via VNC](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Log-into-the-slow-control-monitor-via-VNC)
