@@ -155,6 +155,8 @@ First thing is to make a copy of both of these files, replacing `ExampleTemplate
     cp SuperaExampleTemplate.h.template SuperaExInstanceImage.h
     cp SuperaExampleTemplate.cxx.template SuperaExInstanceImage.cxx
 
+Note, you need to change the header and source file themselves so that every instance of `ExampleTemplate` becomes `ExInstanceImage`.
+
 Once you replace the name, this example should build.  Because we created a new file, we should rerun cmake to rebuild the build folder:
 
     mrb i -j4
