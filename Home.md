@@ -38,6 +38,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Rough notes for using LArSoft/UBooNE code to generate ground truth](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/How-to-create-a-ground-truth-image-from-LArSoft-UBooNECode-data)
 * [DeepLearnPhysics Tools and Tutorials](https://github.com/DeepLearnPhysics)
 * [Tensorflow LArCV tutorial](https://github.com/DeepLearnPhysics/larcv-tutorial)
+* [Hardware considerations](http://timdettmers.com/2015/03/09/deep-learning-hardware-guide/)
 
 
 ### Run on the Grid
