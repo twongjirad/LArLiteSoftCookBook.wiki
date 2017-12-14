@@ -39,6 +39,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [DeepLearnPhysics Tools and Tutorials](https://github.com/DeepLearnPhysics)
 * [Tensorflow LArCV tutorial](https://github.com/DeepLearnPhysics/larcv-tutorial)
 * [Hardware considerations](http://timdettmers.com/2015/03/09/deep-learning-hardware-guide/)
+* [Notes on getting a singularity container to run with DL code](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Running-DL-software-in-singularity-containers)
 
 
 ### Run on the Grid
