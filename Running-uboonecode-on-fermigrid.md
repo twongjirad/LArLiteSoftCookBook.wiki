@@ -2,7 +2,7 @@
 
 These steps are primarily for MicroBooNE. 
 
-## Preamble
+## Preamble/ramblings
 
 ### pre-reqs
 These instructions assume you have checked out a copy of uboonecode. (Click [here](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment) to read about how to perform this first step.) If changes were made, we also assume you have successfully been able to compile the code.  Also, remember to have run `mrb i -j4` to properly install the code into the `localProducts` folder of your custom build.  The binaries in this `localProducts` folder is what will be packaged up, sent to the worker nodes, and run.  
@@ -18,12 +18,22 @@ We use a tool called `project.py` which manages the submission of the jobs and t
 * the input file lists (there are a couple of ways to define this)
 * meta data for controlling job behavior and node requirements
 
-### input data
+### input data and network drives
 
 For the input list, you have basically two choices:
 * a text file containing the full paths of the files
 * the more common choice: a filelist defined by a "`samweb` definition"
-samweb is a database tool to register/track files stored on the `/pnfs` network drive system. As a network drive system (and a heavily used one at that -- it is servicing all Fermilab experiments as far as I know), you have to be a little careful about 
+samweb is a database tool to register/track files stored on the `/pnfs` network drive system. As a network drive system (and a heavily used one at that -- it is servicing all Fermilab experiments as far as I know), you have to be a little careful about how it's used. 
+
+One important feature of `/pnfs`, also known as "dcache", is that files can be stored on the Fermilab tape drive system. Many of MicroBooNE's official data and MC files are stored there.  This fact is, in principle, suppose to be transparent to the user. If you access a file that is on tape, the system will ask a robot to grab the tape the data is on, and then copy it to some location on `/pnfs`.  But it's important to be mindful of this situation, because if you try to access files on tape in a poor manner, you will cause a giant bottleneck to the entire system. (e.g. asking for many individual transfers.)
+
+To avoid bottleneck issues when we are trying to process a fairly large data sample, we will chop up large dataset definition, request to "pre-stage" the files as a block to `/pnfs`, and then launch our jobs.
+
+### output data and network drives
+Note that `/pnfs` is basically the only folders you should access on the worker nodes other than the `/cvmfs` drives where the larsoft software packages can be accessed. In `/pnfs` there are two locations we can use
+* `/pnfs/uboone/persistant/users`
+* `/pnfs/uboone/scratch/users`
+As the name suggests, `scratch` is a relatively temporary space. Files that have not been accessed for a couple of weeks will be deleted, leaving room for others to write to it. This is the place you should try to write your files if you know you only need them for a short time.  `persistant` is for more long term files. It is also a more limited resource, I believe.  One must try to avoid storing unneeded files on persistant as much as possible.
 
 ### tip to avoid relatively frequent error
 Note: sometimes you'll see jobs end very early.  There are many reasons for this and you'll have to grab the job logs to figure out what happened (more on this below). But one relatively common problem is that something is messed up in the localProducts build.  One tip is to blow up the build and compile/install from scratch.  To do this:
