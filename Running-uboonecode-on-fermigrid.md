@@ -51,7 +51,7 @@ The first command deletes the build folder. The second/third command destroys th
 * re-setup your uboonecode environment (if not already setup). test: does `which lar` find a binary?
 * tar up your `localProducts` directory. From your uboonecode's top directory (to go there use: `cd $MRB_TOP`) 
 
-      make_tar_uboone.sh larsoft.tar
+      $> make_tar_uboone.sh larsoft.tar
 
   Note that `larsoft.tar` can be anything you want.
 * make a work directory. Often, I will make a directory in `/uboone/app/users/[username]/`
@@ -59,15 +59,15 @@ The first command deletes the build folder. The second/third command destroys th
 * either identify a dataset definition you want to use or create one. If the data set is large, chop it up such that about 1000 files are in each subset
 * pre-stage the data set
     
-      samweb prestage-dataset --defname=[dataset definition]
+      $> samweb prestage-dataset --defname=[dataset definition]
 
 * launch the jobs
 
-      project.py --xml [project xml] --stage [project stage] --submit
+      $> project.py --xml [project xml] --stage [project stage] --submit
 
 * wait. to check status of your jobs you can run:
 
-      jobsub_q --user [username]
+      $> jobsub_q --user [username]
 
   (this is a good command to create an alias for. in my ~/.bash_profile I have 
 
@@ -75,12 +75,12 @@ The first command deletes the build folder. The second/third command destroys th
 
 * when jobs are done, update the project status using
 
-     project.py --xml [project sml] --stage [project stage] --check[ana]
+      $> project.py --xml [project sml] --stage [project stage] --check[ana]
 
    the last argument is `check` if you are creating larsoft (art) files. It's `checkana` if you are making `larlite` or `larcv` files.
 * if you have more jobs to submit in your dataset definition run
 
-     project.p --xml [project xml] --stage [project stage] --makeup
+      $> project.p --xml [project xml] --stage [project stage] --makeup
 
 * repeat this and the previous step until all the jobs are finished, or you are satisfied
 
