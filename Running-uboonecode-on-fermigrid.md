@@ -84,4 +84,20 @@ The first command deletes the build folder. The second/third command destroys th
 
 * repeat this and the previous step until all the jobs are finished, or you are satisfied
 
+## Detailed Explanations
+
+### Uboonecode environment/setup tarball
+
+We assume you've already have a copy of uboonecode, that it's built, and you have tested that your job runs fine. Make sure to test things first, so you don't waste time on the grid.
+
+If you need files to test with check out:
+
+      /uboone/data/users/tmw/dl_test_files
+
+You'll find a number of different types of files, from MC to data, EXTBNB to BNB events.
+
+If the code is OK, we must make a tarball of the `localProducts` folder. This will be shipped to the worker node, unpacked, setup, and the run. This is how you get your version to run, instead of using the tagged versions built and installed on `/cvmfs`.
+
+
+
 
