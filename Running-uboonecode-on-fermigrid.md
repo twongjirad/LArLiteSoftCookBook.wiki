@@ -5,7 +5,7 @@ These steps are primarily for MicroBooNE.
 ## Preamble/ramblings
 
 ### pre-reqs
-These instructions assume you have checked out a copy of uboonecode. (Click [here](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment) to read about how to perform this first step.) If changes were made, we also assume you have successfully been able to compile the code.  Also, remember to have run `mrb i -j4` to properly install the code into the `localProducts` folder of your custom build.  The binaries in this `localProducts` folder is what will be packaged up, sent to the worker nodes, and run.  
+These instructions assume you have checked out a copy of uboonecode. (Click [here](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-UbooneCode-Enviroment) to read about how to perform this first step.) If you have made changes to the uboonecode source that you want to run, we also assume you have successfully been able to compile the code.  Also, remember to have run `mrb i -j4` to properly install the code into the `localProducts` folder of your custom build.  The binaries in this `localProducts` folder is what will be packaged up, sent to the worker nodes, and run.  
 
 ### submission tool: project.py
 We use a tool called `project.py` which manages the submission of the jobs and the subsequent tracking of a job's success. It is a python script which operates with the `jobsub` tool, which is Fermilab's interface tool to condor -- which is the job submission system used by Fermigrid.
@@ -55,6 +55,31 @@ The first command deletes the build folder. The second/third command destroys th
 
   Note that `larsoft.tar` can be anything you want.
 * make a work directory. Often, I will make a directory in `/uboone/app/users/[username]/`
-* in the work directory, we need to setup a project.py 
+* in the work directory, we need to setup a project.py xml file
+* either identify a dataset definition you want to use or create one. If the data set is large, chop it up such that about 1000 files are in each subset
+* pre-stage the data set
+    
+      samweb prestage-dataset --defname=[dataset definition]
+
+* launch the jobs
+
+      project.py --xml [project xml] --stage [project stage] --submit
+
+* wait. to check status of your jobs you can run:
+
+      jobsub_q --user [username]
+
+  (this is a good command to create an alias for. in my ~/.bash_profile I have `alias qstat='jobsub_q --user [myusername]'`
+
+* when jobs are done, update the project status using
+
+     project.py --xml [project sml] --stage [project stage] --check[ana]
+
+   the last argument is `check` if you are creating larsoft (art) files. It's `checkana` if you are making `larlite` or `larcv` files.
+* if you have more jobs to submit in your dataset definition run
+
+     project.p --xml [project xml] --stage [project stage] --makeup
+
+* repeat this and the previous step until all the jobs are finished, or you are satisfied
 
 
