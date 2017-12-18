@@ -69,7 +69,9 @@ The first command deletes the build folder. The second/third command destroys th
 
       jobsub_q --user [username]
 
-  (this is a good command to create an alias for. in my ~/.bash_profile I have `alias qstat='jobsub_q --user [myusername]'`
+  (this is a good command to create an alias for. in my ~/.bash_profile I have 
+
+      `alias qstat='jobsub_q --user [myusername]'`
 
 * when jobs are done, update the project status using
 
