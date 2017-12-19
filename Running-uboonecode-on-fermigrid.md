@@ -173,9 +173,67 @@ Now put this definition name into your project.py xml file in the `<stage><input
 
 As noted earlier, you need to put into the `<stage><fcl>` the fcl file that will be run.  This can be anything. For those interested in DL analysis specific files, refer to [this page](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/DL-fcl-files).
 
+### Stage your data set
+
+With the data set definition defined, the fcl file chosen, and both indicated in the xml file, we are about ready to launch jobs.  However, before one does this, we need to stage our dataset onto the `/pnfs` disks.  We do this by
+
+    samweb prestage-dataset --defname=[definition name]
+
+remember to use your small dataset here, not the big dataset.
+
+You'll see a bunch of messages indicating that each file has been staged. After all have been completed, there will be a message indicating so.
+
+### launch the first set of jobs
+
+In the xml file, we have tags to indicate the number of jobs to launch and also how many input files are passed to each job.  Each worker node has RAM and disk limits.  If you wish to pass a lot of input files to the worker node, the disk limit has to be raised accordingly.  To make book-keeping a little easier, we often just run one job per file.  I like to keep the number of jobs launched to less than 500, in order to not hog the queue -- people's queue etiquette varies.
+
+To launch jobs
+
+     $> project.py --xml [xml file] --stage [stage] --submit
+
+`[xml file]` is, of course, your project.py xml; `[stage]` is whatever stage you wish you wish to launch.  In the above example, it is `supera`. Note that ordering of stages in the xml is important.  You cannot launch a stage unless there are successful jobs from the previous stage. If you use samweb definitions as input, the completing of jobs are tracked (I believe) and good (larsoft) output files are passed on as input to the subsequent stage. (The author hardly ever runs multi-staged projects).
+
+You can track your jobs using
+
+     $> jobsub_q --user [username]
+
+It is often useful to run this command at least once a few minutes after launching your job. This way you have a record of the job IDs launched. With those IDs, you can grab job logs which are useful in understanding what went wrong if the job returns with an error.
+
+     $> jobsub_q --user [username] >& myjobs.txt
+
+If the number of jobs submitted was less than that in the definition, one must first check the jobs output by running
+
+     $> project.py --xml [xml file] --stage [stage] --check[ana]
 
 
-.
+the last argument is `check` if you are creating larsoft (art) files. It's `checkana` if you are making `larlite` or `larcv` files.
 
+If you have more jobs to submit in your dataset definition run
+
+      $> project.p --xml [project xml] --stage [project stage] --makeup
+
+repeat this and the previous step until all the jobs are finished, or you are satisfied.
+
+### Grid hiccups
+
+Jobs running on the grid don't always go smoothly. Here are some common issues
+
+[To be written]
+
+### Getting job logs to understand what kind of grid errors occurred
+
+Logs are your best friend in trouble shooting errors.  You can find logs in two places
+
+* the log folder as specified in the project.py xml file
+* logs requested from the submission system itself
+
+The former is just the latter, automatically downloaded for you. But often, errors prevent the former from being requested. But if they were you can find them in the following places
+
+* log folder for each specific worker node/job
+* the project submission as a whole
+
+However, you will often have to fetch logs
+
+     jobsub_fetchlog --jobid=[jobid]
 
 
