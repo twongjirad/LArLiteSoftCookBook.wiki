@@ -169,6 +169,10 @@ This command creates a new definition, `[username]_[date]_[defname]_p00`, that c
 
 Now put this definition name into your project.py xml file in the `<stage><inputdef>` tag.
 
+### Choosing the fcl file
+
+As noted earlier, you need to put into the `<stage><fcl>` the fcl file that will be run.  This can be anything. For those interested in DL analysis specific files, refer to [this page](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/DL-fcl-files).
+
 
 
 .
