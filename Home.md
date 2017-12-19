@@ -40,6 +40,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Tensorflow LArCV tutorial](https://github.com/DeepLearnPhysics/larcv-tutorial)
 * [Hardware considerations](http://timdettmers.com/2015/03/09/deep-learning-hardware-guide/)
 * [Notes on getting a singularity container to run with DL code](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Running-DL-software-in-singularity-containers)
+* [DL fcl files](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/DL-fcl-files)
 
 
 ### Run on the Grid
