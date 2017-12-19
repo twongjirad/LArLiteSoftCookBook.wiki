@@ -226,6 +226,9 @@ Jobs running on the grid don't always go smoothly. Here are some common issues
 
   note that the uboonecode version here is just an example and will be depend on the version you setup.
 
+### Probably not a good idea to kill the `condor_dagman`
+
+If you have held jobs, it is tempting to remove all jobs at once using `jobsub_rm --user=[username]`. But it is better to remove held jobs one by one. This is because a crude job removal will also kill the job running `condor_dagman` which is the node orchestrating which input files go to which jobs. It keeps track of which input files have been "consumed" and when you run `check[ana]`, will track if the consuming job was successful and relaunch if needed (I believe).  However, if this job is killed, it won't properly talk to the samweb database to indicate which jobs have finished processing and you risk messing up your project.
 
 ### Getting job logs to understand what kind of grid errors occurred
 
