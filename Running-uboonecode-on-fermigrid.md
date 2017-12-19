@@ -96,7 +96,15 @@ If you need files to test with check out:
 
 You'll find a number of different types of files, from MC to data, EXTBNB to BNB events.
 
-If the code is OK, we must make a tarball of the `localProducts` folder. This will be shipped to the worker node, unpacked, setup, and the run. This is how you get your version to run, instead of using the tagged versions built and installed on `/cvmfs`.
+If the code is OK, we must make a tarball of the `localProducts` folder. This will be shipped to the worker node, unpacked, setup, and the run. This is how you get your version to run, instead of using the tagged versions built and installed on `/cvmfs`. 
+
+    $> cd $MRB_TOP
+    $> make_tar_uboone.sh larsoft.tar
+
+### project.py xml
+
+An example (as of Dec 18) of a project.py xml can be found [here](https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/project.py/project_supera_mcc8.4cocktail_p00.xml).
+
 
 
 
