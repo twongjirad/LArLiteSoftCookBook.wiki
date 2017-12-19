@@ -103,9 +103,75 @@ If the code is OK, we must make a tarball of the `localProducts` folder. This wi
 
 ### project.py xml
 
-An example (as of Dec 18) of a project.py xml can be found [here](https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/project.py/project_supera_mcc8.4cocktail_p00.xml).
+An example (as of Dec 18) of a project.py xml can be found [here](https://github.com/twongjirad/LArLiteSoftCookBook/blob/master/examples/project.py/project_supera_mcc8.4cocktail_p00.xml). This particular xml file is launching jobs that run the larsoft-to-larcv conversion routines, Supera.
+
+You can get a list of tags and their definitions by typing:
+
+    $> project.py -xh
+
+which dumps info that you can find [here](https://gist.github.com/twongjirad/2e5987ce53ff6c32a7950e08ae361c6c)
+
+Some key tags and notes in the example:
+
+* everything in this block is being used as variables for later in the script. Mostly to do with building file paths for output and log files.
+      <!DOCTYPE project [
+      ...
+      ]>
+
+* when running events from an input def, `<numevents>1000000</numevents>`, isn't really being used
+* the info in the `<larsoft>` block refers to the tarball made in the previous step
+* all fcl files in `<fcldir>` will take priority over those in the default locations
+* every worker node will run `lar -c [fcl file] -s [input]`. `<stage><fcl>` determines the fcl file
+* `<inputdef>` determines the input. Here, this tells the project to get files from samweb defintions, which we will be described later. If using a textfile to list files, use `<inputlist>`.
+
+### Defining input datasets
+
+For now we are assuming we want to process some set of input files. Instructions will differ if you are trying to generate simulation files from scratch. (not covered here.)
+
+One has two options:
+* define an input data set by placing full paths into a text file. The files should be living on `/pnfs`
+* define an input data set using a samweb definition
+
+The former is straightforward, so we will discuss the latter, which is more common.
+
+Official data and MC data sets are listed on the [Analysis Tools website](https://microboone-exp.fnal.gov/at_work/AnalysisTools/index.html).
+
+Here you'll find a list of data sets, under the header "Data sets". As an example, let's look at the most current MC sample (at the time of this writing). Click [here](https://microboone-exp.fnal.gov/at_work/AnalysisTools/mc/mcc8.4/details.html) to link.  You'll find a number of different datasets for different event samples.  Also, the stage at which they have been processed is also indicated.
+
+* Detsim covers the neutrino (or single particle) generation, particle propagation through the detector (geant4), and then the detector simulation which fills the TPC and photodetector responses.
+* Reco1 is low level reco -- noise filtering, TPC waveform deconvolution, hit finding on the TPC, flash finding on the photodetector waveforms
+* Reco2 is high-level reco -- track/shower finding, vertex proposals
+* anatree -- here the info in larsoft files are translated into simple ntuples
+* larcv (eventually) -- files store the event images
+* larlite (eventually) -- files that store data in larlite format for use for DL analyses
+
+Let's say we are interested in simulated neutrinos+cosmics past reco2, this is `prodgenie_bnb_nu_cosmic_uboone`.  We can get the samweb defintion by clicking `describe`.  If one does so, one will go to [this page](http://samweb.fnal.gov:8480/sam/uboone/api/definitions/name/prodgenie_bnb_nu_cosmic_uboone_mcc8.4_reco2) and will find, at the top, the data set defintion, listed. Here it's `prodgenie_bnb_nu_cosmic_uboone_mcc8.4_reco2`.
+
+One can go back to the terminal and use the samweb command line interface to learn more about the definition. Some useful commands:
+* to dump the files in the definition
+
+      samweb list-definition-files [defname]
+
+* to get the location of the file, grab one of the file names and use the following command
+
+      samweb locate-file [filename]
+
+  note that you often will not use the file location directly unless troubleshooting a specific file.
 
 
+If you were to dump the file list in the definition and count them (`samweb list-definition-files [defname] | wc -l`) you would find about 10,000 files.  Later on, before we launch jobs, we want to "stage" the dataset, i.e. have the tape robots copy the files from tape onto the `/pnfs` drives.  However, it is NOT a good idea to stage so much data at once. You will eat too many resources.
+
+To prevent taking too many disk resources, what one should do is break the dataset definition into more managable chunks.  Maybe a list of 1000 or so files.  To do this, we can use this samweb command:
+
+    samweb create-definition [username]_[date]_[defname]_p00 "defname: [defname] with stride 10 offset 0"
+
+This command creates a new definition, `[username]_[date]_[defname]_p00`, that consists of every 10th file from the original definition with offset 0.  Note that the argument `[username]_[date]_[defname]_p00` could be any name. But it is customary to put your username and date into a definition.  The original [defname] is also provided in this case to remind one of where this came from.  To make the other 9 of 10 defintions in order to complete the full set, change the offset from 1 through 9.
+
+Now put this definition name into your project.py xml file in the `<stage><inputdef>` tag.
+
+
+
+.
 
 
 
