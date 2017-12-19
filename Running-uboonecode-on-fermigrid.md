@@ -218,7 +218,14 @@ repeat this and the previous step until all the jobs are finished, or you are sa
 
 Jobs running on the grid don't always go smoothly. Here are some common issues
 
-[To be written]
+* Sometimes you'll check the status of jobs and you'll find it is labeled "H" for "held". This usually comes about when a resource allocation limit has been reached and job is booted.  Resource limits include running time, RAM usage, disk usage.  For larcv conversion jobs, there is a know bug -- which has not been fixed -- that causes jobs to be held. Right now, we just remove the jobs `$> jobsub_rm --jobid=[jobid@jobsub0X.fnal.gov]` when it enters the held state.
+* Sometimes a job will return without logs shortly after being launched. This is often due to a bad build or bad fcl configuration.  Make sure your job can run when called on the command line: `lar -c [you fcl file] -s [test larsoft file]`.  If it can, then try clearing the build (instructions near the top), and remaking with `mrb i -j4`.
+* For whatever reason, sometimes the fcl file, `seedservice.fcl` cannot be found when running on the grid even though it is found when running on the command line. One fix is to copy it from the nutools package directory into your local products fcl directory
+
+      cp $NUTOOLS_DIR/fcl/seedservice.fcl $MRB_TOP/localProducts_larsoft_v06_26_01_08_e10_prof/uboonecode/v06_26_01_09/job/
+
+  note that the uboonecode version here is just an example and will be depend on the version you setup.
+
 
 ### Getting job logs to understand what kind of grid errors occurred
 
