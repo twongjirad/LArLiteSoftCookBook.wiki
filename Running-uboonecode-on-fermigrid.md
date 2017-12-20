@@ -114,6 +114,7 @@ which dumps info that you can find [here](https://gist.github.com/twongjirad/2e5
 Some key tags and notes in the example:
 
 * everything in this block is being used as variables for later in the script. Mostly to do with building file paths for output and log files.
+      
       <!DOCTYPE project [
       ...
       ]>
