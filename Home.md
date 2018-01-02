@@ -62,6 +62,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [MCC8 Anatree Branches](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/MCC8-Ana-Tree-Branches)
 * [List of Interaction mode codes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Interaction-Mode-list)
 * [Trigger Configuration Epochs](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Trigger-Epochs-by-Run)
+* [Xsec and flux file locations](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/GENIE-xsec-and-flux-files)
 
 
 ## Wow, I wish I could search this wiki
