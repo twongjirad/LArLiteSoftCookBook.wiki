@@ -49,6 +49,10 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Write a project.py xml file](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job)
 * [arxiv of grid errors -- please contribute!](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/An-arxiv-of-grid-errors)
 
+### DLLEE Pubs
+
+* [update the certificate]()
+
 ### Whatever
 * [Find the data](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-the-data-lives)
 * [Where are the latest MC files?](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-are-the-latest-MC-files%3F)
