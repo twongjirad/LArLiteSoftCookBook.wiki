@@ -1,7 +1,6 @@
 ## Quick expert summary on how to do this
 
-* Check out a copy of uboonecode using v06_26_01_07 and get the DL_br branch
-* Check out a copy of lardataobj using the v06_27_01_01 branch. Modify the product_deps to roll back the parent version to v1_11_00_02
+* Check out a copy of uboonecode using v06_26_01_09 and get the DL_br branch
 * In `uboonecode/LArCVImageMaker` create a Supera process module. Use one of the existing ones as a template -- but, basically, one is gathering truth larsoft data products and passing it to a function to create your ground truth labels
 * The module definition needs to include a factory instance for the module as well, so that the manager module, `LArSoftSuperaSriver` can call up the new Supera module and run it
 * The `LArSoftSuperaSriver` is configured using a supera fcl file, which allows you to run a series of supera modules.  The modules can reference the produces of upstream supera modules in case that is helpful in generating your ground truth.
@@ -16,7 +15,7 @@
 
 This work will be done on the Fermilab machines, so you will need an account there.
 
-The goal of this tutorial is to walk you through the task of generating truth information in the form of a labeled image.  The task will be to provide labels that provide us a way of determining distinct particles in an image. This is a specific task so that the tutorial can be concrete.  Of course, your truth labels and task will almost certainly be different.
+The goal of this tutorial is to walk you through the task of generating truth information in the form of a labeled image.  The task will be to provide labels that provide us a way of determining distinct particles in an image. This is a specific task so that the tutorial can be concrete.  Of course, your truth labels and tasks will almost certainly be different.
 
 Truth information includes (but is not limited to) the following: 1) pixel-wise labels in an image, 2) a list of labels fora whole image and 3) bounding boxes indicating the location of an object in an image.  The LArCV framework provides a means of storing all three types of truth information within a ROOT file.  It can, of course, storing images -- be it images of truth labels or an image of the TPC data.  It does so with the `Image2D` class.  LArCV also allows one to store a set of labels and bounding boxes using the `ROI` class. Each `ROI` instance can store a bounding box, i.e. (x,y) position along with height and width AND a label.  You can choose to use it store one type of information or another or both.  
 
@@ -40,7 +39,7 @@ First setup access to the uboonecode software
 
 Next, activate a specific version of uboonecode (warning this changes over time)
 
-    setup uboonecode v06_26_01_07 -q e10:prof
+    setup uboonecode v06_26_01_09 -q e10:prof
 
 When you do this, environment variables setting up the different pieces of larsoft necessary for this version of uboonecode will have been defined.  For example, you can run `echo $UBOONECODE_DIR` to see where this copy of uboonecode lives. 
 
@@ -61,41 +60,26 @@ Now we will use `mrb`, a tool that helps us to manage our larsoft development en
 
 You'll see the something similar:
 
-    building development area for larsoft v06_26_01_05 -q e10:prof
+    building development area for larsoft v06_26_01_08 -q e10:prof
 
     MRB_BUILDDIR is /uboone/app/users/tmw/dev/dl_brdev/build_slf6.x86_64
     MRB_SOURCE is /uboone/app/users/tmw/dev/dl_brdev/srcs 
-    INFO: copying /cvmfs/fermilab.opensciencegrid.org/products/larsoft/larsoft/v06_26_01_05/releaseDB/base_dependency_database
+    INFO: copying /cvmfs/fermilab.opensciencegrid.org/products/larsoft/larsoft/v06_26_01_08/releaseDB/base_dependency_database
      
     IMPORTANT: You must type
-    source /uboone/app/users/tmw/dev/dl_brdev/localProducts_larsoft_v06_26_01_05_e10_prof/setup
+    source /uboone/app/users/tmw/dev/dl_brdev/localProducts_larsoft_v06_26_01_08_e10_prof/setup
     NOW and whenever you log in
 
 We follow the advice
 
-    source localProducts_larsoft_v06_26_01_05_e10_prof/setup
+    source localProducts_larsoft_v06_26_01_08_e10_prof/setup
 
 Now we have this development environment setup. But to develop, we need source code. We go into the sources folder, `srcs` and type
 
     cd srcs
     mrb g uboonecode
-    mrb g lardataobj
 
-We have to checkout a specific branch of the code for two pieces of the uboonecode/larsoft software stack
-* uboonecode: branch DL_br
-* lardataobj: branch dl_br
-
-For lardataobj
-
-    cd lardataobj
-    git checkout dl_br
-
-You should see this
-
-    Branch v06_26_01_01_branch set up to track remote branch v06_26_01_01_branch from origin.
-    Switched to a new branch 'v06_26_01_01_branch'
-
-OK, now go to the uboonecode directory
+We have to checkout a specific branch of the uboonecode repo. Go to the uboonecode directory
 
     cd ../uboonecode/
     git checkout DL_br
@@ -127,10 +111,10 @@ Go to your copy of uboonecode. Following the example above, this would be someth
 
 Reactive your build environment
 
-    source localProducts_larsoft_v06_26_01_05_e10_prof/setup
+    source localProducts_larsoft_v06_26_01_08_e10_prof/setup
     mrbsetenv
 
-(Note that `localProducts_larsoft_v06_26_01_05_e10_prof` might be different. It depends on the current version of the code at the time the software was setup.) If everything goes OK, you should see something like this
+(Note that `localProducts_larsoft_v06_26_01_08_e10_prof` might be different. It depends on the current version of the code at the time the software was setup.) If everything goes OK, you should see something like this
 
     The working build directory is /uboone/app/users/tmw/dev/dl_brdev/build_slf6.x86_64
     The source code directory is /uboone/app/users/tmw/dev/dl_brdev/srcs
