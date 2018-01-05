@@ -315,9 +315,4 @@ When developing truth labels, it is vital that one verifies the accuracy of the 
 
 Once you write your own custom Supera module and verified that it makes correct images, you will want to run a lot of data to make your training sample.  This requires running on FermiGrid.
 
-Tutorial coming, but for now one can look at these links if you want to infer how to do this. But more explicit instructions need to be written up.
-
-* create project.py xml file that configures grid jobs [notes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/setup-a-project.py-job)
-* example xml file can be found here: `/uboone/app/users/tmw/projects/dlprod_test/prod/cocktail/project_supera_mcc8bnb_p00.xml`
-* you should partition a samweb definition of the files. check out [here](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Working-with-SAMweb-definitions) how to do this.
-* be sure to presstage the data before running
+Follow [this tutorial](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Running-uboonecode-on-fermigrid) to see an example of launching grid jobs. 
