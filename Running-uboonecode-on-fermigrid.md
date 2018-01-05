@@ -184,6 +184,13 @@ remember to use your small dataset here, not the big dataset.
 
 You'll see a bunch of messages indicating that each file has been staged. After all have been completed, there will be a message indicating so.
 
+You might get an error that says you do not have permission to make a dataset. Follow these commands to get access:
+
+    setup jobsub_client
+    kinit [username]
+    kx509
+    voms-proxy-init -noregen -rfc -voms fermilab:/fermilab/uboone/Role=Analysis
+
 ### launch the first set of jobs
 
 In the xml file, we have tags to indicate the number of jobs to launch and also how many input files are passed to each job.  Each worker node has RAM and disk limits.  If you wish to pass a lot of input files to the worker node, the disk limit has to be raised accordingly.  To make book-keeping a little easier, we often just run one job per file.  I like to keep the number of jobs launched to less than 500, in order to not hog the queue -- people's queue etiquette varies.
