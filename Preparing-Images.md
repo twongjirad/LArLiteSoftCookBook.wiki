@@ -37,13 +37,10 @@ Using the version and qualifier, follow [these instructions](https://github.com/
     cd develop_dl
     setup uboonecode v06_26_01_09 -q e10:prof
     mrb newDev
-    source localProducts_larsoft_v06_26_01_05_e10_prof/setup
+    source localProducts_larsoft_v06_26_01_08_e10_prof/setup
     cd srcs
     mrb g uboonecode
-    mrb g lardataobj
-    cd lardataobj
-    git checkout v06_26_01_01_branch
-    cd ../uboonecode
+    cd uboonecode
     git checkout DL_br
     mrbsetenv
     mrb i -j4
@@ -52,8 +49,8 @@ Using the version and qualifier, follow [these instructions](https://github.com/
 To re-setup a new shell to use this code
 
     source /grid/fermiapp/products/uboone/setup_uboone.sh
-    cd /uboone/app/users/tmw/develop_dl/
-    source localProducts_larsoft_v06_26_01_05_e10_prof/setup
+    cd [where your code lives]
+    source localProducts_larsoft_v06_26_01_08_e10_prof/setup
     mrbsetenv
 
 
