@@ -83,10 +83,12 @@ These should be in the FHICL_SEARCH_PATH and can be run our of the box via
 If one just wants to make larcv (and larlite) MC files needed for the downstream DL analysis, run the fcl files in
 `uboonecode/fcl/deeplearn`
 
-Note that, currently, the downstream analysis requires a larcv file and a opreco larlite file. The latter stores vital trigger information. For MC, we also save truth information used to study the output of the analysis. The default is `standard_supera_mc_wpmtprecuts.fcl`.
+Note that, currently, the downstream analysis requires a larcv file and a opreco larlite file. The latter stores vital trigger information. For full MC files, we also save truth information used to study the output of the analysis. The default is `standard_supera_mc_wpmtprecuts.fcl`. For slim MC files, use `standardslim_supera_mcwire_wpmtprecuts.fcl` and `standardslim_supera_mctruth_wpmtprecuts.fcl`.
 
 | fcl | sample | produces |
 | --- | ------ | -------- |
+| standardslim_supera_mcwire_wpmtprecuts.fcl | run Supera, apply DL precuts on MC SLIMMED files containing the wire data | larcv (wire image), opreco, reco2d |
+| standardslim_supera_mctruth_wpmtprecuts.fcl | run Supera, apply DL precuts on MC SLIMMED files containing the SimChannel data | larcv (segment, instance, ancestor truth images), mcinfo |
 | standard_supera_mc_wpmtprecuts.fcl| apply DL PMT precuts before conversion, save hits | larcv, opreco, reco2d, mcinfo |
 | standard_supera_mc_wpmtprecuts_noreco2d.fcl | apply DL PMT precuts before conversion | larcv, opreco, mcinfo |
 | standard_supera_mc_noreco2d.fcl | simple conversion | larcv, opreco, mcinfo |
