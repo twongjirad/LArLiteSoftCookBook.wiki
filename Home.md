@@ -68,6 +68,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [List of Interaction mode codes](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Interaction-Mode-list)
 * [Trigger Configuration Epochs](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Trigger-Epochs-by-Run)
 * [Xsec and flux file locations](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/GENIE-xsec-and-flux-files)
+* [Tips on building ROOT from source]()
 
 
 ## Wow, I wish I could search this wiki
