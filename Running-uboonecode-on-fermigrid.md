@@ -232,7 +232,7 @@ Jobs running on the grid don't always go smoothly. Here are some common issues
 
       cp $NUTOOLS_DIR/fcl/seedservice.fcl $MRB_TOP/localProducts_larsoft_v06_26_01_08_e10_prof/uboonecode/v06_26_01_09/job/
 
-  note that the uboonecode version here is just an example and will be depend on the version you setup.
+  note that the uboonecode version here is just an example and will be depend on the version you setup. Remember to re-tar your code (`make_tar_uboone.sh`) after copying the fcl file.
 
 ### Probably not a good idea to kill the `condor_dagman`
 
