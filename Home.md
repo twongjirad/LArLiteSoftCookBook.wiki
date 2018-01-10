@@ -52,6 +52,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 ### DLLEE Pubs
 
 * [update the certificate]()
+* [processing dataset using Tufts/Pubs system]()
 
 ### Whatever
 * [Find the data](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Where-the-data-lives)
