@@ -35,7 +35,7 @@ Using the version and qualifier, follow [these instructions](https://github.com/
     cd /uboone/app/users/tmw
     mkdir develop_dl
     cd develop_dl
-    setup uboonecode v06_26_01_07 -q e10:prof
+    setup uboonecode v06_26_01_09 -q e10:prof
     mrb newDev
     source localProducts_larsoft_v06_26_01_05_e10_prof/setup
     cd srcs
