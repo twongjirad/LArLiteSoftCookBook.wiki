@@ -33,6 +33,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 ### Deep Learning
 * [Prepare images](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Preparing-Images)
 * [Deep Learning focused instructions](https://github.com/twongjirad/UBTutorials/wiki)
+* [Building uboonecode with LArCV2](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Building-uboonecode-with-LArCV2)
 * [Run the DL analysis chain](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Running-the-Analysis-Chain-(Using-the-Singularity-containers))
 * [Get/Create a Singularity Container](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Building-the-DL-LEE-Singularity-Container)
 * [Rough notes for using LArSoft/UBooNE code to generate ground truth](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/How-to-create-a-ground-truth-image-from-LArSoft-UBooNECode-data)
