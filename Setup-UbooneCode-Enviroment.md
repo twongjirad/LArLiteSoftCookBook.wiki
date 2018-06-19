@@ -148,7 +148,7 @@ Get coffee, this is going to take awhile.
 
 ## Next time to reload this environment
 
-    source /grid/fermiapp/products/uboone/setup_uboone.sh
+    source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
     cd myubcode
     source localProducts*/setup
     mrbsetenv
