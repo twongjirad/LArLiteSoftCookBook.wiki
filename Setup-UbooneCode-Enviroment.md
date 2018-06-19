@@ -1,6 +1,6 @@
 ## the answer
 
-    source /grid/fermiapp/products/uboone/setup_uboone.sh
+    source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
     ups list -aK+ uboonecode
     setup uboonecode [version] -q [qualifier]
     mkdir myubcode
