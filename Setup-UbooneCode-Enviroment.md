@@ -21,7 +21,7 @@ where `[version]` looks something like `v06_34_01` and `[qualifier]` looks like 
 
 ### setup the UPS system
 
-    source /grid/fermiapp/products/uboone/setup_uboone.sh
+    source /cvmfs/uboone.opensciencegrid.org/products/setup_uboone.sh
 
 This setups up your shell to have the environment variables necessary to use the UPS system, which allows one to quickly setup pre-built packages on the Fermilab system.
 
