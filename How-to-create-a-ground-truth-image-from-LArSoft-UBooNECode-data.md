@@ -228,7 +228,7 @@ So we need to make a block for our new module, somewhere in the `ProcessList` bl
 
     SuperaInstanceImage: {
       Verbosity: 0
-      OutImageLable: "instance"
+      OutImageLabel: "instance"
       LArMCTruthProducer:  "generator"
       LArMCTrackProducer:  "mcreco"
       LArMCShowerProducer: "mcreco"
