@@ -134,12 +134,12 @@ We have provided two template files that one can use to build a super module
 * SuperaExampleTemplate.h.example
 * SuperaExampleTemplace.cxx.example
 
-First thing is to make a copy of both of these files, replacing `ExampleTemplate` with some name that describes the output being made. We will change it to `ExInstanceImage`
+First thing is to make a copy of both of these files, replacing `ExampleTemplate` with some name that describes the output being made. We will change it to `InstanceImage`
 
-    cp SuperaExampleTemplate.h.template SuperaExInstanceImage.h
-    cp SuperaExampleTemplate.cxx.template SuperaExInstanceImage.cxx
+    cp SuperaExampleTemplate.h.template SuperaInstanceImage.h
+    cp SuperaExampleTemplate.cxx.template SuperaInstanceImage.cxx
 
-Note, you need to change the header and source file themselves so that every instance of `ExampleTemplate` becomes `ExInstanceImage`.
+Note, you need to change the header and source file themselves so that every instance of `ExampleTemplate` becomes `InstanceImage`.
 
 Once you replace the name, this example should build.  Because we created a new file, we should rerun cmake to rebuild the build folder:
 
