@@ -15,6 +15,7 @@ I hope you've been good about writing down the incantations (accio larsoft!!) ne
 * [Setup the software trigger analyzer, FEMemulator_module](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Setup-the-software-trigger-module)
 * [Not waste so much time building the code](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Not-waste-so-much-time-building-the-code)
 * [Dump out the final fcl configuration I've setup. Useful for debugging.](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Dump-entire-fcl-configuration)
+* [How is the Nuance Modes set from GENIE information](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/How-is-the-mode-set)
 
 ### Swizzle
 * [Run the Swizzler](https://github.com/twongjirad/LArLiteSoftCookBook/wiki/Run-the-Swizzler)
